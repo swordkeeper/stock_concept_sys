@@ -8,7 +8,7 @@
 | 日期 | 2026-12-16 |
 | 发起人 | 用户 |
 | 状态 | 已完成 |
-| 关联提交 | 见 `git log` 中首次提交（提交说明：`chore: bootstrap project structure and AI docs`） |
+| 关联提交 | `2dbe24c` `chore: bootstrap project structure and AI docs`（及后续文档补记提交） |
 
 ## 需求描述
 
@@ -58,7 +58,8 @@
    - 补记 TASK-000（Git 初始化）使记录完整。
 6. **编写项目说明**：根 `README.md`（项目简介、技术栈、快速开始、文档导航）与 `docs/ARCHITECTURE.md`（前后端结构、数据流、模块职责、AI 文档层关联）。
 7. **验证**：检查本机运行时，发现 Python 未安装，无法执行后端运行检查；使用 Node v26.15.0 安装前端依赖并运行 `npm run build`，`tsc -b && vite build` 通过（36 modules transformed）。
-8. **提交**：将所有源码、文档与 `frontend/package-lock.json` 提交到本地 `main` 分支（`node_modules/`、`dist/` 已被 `.gitignore` 忽略）。
+8. **提交**：首次提交因未配置 Git 身份失败；在仓库级设置 `user.name=swordkeeper`、`user.email=swordkeeper@users.noreply.github.com`，并将构建缓存 `frontend/tsconfig.tsbuildinfo` 加入 `.gitignore` 后，成功提交 `2dbe24c`。
+9. **推送**：执行 `git push -u origin main`，成功推送至 `https://github.com/swordkeeper/stock_concept_sys.git`。
 
 ## 结果描述
 
@@ -66,6 +67,7 @@
 - 前端已通过类型检查与生产构建，看板页面可编译运行。
 - 后端代码结构完整，但本机缺少 Python 环境，尚未做运行时验证（见遗留问题）。
 - 所有 AI 操作均登记在 `docs/ai/` 中。
+- 提交 `2dbe24c` 已推送至远程 `main` 分支。
 
 ## 遗留问题 / 后续建议
 

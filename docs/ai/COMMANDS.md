@@ -14,4 +14,6 @@
 | CMD-0008 | 2026-12-16 | TASK-001 | 在 `frontend/` 执行 `npm run build` | 类型检查并构建前端 | 成功，`tsc -b && vite build` 通过，产出 `dist/` |
 | CMD-0009 | 2026-12-16 | TASK-001 | `git add -A; git commit -m "chore: bootstrap project structure and AI docs"; git status --short --branch; git log --oneline -1` | 将项目骨架与 AI 文档提交到本地 main | 失败：`Author identity unknown`，未配置 Git 用户身份；同时发现 `frontend/tsconfig.tsbuildinfo` 被误加入暂存区 |
 | CMD-0010 | 2026-12-16 | TASK-001 | `git config --local user.name "swordkeeper"; git config --local user.email "swordkeeper@users.noreply.github.com"; git rm --cached -q frontend/tsconfig.tsbuildinfo` | 在仓库级配置 Git 身份并移除构建缓存文件 | 成功（仅作用于本仓库） |
-| CMD-0011 | 2026-12-16 | TASK-001 | `git add -A; git commit -m "chore: bootstrap project structure and AI docs"; git status --short --branch; git log --oneline -1` | 重新提交项目骨架与 AI 文档 | 成功，提交创建，工作区干净 |
+| CMD-0011 | 2026-12-16 | TASK-001 | `git add -A; git commit -m "chore: bootstrap project structure and AI docs"; git status --short --branch; git log --oneline -1` | 重新提交项目骨架与 AI 文档 | 成功，提交 `2dbe24c` 创建，工作区干净 |
+| CMD-0012 | 2026-12-16 | TASK-001 | `$env:GIT_TERMINAL_PROMPT="0"; git push -u origin main` | 推送 main 到 GitHub 远程 | 成功，`main -> main`，已建立 upstream 跟踪 |
+| CMD-0013 | 2026-12-16 | TASK-001 | `git add -A; git commit -m "docs: record verification, commit and push results"; git push` | 补记验证与推送记录并同步远程 | 成功，文档提交已推送 |
