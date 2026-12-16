@@ -1,4 +1,4 @@
 ﻿id,name,category,position,status,source_url,description,last_fetched_at,last_count,last_error
-ths,同花顺,sector,板块数据（行业板块、概念板块）,enabled,https://q.10jqka.com.cn/,同花顺行业与概念板块数据，由 backend/app/data_sources/sector/ths.py 获取,2026-12-16T22:40:45+08:00,388,
+ths,同花顺,sector,概念板块（全部概念板块）,enabled,https://q.10jqka.com.cn/gn/,同花顺概念板块数据；来源网页 https://q.10jqka.com.cn/gn/；由 backend/app/data_sources/sector/ths.py 获取,2026-12-16T22:51:26+08:00,390,
 tdx,通达信,sector,板块数据（行业板块、概念板块）,reserved,,预留位置：通达信板块数据源，尚未实现,,,
 kaipanla,开盘啦/开盘红,sector,板块数据（题材板块）,reserved,,预留位置：开盘啦/开盘红板块数据源，尚未实现,,,

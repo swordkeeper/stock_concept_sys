@@ -42,6 +42,7 @@
 stock_concept_sys/
 ├─ AGENTS.md                  # AI 协作规范（本文件）
 ├─ README.md                  # 项目说明
+├─ backend/README.md          # 后端使用说明（数据来源网页、数据库文件、脚本用法）
 ├─ docs/
 │  ├─ ARCHITECTURE.md         # 前后端架构说明
 │  └─ ai/

@@ -14,10 +14,14 @@ USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/120.0 Safari/537.36"
 )
-BASE_URL = "https://q.10jqka.com.cn"
-INDUSTRY_PAGE_URL = f"{BASE_URL}/thshy/"
-INDUSTRY_INDEX_URL = f"{BASE_URL}/thshy/index/field/199112/order/desc/page/{{page}}/"
-CONCEPT_PAGE_URL = f"{BASE_URL}/gn/"
+
+# 同花顺板块数据来源网页（概念板块列表，共 39 页）
+SOURCE_URL = "https://q.10jqka.com.cn/gn/"
+# 同花顺数据中心概念资金流列表：补充该网页第 6 页起需登录而无法匿名访问的完整概念清单
+GN_LIST_PAGE_URL = "https://data.10jqka.com.cn/funds/gnzjl/"
+GN_LIST_INDEX_URL = (
+    "https://data.10jqka.com.cn/funds/gnzjl/field/tradezdf/order/desc/page/{page}/"
+)
 
 _PAGE_INFO_RE = re.compile(r'page_info">\s*\d+\s*/\s*(\d+)')
 _CODE_RE = re.compile(r"/code/(\d+)/")
@@ -109,7 +113,7 @@ def _total_pages(page_html: str) -> int:
 
 
 def _to_float(text: str) -> float | None:
-    value = (text or "").strip().replace(",", "")
+    value = (text or "").strip().replace(",", "").replace("%", "")
     if not value or value in {"--", "-"}:
         return None
     try:
@@ -142,45 +146,15 @@ def _extract_stock_symbol(href: str | None) -> str | None:
     return match.group(1) if match else None
 
 
-def _parse_industry_rows(rows: list[list[tuple[str, str | None]]]) -> list[SectorInfo]:
-    items: list[SectorInfo] = []
-    for cells in rows:
-        if len(cells) < 12:
-            continue
-        name, href = cells[1]
-        code = _extract_code(href)
-        if not name or not code:
-            continue
-        lead_name, lead_href = cells[9]
-        items.append(
-            SectorInfo(
-                source="ths",
-                code=code,
-                name=name,
-                category="industry",
-                change_percent=_to_float(cells[2][0]),
-                total_volume=_to_float(cells[3][0]),
-                total_amount=_to_float(cells[4][0]),
-                net_inflow=_to_float(cells[5][0]),
-                up_count=_to_int(cells[6][0]),
-                down_count=_to_int(cells[7][0]),
-                avg_price=_to_float(cells[8][0]),
-                lead_stock_name=lead_name if lead_name and lead_name != "--" else None,
-                lead_stock_symbol=_extract_stock_symbol(lead_href),
-                lead_stock_price=_to_float(cells[10][0]),
-                lead_stock_change_percent=_to_float(cells[11][0]),
-            )
-        )
-    return items
-
-
 def _is_challenge_page(page_html: str) -> bool:
-    """识别同花顺 chameleon 反爬校验页（HTTP 200 但只有一段 JS 跳转）。"""
-    return "chameleon" in page_html and "<table" not in page_html
+    """识别同花顺 chameleon 反爬校验页或登录跳转页。"""
+    if "<table" in page_html:
+        return False
+    return "chameleon" in page_html or "upass.10jqka.com.cn/login" in page_html
 
 
 def _parse_gn_section(page_html: str) -> dict[str, dict[str, Any]]:
-    """解析页面内嵌的 gnSection 数据，按概念 cid 索引行情信息。"""
+    """解析概念页内嵌的 gnSection 数据，按概念 cid 索引行情信息。"""
     match = _GN_SECTION_RE.search(page_html)
     if not match:
         return {}
@@ -197,136 +171,162 @@ def _parse_gn_section(page_html: str) -> dict[str, dict[str, Any]]:
     return by_cid
 
 
-def _parse_concept_rows(
+def _parse_gn_table_details(
     rows: list[list[tuple[str, str | None]]],
-    gn_section: dict[str, dict[str, Any]],
-) -> list[SectorInfo]:
-    items: list[SectorInfo] = []
+) -> dict[str, dict[str, Any]]:
+    """解析概念页表格行：日期、概念名称/代码、驱动事件、龙头股、成分股数量。"""
+    details: dict[str, dict[str, Any]] = {}
     for cells in rows:
         if len(cells) < 5:
             continue
-        name, href = cells[1]
-        code = _extract_code(href)
-        if not name or not code:
+        code = _extract_code(cells[1][1])
+        if not code:
             continue
-        quote = gn_section.get(code, {})
-        extra: dict[str, Any] = {
+        lead = cells[3][0]
+        details[code] = {
             "listed_date": cells[0][0] or None,
             "driver_event": cells[2][0] or None,
+            "lead_stock_name": lead if lead and lead != "--" else None,
+            "constituent_count": _to_int(cells[4][0]),
         }
-        quote_code = quote.get("platecode")
-        if quote_code:
-            extra["quote_code"] = str(quote_code)
-        lead = cells[3][0]
+    return details
+
+
+def _parse_fund_flow_rows(page_html: str) -> list[dict[str, Any]]:
+    """解析概念资金流列表的一页（每页 50 条概念）。"""
+    body = page_html.split("<tbody>", 1)[-1].split("</tbody>", 1)[0]
+    items: list[dict[str, Any]] = []
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", body, re.S):
+        cells = re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)
+        if len(cells) < 11:
+            continue
+        name_match = re.search(
+            r'/gn/detail/code/(\d+)/"[^>]*>([^<]+)<', cells[1]
+        )
+        if not name_match:
+            continue
+        code = name_match.group(1)
+        name = name_match.group(2).strip()
+        lead_cell = cells[8]
+        lead_match = re.search(r'/(\d{6})/"[^>]*>([^<]+)<', lead_cell)
         items.append(
-            SectorInfo(
-                source="ths",
-                code=code,
-                name=name,
-                category="concept",
-                change_percent=_to_float(str(quote.get("199112", ""))),
-                net_inflow=_to_float(str(quote.get("zjjlr", ""))),
-                constituent_count=_to_int(cells[4][0]),
-                lead_stock_name=lead if lead and lead != "--" else None,
-                extra=extra,
-            )
+            {
+                "code": code,
+                "name": name,
+                "index_value": _to_float(re.sub(r"<[^>]+>", "", cells[2])),
+                "change_percent": _to_float(re.sub(r"<[^>]+>", "", cells[3])),
+                "inflow": _to_float(re.sub(r"<[^>]+>", "", cells[4])),
+                "outflow": _to_float(re.sub(r"<[^>]+>", "", cells[5])),
+                "net_inflow": _to_float(re.sub(r"<[^>]+>", "", cells[6])),
+                "constituent_count": _to_int(re.sub(r"<[^>]+>", "", cells[7])),
+                "lead_stock_name": lead_match.group(2).strip() if lead_match else None,
+                "lead_stock_symbol": lead_match.group(1) if lead_match else None,
+                "lead_stock_change_percent": _to_float(
+                    re.sub(r"<[^>]+>", "", cells[9])
+                ),
+                "lead_stock_price": _to_float(re.sub(r"<[^>]+>", "", cells[10])),
+            }
         )
     return items
 
 
 class ThsSectorDataSource(SectorDataSource):
-    """同花顺板块数据源：抓取行业板块与概念板块列表。"""
+    """同花顺板块数据源：从 https://q.10jqka.com.cn/gn/ 获取全部概念板块。"""
 
     source_id = "ths"
     source_name = "同花顺"
     implemented = True
+    source_url = SOURCE_URL
+    source_urls = [SOURCE_URL, GN_LIST_PAGE_URL]
 
     def __init__(self, timeout: float = 15.0, page_interval: float = 0.3) -> None:
         self.timeout = timeout
         self.page_interval = page_interval
 
     def fetch_sectors(self) -> list[SectorInfo]:
-        return self._fetch_industries() + self._fetch_concepts()
+        home_html = _http_get(SOURCE_URL, SOURCE_URL, self.timeout)
+        if _is_challenge_page(home_html):
+            raise RuntimeError("同花顺概念页触发反爬校验或登录跳转")
 
-    def _fetch_pages(self, first_url: str, index_url: str, referer: str) -> list[str]:
-        first_html = _http_get(first_url, referer, self.timeout)
-        if _is_challenge_page(first_html):
-            raise RuntimeError("同花顺触发反爬校验页（chameleon）")
-        pages = _total_pages(first_html)
-        html_pages = [first_html]
-        for page in range(2, pages + 1):
-            time.sleep(self.page_interval)
-            page_html = _http_get(index_url.format(page=page), referer, self.timeout)
-            if _is_challenge_page(page_html):
-                raise RuntimeError(f"同花顺第 {page} 页触发反爬校验页（chameleon）")
-            html_pages.append(page_html)
-        return html_pages
+        gn_section = _parse_gn_section(home_html)
+        if not gn_section:
+            raise RuntimeError("同花顺概念页解析失败：未找到 gnSection 数据")
+        home_details = _parse_gn_table_details(_parse_table_rows(home_html))
 
-    def _fetch_industries(self) -> list[SectorInfo]:
-        pages = self._fetch_pages(INDUSTRY_PAGE_URL, INDUSTRY_INDEX_URL, INDUSTRY_PAGE_URL)
-        items: list[SectorInfo] = []
-        for page_html in pages:
-            items.extend(_parse_industry_rows(_parse_table_rows(page_html)))
-        return items
+        flow_rows = self._fetch_fund_flow_rows()
 
-    def _fetch_concepts(self) -> list[SectorInfo]:
-        # 概念页内嵌的 gnSection 包含全部概念板块及行情，第一页即完整；
-        # 表格首行另提供上市日期、驱动事件、成分股数量等补充信息。
-        page_html = _http_get(CONCEPT_PAGE_URL, CONCEPT_PAGE_URL, self.timeout)
-        if _is_challenge_page(page_html):
-            raise RuntimeError("同花顺触发反爬校验页（chameleon）")
-        section = _parse_gn_section(page_html)
-        if not section:
-            raise RuntimeError("同花顺概念板块解析失败：未找到 gnSection 数据")
-
-        details: dict[str, list[tuple[str, str | None]]] = {}
-        for cells in _parse_table_rows(page_html):
-            if len(cells) < 5:
-                continue
-            code = _extract_code(cells[1][1])
-            if code:
-                details[code] = cells
-
-        items: list[SectorInfo] = []
-        for cid, entry in section.items():
-            code = str(cid)
-            name = str(entry.get("platename") or "").strip()
-            if not name:
-                continue
-            extra: dict[str, Any] = {"quote_code": str(entry.get("platecode") or "")}
-            if entry.get("zfl") is not None:
-                extra["zfl"] = entry["zfl"]
-            cells = details.get(code)
-            constituent_count = None
-            lead_name = None
-            if cells is not None:
-                if cells[0][0]:
-                    extra["listed_date"] = cells[0][0]
-                if cells[2][0]:
-                    extra["driver_event"] = cells[2][0]
-                lead = cells[3][0]
-                lead_name = lead if lead and lead != "--" else None
-                constituent_count = _to_int(cells[4][0])
-            items.append(
-                SectorInfo(
-                    source="ths",
-                    code=code,
-                    name=name,
-                    category="concept",
-                    change_percent=_to_float(str(entry.get("199112", ""))),
-                    net_inflow=_to_float(str(entry.get("zjjlr", ""))),
-                    constituent_count=constituent_count,
-                    lead_stock_name=lead_name,
-                    extra=extra,
-                )
+        items: dict[str, SectorInfo] = {}
+        for row in flow_rows:
+            code = row["code"]
+            quote = gn_section.get(code, {})
+            extra: dict[str, Any] = {}
+            quote_code = quote.get("platecode")
+            if quote_code:
+                extra["quote_code"] = str(quote_code)
+            if row["index_value"] is not None:
+                extra["index_value"] = row["index_value"]
+            if row["inflow"] is not None:
+                extra["inflow"] = row["inflow"]
+            if row["outflow"] is not None:
+                extra["outflow"] = row["outflow"]
+            detail = home_details.get(code)
+            if detail:
+                for key, value in detail.items():
+                    if value is not None:
+                        extra[key] = value
+            items[code] = SectorInfo(
+                source="ths",
+                code=code,
+                name=row["name"],
+                category="concept",
+                change_percent=row["change_percent"],
+                net_inflow=row["net_inflow"],
+                constituent_count=row["constituent_count"],
+                lead_stock_name=row["lead_stock_name"],
+                lead_stock_symbol=row["lead_stock_symbol"],
+                lead_stock_price=row["lead_stock_price"],
+                lead_stock_change_percent=row["lead_stock_change_percent"],
+                extra=extra,
             )
 
-        seen = {item.code for item in items}
-        for code, cells in details.items():
-            if code in seen:
+        # 补充 gnSection 中存在但资金流列表未收录的概念，保证不遗漏
+        for code, quote in gn_section.items():
+            if code in items:
                 continue
-            for item in _parse_concept_rows([cells], {}):
-                if item.code not in seen:
-                    items.append(item)
-                    seen.add(item.code)
-        return items
+            name = str(quote.get("platename") or "").strip()
+            if not name:
+                continue
+            extra = {"quote_code": str(quote.get("platecode") or "")}
+            detail = home_details.get(code) or {}
+            for key, value in detail.items():
+                if value is not None:
+                    extra[key] = value
+            items[code] = SectorInfo(
+                source="ths",
+                code=code,
+                name=name,
+                category="concept",
+                change_percent=_to_float(str(quote.get("199112", ""))),
+                net_inflow=_to_float(str(quote.get("zjjlr", ""))),
+                constituent_count=detail.get("constituent_count"),
+                lead_stock_name=detail.get("lead_stock_name"),
+                extra=extra,
+            )
+
+        return [items[code] for code in sorted(items, key=int)]
+
+    def _fetch_fund_flow_rows(self) -> list[dict[str, Any]]:
+        first_html = _http_get(GN_LIST_PAGE_URL, GN_LIST_PAGE_URL, self.timeout)
+        if _is_challenge_page(first_html):
+            raise RuntimeError("同花顺概念列表触发反爬校验或登录跳转")
+        total_pages = _total_pages(first_html)
+        rows = _parse_fund_flow_rows(first_html)
+        for page in range(2, total_pages + 1):
+            time.sleep(self.page_interval)
+            page_html = _http_get(
+                GN_LIST_INDEX_URL.format(page=page), GN_LIST_PAGE_URL, self.timeout
+            )
+            if _is_challenge_page(page_html):
+                raise RuntimeError(f"同花顺概念列表第 {page} 页触发反爬校验或登录跳转")
+            rows.extend(_parse_fund_flow_rows(page_html))
+        return rows

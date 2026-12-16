@@ -76,7 +76,10 @@ uvicorn app.main:app --reload --port 8000
 
 ### 板块数据获取（后端脚本）
 
-在 `backend` 目录下、激活虚拟环境后运行：
+后端使用说明详见 [backend/README.md](backend/README.md)。
+
+- 同花顺板块数据来源网页：**https://q.10jqka.com.cn/gn/**（同花顺今后统一从该网页获取板块信息）。
+- 在 `backend` 目录下、激活虚拟环境后运行：
 
 ```powershell
 # 测试三个板块数据源（同花顺 / 通达信 / 开盘啦/开盘红）
@@ -86,7 +89,7 @@ python scripts/test_sector_sources.py
 python scripts/fetch_ths_sectors.py
 ```
 
-- 同花顺：已实现，获取行业板块与概念板块，结果写入 `data/sectors.csv` 并更新 `data/data_sources.csv`。
+- 同花顺：已实现，获取该网页全部 390 个概念板块，结果写入 `data/sectors.csv` 并更新 `data/data_sources.csv`。
 - 通达信、开盘啦/开盘红：已预留 `app/data_sources/sector/tdx.py`、`kaipanla.py` 位置，测试程序会标记为"预留（未实现）"。
 
 ### 前端
@@ -101,6 +104,7 @@ npm run dev
 
 ## 文档导航
 
+- [backend/README.md](backend/README.md)：后端使用说明（数据库 CSV 文件、板块数据源与同花顺数据来源网页）。
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)：前后端分层、模块职责、数据流，以及 **AI 文档体系与本项目的关联**。
 - [AGENTS.md](AGENTS.md)：AI 协作规范，规定每次 AI 操作必须记录任务、命令、方案与结果。
 - [docs/ai/README.md](docs/ai/README.md)：AI 文档体系说明与使用流程。

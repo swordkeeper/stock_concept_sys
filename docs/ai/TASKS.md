@@ -8,3 +8,4 @@
 | TASK-001 | 2026-12-16 | 项目初始化与前后端架构搭建 | 已完成 | [TASK-001](tasks/TASK-001-project-scaffold.md) |
 | TASK-002 | 2026-12-16 | 三类数据库文件与板块数据源获取（同花顺实现、通达信/开盘啦预留） | 已完成 | [TASK-002](tasks/TASK-002-sector-data-sources.md) |
 | TASK-003 | 2026-12-16 | 将文件型数据库由 JSON 简化为 CSV | 已完成 | [TASK-003](tasks/TASK-003-csv-storage.md) |
+| TASK-004 | 2026-12-16 | 同花顺板块爬虫：来源网页 https://q.10jqka.com.cn/gn/，完整获取 390 个概念板块 | 已完成 | [TASK-004](tasks/TASK-004-ths-concept-crawler.md) |

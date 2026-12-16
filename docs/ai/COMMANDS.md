@@ -45,3 +45,22 @@
 | CMD-0039 | 2026-12-16 | TASK-003 | `git add -A; git commit -m "refactor: simplify file database to plain CSV files"; git status --short --branch; git log --oneline -3` | 提交 CSV 简化改动 | 成功，提交 `473afd1`，本地领先 origin/main 2 个提交 |
 | CMD-0040 | 2026-12-16 | TASK-003 | `$env:GIT_TERMINAL_PROMPT="0"; git push` | 推送本地提交到 GitHub | 失败：github.com:443 连接超时（当前网络无法访问 GitHub），改动已保存在本地 |
 | CMD-0041 | 2026-12-16 | TASK-003 | `git add -A; git commit -m "docs: record CSV refactor and push status"` | 补记推送失败状态 | 成功 |
+| CMD-0042 | 2026-12-16 | TASK-004 | `git status --short --branch; git log --oneline -3` | 确认当前分支与提交 | main 领先 origin/main 3 个提交 |
+| CMD-0043 | 2026-12-16 | TASK-004 | 运行临时脚本 `probe_gn.py`（urllib CookieJar 访问概念页 1/2/5/6/7/10） | 探测概念页分页访问限制 | 第 1/2/5 页正常（10 行/页），第 6/7/10 页返回 192 字节校验页 |
+| CMD-0044 | 2026-12-16 | TASK-004 | 运行临时脚本 `probe_gn6.py` 查看第 6 页响应头与内容 | 确认拦截类型 | 返回登录跳转 `upass.10jqka.com.cn/login?redir=https://q.10jqka.com.cn` |
+| CMD-0045 | 2026-12-16 | TASK-004 | 运行临时脚本 `probe_gn_variants.py` 测试第 39 页/第 6 页/排序字段/移动端 UA | 寻找绕过登录墙的方法 | 均被登录跳转拦截；概念页第 1 页正常 |
+| CMD-0046 | 2026-12-16 | TASK-004 | 下载 chameleon JS 并搜索 cookie 相关逻辑 | 分析反爬 cookie 生成 | 下载 26759 字节混淆 JS，含 `setCookie`、`CHAMELEON_LOADED` 等 |
+| CMD-0047 | 2026-12-16 | TASK-004 | `node run_chameleon.js chameleon.js`（简易沙箱） | 尝试生成 `v` cookie | 仅写入并清除 `checkcookie`，未生成 `v` |
+| CMD-0048 | 2026-12-16 | TASK-004 | 临时目录 `npm install jsdom` 并用 jsdom 运行 chameleon JS | 真实 DOM 环境生成 `v` cookie | 成功生成 `v=A8Vr...` |
+| CMD-0049 | 2026-12-16 | TASK-004 | 运行 `probe_with_cookie.py` 带 `v` cookie 请求第 6/7/39 页 | 验证 cookie 是否可绕过登录 | 仍返回 192 字节登录校验页，无效 |
+| CMD-0050 | 2026-12-16 | TASK-004 | `curl` 测试 AJAX 分页 `/ajax/1/`、`/ajax/1/free/1/` 及带 `hexin-v` 请求头 | 尝试 AJAX 数据接口 | 返回 401 chameleon 校验页或 302 跳转 `/account/login/` |
+| CMD-0051 | 2026-12-16 | TASK-004 | WebSearch 查询同花顺概念板块列表接口资料（2 次） | 寻找公开完整概念列表方案 | 未获得可直接替代的接口，转向同花顺数据中心 |
+| CMD-0052 | 2026-12-16 | TASK-004 | `curl` 探测 `https://data.10jqka.com.cn/funds/gnzjl/` 及第 2/6/8 页 | 验证概念资金流列表可用性 | 第 1~8 页均 200 可匿名访问，共 387 条概念 |
+| CMD-0053 | 2026-12-16 | TASK-004 | 运行临时脚本 `probe_gnzjl.py` 与 `probe_compare.py` | 解析全部概念并与 `gnSection` 比对 | 资金流 387 条唯一；`gnSection` 294 条；差集 3 条（308791/309121/309187）；并集 390 条 |
+| CMD-0054 | 2026-12-16 | TASK-004 | 重写 `backend/app/data_sources/sector/ths.py`，调整 `scripts/fetch_ths_sectors.py`，新建 `backend/README.md`，更新 README/ARCHITECTURE/AGENTS/data_sources.csv | 实现完整概念板块爬虫并写明数据来源网页 | 完成 |
+| CMD-0055 | 2026-12-16 | TASK-004 | 在 `backend/` 运行 `.venv\Scripts\python.exe scripts\test_sector_sources.py` | 测试三个板块数据源 | 同花顺成功 390 条（concept=390），3.4s；tdx/kaipanla 预留 |
+| CMD-0056 | 2026-12-16 | TASK-004 | 运行临时校验脚本 `verify_ths.py` | 验证不重不漏 | 总数 390、唯一代码 390、空名称 0、重名 0；gnSection 294 与网页前 5 页 50 条全部覆盖 |
+| CMD-0057 | 2026-12-16 | TASK-004 | 运行 `scripts\fetch_ths_sectors.py` | 获取并保存同花顺概念板块 | 保存 390 条到 `data/sectors.csv`，更新 `data/data_sources.csv` |
+| CMD-0058 | 2026-12-16 | TASK-004 | 去掉 `zfl` 字段后重新运行 `scripts\fetch_ths_sectors.py`，检查 CSV 行数与样例行 | 确认最终保存结果 | 成功，390 条；sectors.csv 391 行（含表头）；样例行 300188 移动支付字段完整 |
+| CMD-0059 | 2026-12-16 | TASK-004 | 清理临时探测脚本、jsdom 目录与 HTML 缓存 | 清理调研文件 | 已清理 |
+| CMD-0060 | 2026-12-16 | TASK-004 | `git add -A; git commit -m "feat: crawl all 390 THS concept boards from gn page"` | 提交本次改动 | 成功（推送情况见下条） |

@@ -1,5 +1,7 @@
 """同花顺板块数据获取并保存程序。
 
+数据来源网页: https://q.10jqka.com.cn/gn/
+
 用法（在 backend 目录下）:
     python scripts/fetch_ths_sectors.py
     python scripts/fetch_ths_sectors.py --no-save
@@ -41,8 +43,13 @@ def main() -> int:
     elapsed = time.perf_counter() - started
     counts = Counter(item.category for item in items)
     summary = ", ".join(f"{key}={value}" for key, value in sorted(counts.items()))
-    print(f"[OK] 同花顺板块获取成功: 共 {len(items)} 条（{summary}），耗时 {elapsed:.1f}s")
-    for item in items[:3]:
+    unique_count = len({item.code for item in items})
+    print(f"数据来源网页: {source.source_url}")
+    print(
+        f"[OK] 同花顺板块获取成功: 共 {len(items)} 条（不重复 {unique_count} 条，{summary}），"
+        f"耗时 {elapsed:.1f}s"
+    )
+    for item in items[:5]:
         print(
             f"  - [{item.category}] {item.code} {item.name} "
             f"涨跌幅={item.change_percent} 领涨股={item.lead_stock_name}"
