@@ -53,6 +53,7 @@
 
 - 爬虫现在只做一件事：从 `https://q.10jqka.com.cn/gn/` 首页抓取按 `A~E / F~J / K~O / P~T / U~Z / 数字` 分组的全部概念板块名称，共 351 个，代码与名称均无重复。
 - 结果已保存到 `backend/data/sectors.csv`（351 条）并更新 `backend/data/data_sources.csv`；同花顺数据来源网页已写入后端使用说明文档。
+- 本次改动与之前积压的本地提交均已成功推送到 GitHub `origin/main`。
 
 ## 遗留问题 / 后续建议
 

@@ -73,4 +73,6 @@
 | CMD-0067 | 2026-12-16 | TASK-005 | 在 `backend/` 运行 `.venv\Scripts\python.exe scripts\test_sector_sources.py` 与 `scripts\fetch_ths_sectors.py` | 测试并保存同花顺概念板块列表 | 同花顺成功 351 条（0.3s/0.1s），保存 351 条到 `data/sectors.csv` 并更新 `data_sources.csv` |
 | CMD-0068 | 2026-12-16 | TASK-005 | 检查 `data/sectors.csv`（首尾行、行数）与 `data_sources.csv` | 验证保存结果 | `sectors.csv` 352 行（含表头），首条 `308614 阿尔茨海默概念`，末三条 `3D打印`、`5G`、`6G概念`；ths `last_count=351` |
 | CMD-0069 | 2026-12-16 | TASK-005 | 更新 `backend/README.md`、`README.md`、`docs/ARCHITECTURE.md`、`data_sources.csv`，登记 TASK-005 与命令 | 同步文档与记录 | 完成 |
-| CMD-0070 | 2026-12-16 | TASK-005 | `git add -A; git commit -m "fix: crawl THS homepage letter-grouped concept list only"` | 提交修正 | 成功（推送情况见下条） |
+| CMD-0070 | 2026-12-16 | TASK-005 | `git add -A; git commit -m "fix: crawl THS homepage letter-grouped concept list only"` | 提交修正 | 成功，提交 `7adbc95` |
+| CMD-0071 | 2026-12-16 | TASK-005 | `$env:GIT_TERMINAL_PROMPT="0"; git push` | 推送本地提交到 GitHub | 成功，`1e01176..7adbc95 main -> main`，本地与 origin/main 同步（历史积压提交一并推送） |
+| CMD-0072 | 2026-12-16 | TASK-005 | `git add -A; git commit -m "docs: record THS category list fix"` | 补记推送成功状态 | 成功 |
