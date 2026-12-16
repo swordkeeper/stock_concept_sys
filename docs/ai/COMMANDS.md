@@ -90,3 +90,4 @@
 | CMD-0084 | 2026-12-16 | TASK-006 | 后台运行 `scripts\fetch_ths_concept_stocks.py --interval 0.08` 抓取全部 351 个概念，运行到第 16 个概念时手动停止；删除临时部分结果 `data/concept_stocks.json` | 评估匿名全量抓取可行性 | 多数概念页数 >5，只能拿到前 50 只；确认必须登录 Cookie 才能抓全，已删除部分结果文件 |
 | CMD-0085 | 2026-12-16 | TASK-006 | AskUserQuestion 询问同花顺登录限制处理方式 | 让用户决定如何继续 | 用户选择“我提供登录 Cookie（推荐）”，等待用户提供 Cookie |
 | CMD-0086 | 2026-12-16 | TASK-006 | 更新 `backend/README.md`、`README.md`、`docs/ARCHITECTURE.md`，新增 TASK-006 记录与 TASKS 索引 | 同步文档与过程记录 | 完成 |
+| CMD-0087 | 2026-12-16 | TASK-006 | `git add -A; git commit -m "feat: crawl THS concept constituents with pagination to JSON"`；`git push` | 提交并推送阶段成果 | 提交 `e039ff6` 已推送至 `origin/main`（`daddd44..e039ff6`） |
