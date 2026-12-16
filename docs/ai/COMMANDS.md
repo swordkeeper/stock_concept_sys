@@ -63,4 +63,6 @@
 | CMD-0057 | 2026-12-16 | TASK-004 | 运行 `scripts\fetch_ths_sectors.py` | 获取并保存同花顺概念板块 | 保存 390 条到 `data/sectors.csv`，更新 `data/data_sources.csv` |
 | CMD-0058 | 2026-12-16 | TASK-004 | 去掉 `zfl` 字段后重新运行 `scripts\fetch_ths_sectors.py`，检查 CSV 行数与样例行 | 确认最终保存结果 | 成功，390 条；sectors.csv 391 行（含表头）；样例行 300188 移动支付字段完整 |
 | CMD-0059 | 2026-12-16 | TASK-004 | 清理临时探测脚本、jsdom 目录与 HTML 缓存 | 清理调研文件 | 已清理 |
-| CMD-0060 | 2026-12-16 | TASK-004 | `git add -A; git commit -m "feat: crawl all 390 THS concept boards from gn page"` | 提交本次改动 | 成功（推送情况见下条） |
+| CMD-0060 | 2026-12-16 | TASK-004 | `git add -A; git commit -m "feat: crawl all 390 THS concept boards from gn page"` | 提交本次改动 | 成功，提交 `08d8b9f`，本地领先 origin/main 4 个提交 |
+| CMD-0061 | 2026-12-16 | TASK-004 | `$env:GIT_TERMINAL_PROMPT="0"; git push` | 推送提交到 GitHub | 失败：github.com 域名解析失败（当前网络无法访问 GitHub） |
+| CMD-0062 | 2026-12-16 | TASK-004 | `git add -A; git commit -m "docs: record THS crawler and push status"` | 补记推送失败状态 | 成功 |

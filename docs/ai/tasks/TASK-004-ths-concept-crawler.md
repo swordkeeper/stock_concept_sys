@@ -69,6 +69,7 @@
 - 同花顺板块数据来源网页已在 `backend/README.md`、`README.md`、`docs/ARCHITECTURE.md`、`data_sources.csv` 中写明为 `https://q.10jqka.com.cn/gn/`。
 - 爬虫可一次获取全部 390 个概念板块，代码与名称均无重复、无遗漏（覆盖 `gnSection` 及网页前 5 页全部概念，总数与网页分页一致）。
 - 已保存 390 条到 `backend/data/sectors.csv`，并更新 `backend/data/data_sources.csv`。
+- 改动已提交本地 `main`（`08d8b9f`）；推送因本机无法解析 github.com 失败，网络恢复后执行 `git push` 即可。
 
 ## 遗留问题 / 后续建议
 
