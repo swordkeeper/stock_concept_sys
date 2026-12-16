@@ -42,4 +42,6 @@
 | CMD-0036 | 2026-12-16 | TASK-003 | 删除 `backend/data/*.json`，新建 `data_sources.csv`、`stocks.csv`、`sectors.csv`，重写 `app/storage/file_store.py` 为 CSV 实现 | 按用户要求将数据库简化为明文 CSV | 完成 |
 | CMD-0037 | 2026-12-16 | TASK-003 | 在 `backend/` 运行 `.venv\Scripts\python.exe scripts\test_sector_sources.py` 与 `scripts\fetch_ths_sectors.py` | 验证 CSV 存储下的测试与抓取保存 | 测试同花顺 388 条成功；抓取保存 388 条到 `data/sectors.csv` 并更新 `data/data_sources.csv` |
 | CMD-0038 | 2026-12-16 | TASK-003 | `Get-Content data\data_sources.csv` / `sectors.csv` 及行数字节数统计 | 校验 CSV 内容 | `data_sources.csv` 4 行、ths last_count=388；`sectors.csv` 389 行（含表头）、53813 字节 |
-| CMD-0039 | 2026-12-16 | TASK-003 | `git add -A; git commit -m "refactor: simplify file database to plain CSV files"` | 提交 CSV 简化改动 | 成功（推送情况见下一条） |
+| CMD-0039 | 2026-12-16 | TASK-003 | `git add -A; git commit -m "refactor: simplify file database to plain CSV files"; git status --short --branch; git log --oneline -3` | 提交 CSV 简化改动 | 成功，提交 `473afd1`，本地领先 origin/main 2 个提交 |
+| CMD-0040 | 2026-12-16 | TASK-003 | `$env:GIT_TERMINAL_PROMPT="0"; git push` | 推送本地提交到 GitHub | 失败：github.com:443 连接超时（当前网络无法访问 GitHub），改动已保存在本地 |
+| CMD-0041 | 2026-12-16 | TASK-003 | `git add -A; git commit -m "docs: record CSV refactor and push status"` | 补记推送失败状态 | 成功 |
