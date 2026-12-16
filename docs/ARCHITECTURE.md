@@ -1,0 +1,69 @@
+# 架构说明
+
+## 1. 总体结构
+
+```text
+┌─────────────────────────── frontend/ (Vite + React + TS) ───────────────────────────┐
+│ pages/Dashboard → hooks/useQuotes → api/stocks → api/client (fetch /api/v1/...)      │
+│ components/StockCard、types/stock、styles/index.css                                   │
+└──────────────────────────────────────┬───────────────────────────────────────────────┘
+                                       │ Vite dev proxy: /api → http://localhost:8000
+┌──────────────────────────────────────▼───────────────────────────────────────────────┐
+│ backend/ (FastAPI)                                                                    │
+│ api/v1/routes/stocks.py → services/stock_service.py → data_sources/                   │
+│     schemas/stock.py             core/config.py              base.py / mock_source.py  │
+│ main.py：CORS、/api/v1 挂载、/health                                                  │
+└──────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+## 2. 后端分层
+
+| 目录 | 职责 |
+| --- | --- |
+| `app/main.py` | 创建 FastAPI 应用，配置 CORS，挂载 `/api/v1` 与 `/health` |
+| `app/core/config.py` | 环境变量与运行配置（pydantic-settings），读取 `.env` |
+| `app/api/v1/router.py` | v1 路由汇总 |
+| `app/api/v1/routes/` | 路由与参数解析，不写业务逻辑 |
+| `app/schemas/` | Pydantic 请求/响应模型（`StockQuote`） |
+| `app/services/` | 业务编排，屏蔽数据源细节 |
+| `app/data_sources/` | 行情数据源接口 `MarketDataSource` 与示例实现 `MockMarketDataSource` |
+
+**扩展方式**：接入真实行情时新增 `data_sources/xxx_source.py` 实现 `MarketDataSource`，在 `services/stock_service.py` 的工厂函数中替换即可，路由与前端无需改动。
+
+### 现有接口
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| GET | `/health` | 健康检查 |
+| GET | `/api/v1/stocks/quotes` | 行情列表（当前为示例数据） |
+| GET | `/api/v1/stocks/{symbol}/quote` | 单只股票行情，未知代码返回 404 |
+
+## 3. 前端分层
+
+| 目录 | 职责 |
+| --- | --- |
+| `src/api/client.ts` | 统一 `fetch` 封装、错误处理、`/api/v1` 前缀 |
+| `src/api/stocks.ts` | 行情接口函数 |
+| `src/hooks/useQuotes.ts` | 行情加载与 loading / error 状态 |
+| `src/components/` | 无状态展示组件（`StockCard`） |
+| `src/pages/` | 页面级组合（`Dashboard`） |
+| `src/types/` | 与后端响应对齐的 TypeScript 类型 |
+| `src/styles/` | 全局与组件样式 |
+
+**开发代理**：`vite.config.ts` 将 `/api` 代理至 `http://localhost:8000`，生产环境可通过反向代理或环境变量配置后端地址。
+
+## 4. AI 文档体系与本项目的关联
+
+项目分为两个层面：
+
+1. **运行时层**：`frontend/` 与 `backend/`，即上文描述的代码架构。
+2. **过程层**：`AGENTS.md` 与 `docs/ai/`，记录 AI 如何一步步构造和演进运行时层。
+
+| 项目资产 | 关联的 AI 文档 | 关联方式 |
+| --- | --- | --- |
+| 根 `README.md` | `AGENTS.md`、`docs/ai/README.md` | README 导航指向 AI 文档，AI 文档约束所有后续 AI 操作 |
+| 本架构文档 | `docs/ai/TASKS.md`、`docs/ai/tasks/` | 每条任务记录架构决策（选型、分层、取舍）与实施步骤 |
+| 代码与 Git 提交 | `docs/ai/COMMANDS.md`、任务记录"关联提交"字段 | 命令台账记录操作动作，任务记录记录结果，可与提交互相印证 |
+| 未来功能迭代 | 新增 `docs/ai/tasks/TASK-XXX-*.md` | 任何新增/修复/重构都必须先登记任务，再改代码，再记录结果 |
+
+AI 文档体系不参与构建与运行，不影响前后端性能；它的价值在于让项目的每一次 AI 介入都可审计、可复现、可交接。具体规则见 [`../AGENTS.md`](../AGENTS.md) 与 [`ai/README.md`](ai/README.md)。

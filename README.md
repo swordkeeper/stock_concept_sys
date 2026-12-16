@@ -1,0 +1,85 @@
+# stock_concept_sys · 股票概念辅助系统
+
+面向个人研究的股票辅助工具，提供**行情观察、概念追踪、辅助决策**能力。本项目仅用于学习与研究，不接入真实交易，不构成投资建议。
+
+## 技术栈
+
+| 层 | 技术 |
+| --- | --- |
+| 前端 | Vite + React 18 + TypeScript |
+| 后端 | Python 3.11+ / FastAPI / Uvicorn / pydantic-settings |
+| 通信 | REST，`/api/v1`，开发环境由 Vite 代理 |
+
+## 目录结构
+
+```text
+stock_concept_sys/
+├─ AGENTS.md               # AI 协作规范（任何 AI 操作必读）
+├─ README.md               # 本文件
+├─ docs/
+│  ├─ ARCHITECTURE.md      # 前后端架构说明
+│  └─ ai/                  # AI 任务、命令与过程记录
+│     ├─ README.md
+│     ├─ TASKS.md
+│     ├─ COMMANDS.md
+│     ├─ tasks/
+│     └─ templates/
+├─ backend/
+│  ├─ requirements.txt
+│  ├─ .env.example
+│  └─ app/
+│     ├─ main.py           # 应用入口、CORS、/health
+│     ├─ core/config.py    # 配置
+│     ├─ api/v1/           # 路由层
+│     ├─ schemas/          # Pydantic 模型
+│     ├─ services/         # 业务层
+│     └─ data_sources/     # 行情数据源抽象与实现
+└─ frontend/
+   ├─ package.json
+   ├─ vite.config.ts
+   ├─ index.html
+   └─ src/
+      ├─ main.tsx / App.tsx
+      ├─ api/              # 请求封装
+      ├─ hooks/            # 数据逻辑
+      ├─ components/       # 展示组件
+      ├─ pages/            # 页面
+      ├─ types/            # 类型定义
+      └─ styles/           # 样式
+```
+
+## 快速开始
+
+### 后端
+
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+```
+
+- 健康检查：`http://localhost:8000/health`
+- 行情列表：`http://localhost:8000/api/v1/stocks/quotes`
+- 接口文档：`http://localhost:8000/docs`
+
+### 前端
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+打开 `http://localhost:5173`，`/api` 请求会被代理到后端 `http://localhost:8000`。
+
+## 文档导航
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)：前后端分层、模块职责、数据流，以及 **AI 文档体系与本项目的关联**。
+- [AGENTS.md](AGENTS.md)：AI 协作规范，规定每次 AI 操作必须记录任务、命令、方案与结果。
+- [docs/ai/README.md](docs/ai/README.md)：AI 文档体系说明与使用流程。
+- [docs/ai/TASKS.md](docs/ai/TASKS.md)：AI 任务索引。
+- [docs/ai/COMMANDS.md](docs/ai/COMMANDS.md)：AI 命令台账。
+
+> 只要 AI 参与了本项目的任何操作，就必须按 `AGENTS.md` 在 `docs/ai/` 中留下记录。
