@@ -103,4 +103,4 @@
 | CMD-0097 | 2026-12-16 | TASK-006 | 清理临时 Cookie 副本/调试脚本，更新 `backend/README.md`、`README.md`、`docs/ARCHITECTURE.md`、TASK-006、TASKS、COMMANDS | 同步文档与记录 | 完成，清理临时文件 99 项 |
 | CMD-0098 | 2026-12-16 | TASK-006 | `git add -A; git commit -m "feat: fetch all THS concept constituents via blockrank API"`；`git push` | 提交并推送最终结果 | 提交 `9e276fa` 已推送至 `origin/main`（`e25c6fa..9e276fa`），包含 `backend/data/concept_stocks.json` |
 | CMD-0099 | 2026-12-17 | TASK-007 | 编辑 `backend/README.md`、`docs/ARCHITECTURE.md`、TASK-005/006，新增 TASK-007 与索引 | 记录同花顺概念列表与概念成分股获取的方法和细节 | 完成：`backend/README.md` 增加完整接口地址、HTML 结构、解析规则、字段映射、重试并发、输出结构、校验数据和 5 个计数差异说明 |
-| CMD-0100 | 2026-12-17 | TASK-007 | `git add -A; git commit -m "docs: detail THS concept list and constituent crawling methods"`；`git push` | 提交并推送文档更新 | 待记录 |
+| CMD-0100 | 2026-12-17 | TASK-007 | `git add -A; git commit -m "docs: detail THS concept list and constituent crawling methods"`；`git push` | 提交并推送文档更新 | 提交 `a295bd6` 已推送至 `origin/main`（`90704f4..a295bd6`） |
