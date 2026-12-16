@@ -27,10 +27,10 @@ stock_concept_sys/
 ├─ backend/
 │  ├─ requirements.txt
 │  ├─ .env.example
-│  ├─ data/                # 文件型数据库
-│  │  ├─ data_sources.json # 数据源信息（同花顺/通达信/开盘啦）
-│  │  ├─ stocks.json       # 个股信息（预留）
-│  │  └─ sectors.json      # 板块信息（按数据源保存）
+│  ├─ data/                # 文件型数据库（CSV）
+│  │  ├─ data_sources.csv  # 数据源信息（同花顺/通达信/开盘啦）
+│  │  ├─ stocks.csv        # 个股信息（预留）
+│  │  └─ sectors.csv       # 板块信息（按数据源保存）
 │  ├─ scripts/
 │  │  ├─ test_sector_sources.py  # 三个板块数据源测试程序
 │  │  └─ fetch_ths_sectors.py    # 同花顺板块获取并保存
@@ -82,11 +82,11 @@ uvicorn app.main:app --reload --port 8000
 # 测试三个板块数据源（同花顺 / 通达信 / 开盘啦/开盘红）
 python scripts/test_sector_sources.py
 
-# 获取同花顺板块数据并保存到 backend/data/sectors.json
+# 获取同花顺板块数据并保存到 backend/data/sectors.csv
 python scripts/fetch_ths_sectors.py
 ```
 
-- 同花顺：已实现，获取行业板块与概念板块，结果写入 `data/sectors.json` 并更新 `data/data_sources.json`。
+- 同花顺：已实现，获取行业板块与概念板块，结果写入 `data/sectors.csv` 并更新 `data/data_sources.csv`。
 - 通达信、开盘啦/开盘红：已预留 `app/data_sources/sector/tdx.py`、`kaipanla.py` 位置，测试程序会标记为"预留（未实现）"。
 
 ### 前端

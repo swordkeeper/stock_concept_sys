@@ -38,4 +38,8 @@
 | CMD-0032 | 2026-12-16 | TASK-002 | `from app.main import app` 导入检查 | 验证后端应用可导入 | 导入成功，标题 Stock Concept Sys API（首次打印路由属性报 `_IncludedRouter` 无 `path`，改用 getattr 后通过） |
 | CMD-0033 | 2026-12-16 | TASK-002 | 临时启动 uvicorn（8123 端口）并 `curl /health`、`/api/v1/stocks/quotes`，随后停止进程 | 验证后端接口可访问 | `/health` 返回 `{"status":"ok"}`；行情接口返回贵州茅台、宁德时代示例数据 |
 | CMD-0034 | 2026-12-16 | TASK-002 | `Remove-Item` 清理临时调试脚本与 HTML 缓存 | 清理调研产生的临时文件 | 已清理 |
-| CMD-0035 | 2026-12-16 | TASK-002 | `git add -A; git commit -m "feat: add file database and sector data sources with THS crawler"; git push` | 提交并推送 TASK-002 成果 | 成功，已推送至 origin/main |
+| CMD-0035 | 2026-12-16 | TASK-002 | `git add -A; git commit -m "feat: add file database and sector data sources with THS crawler"; git push` | 提交并推送 TASK-002 成果 | 提交 `2423b08` 成功；推送失败（Connection was reset），后续重试显示 github.com:443 无法连接，本地领先 origin/main 1 个提交 |
+| CMD-0036 | 2026-12-16 | TASK-003 | 删除 `backend/data/*.json`，新建 `data_sources.csv`、`stocks.csv`、`sectors.csv`，重写 `app/storage/file_store.py` 为 CSV 实现 | 按用户要求将数据库简化为明文 CSV | 完成 |
+| CMD-0037 | 2026-12-16 | TASK-003 | 在 `backend/` 运行 `.venv\Scripts\python.exe scripts\test_sector_sources.py` 与 `scripts\fetch_ths_sectors.py` | 验证 CSV 存储下的测试与抓取保存 | 测试同花顺 388 条成功；抓取保存 388 条到 `data/sectors.csv` 并更新 `data/data_sources.csv` |
+| CMD-0038 | 2026-12-16 | TASK-003 | `Get-Content data\data_sources.csv` / `sectors.csv` 及行数字节数统计 | 校验 CSV 内容 | `data_sources.csv` 4 行、ths last_count=388；`sectors.csv` 389 行（含表头）、53813 字节 |
+| CMD-0039 | 2026-12-16 | TASK-003 | `git add -A; git commit -m "refactor: simplify file database to plain CSV files"` | 提交 CSV 简化改动 | 成功（推送情况见下一条） |

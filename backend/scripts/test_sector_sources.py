@@ -78,13 +78,12 @@ def main() -> int:
         results.append((source_id, source.source_name, f"成功：{len(items)} 条"))
 
         if args.save:
-            entry = store.save_sector_items(
+            saved = store.save_sector_items(
                 source_id=source.source_id,
                 source_name=source.source_name,
                 items=[item.to_dict() for item in items],
-                meta={"counts_by_category": dict(sorted(counts.items()))},
             )
-            print(f"  已保存到 {store.sectors_file}（{entry['count']} 条）")
+            print(f"  已保存到 {store.sectors_file}（{saved} 条）")
 
     print("\n=== 测试结果汇总 ===")
     for source_id, source_name, status in results:

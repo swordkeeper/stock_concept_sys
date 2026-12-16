@@ -40,13 +40,15 @@
 
 ## 3. 数据存储（文件型数据库）
 
-系统数据库由 `backend/data/` 下的几个 JSON 文件组成，由 `app/storage/file_store.py` 中的 `FileStore` 统一读写（UTF-8、原子写入）：
+系统数据库由 `backend/data/` 下的三个明文 CSV 文件组成，由 `app/storage/file_store.py` 中的 `FileStore` 统一读写（UTF-8 带 BOM，方便 Excel 直接打开；临时文件 + 替换的原子写入）：
 
-| 文件 | 类别 | 说明 |
+| 文件 | 类别 | 列 |
 | --- | --- | --- |
-| `data/data_sources.json` | 数据源信息 | 登记数据源（同花顺 / 通达信 / 开盘啦/开盘红）、状态（`enabled` / `reserved`）、最近获取时间、条数与错误 |
-| `data/stocks.json` | 个股信息 | 预留文件，待个股数据源接入后写入 |
-| `data/sectors.json` | 板块信息 | 按数据源保存最近一次获取结果：`sources.<id>.items` |
+| `data/data_sources.csv` | 数据源信息 | `id,name,category,position,status,source_url,description,last_fetched_at,last_count,last_error` |
+| `data/stocks.csv` | 个股信息 | `symbol,name,market,source,updated_at`（预留，暂无数据） |
+| `data/sectors.csv` | 板块信息 | `source,source_name,category,code,name,change_percent,total_volume,total_amount,net_inflow,up_count,down_count,avg_price,constituent_count,lead_stock_*,extras,fetched_at` |
+
+保存某数据源的板块数据时，会先删除该数据源旧行再写入新行，并回写 `data_sources.csv` 的状态、获取时间、条数与错误信息。
 
 ## 4. 板块数据源获取
 
@@ -63,7 +65,7 @@
 脚本（`backend/scripts/`）：
 
 - `test_sector_sources.py`：依次测试三个数据源，输出成功/预留/失败与样例；`--save` 会保存成功获取的数据。
-- `fetch_ths_sectors.py`：调用同花顺数据源并保存到 `data/sectors.json`，同步更新 `data/data_sources.json`。
+- `fetch_ths_sectors.py`：调用同花顺数据源并保存到 `data/sectors.csv`，同步更新 `data/data_sources.csv`。
 
 实现要点：
 
@@ -71,22 +73,11 @@
 - 分页采用非 AJAX 的 `/page/{n}/` 地址（AJAX 接口会返回 401 chameleon 校验）；同花顺对短时间高频翻页会返回 chameleon 校验页，代码通过 `_is_challenge_page` 识别并明确报错，避免静默丢数据。
 - 概念板块列表来自概念页内嵌的 `gnSection`（约 294 条，含板块代码、涨跌幅、净流入），首页表格补充最新概念的上市日期、驱动事件、成分股数量等信息。
 
-数据结构示例（`sectors.json`）：
+数据结构示例（`sectors.csv` 前两行）：
 
-```json
-{
-  "updated_at": "2026-12-16T22:37:59+08:00",
-  "sources": {
-    "ths": {
-      "source": "ths",
-      "source_name": "同花顺",
-      "fetched_at": "2026-12-16T22:37:59+08:00",
-      "count": 388,
-      "counts_by_category": { "concept": 298, "industry": 90 },
-      "items": [{ "source": "ths", "code": "881267", "name": "能源金属", "category": "industry", "change_percent": 1.61 }]
-    }
-  }
-}
+```csv
+source,source_name,category,code,name,change_percent,total_volume,total_amount,net_inflow,up_count,down_count,avg_price,constituent_count,lead_stock_name,lead_stock_symbol,lead_stock_price,lead_stock_change_percent,extras,fetched_at
+ths,同花顺,industry,881267,能源金属,1.61,305.56,82.81,2.16,12,2,27.1,,永杉锂业,603399,10.74,10.04,,2026-12-16T22:40:45+08:00
 ```
 
 ## 5. 前端分层

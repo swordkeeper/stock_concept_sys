@@ -7,3 +7,4 @@
 | TASK-000 | 2026-12-16 | 初始化 Git 仓库并绑定远程 | 已完成 | [TASK-000](tasks/TASK-000-git-init.md) |
 | TASK-001 | 2026-12-16 | 项目初始化与前后端架构搭建 | 已完成 | [TASK-001](tasks/TASK-001-project-scaffold.md) |
 | TASK-002 | 2026-12-16 | 三类数据库文件与板块数据源获取（同花顺实现、通达信/开盘啦预留） | 已完成 | [TASK-002](tasks/TASK-002-sector-data-sources.md) |
+| TASK-003 | 2026-12-16 | 将文件型数据库由 JSON 简化为 CSV | 已完成 | [TASK-003](tasks/TASK-003-csv-storage.md) |

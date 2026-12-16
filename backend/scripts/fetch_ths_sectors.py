@@ -52,13 +52,12 @@ def main() -> int:
         print("已指定 --no-save，未写入数据库文件")
         return 0
 
-    entry = store.save_sector_items(
+    saved = store.save_sector_items(
         source_id=source.source_id,
         source_name=source.source_name,
         items=[item.to_dict() for item in items],
-        meta={"counts_by_category": dict(sorted(counts.items()))},
     )
-    print(f"[SAVED] 板块信息 -> {store.sectors_file}（{entry['count']} 条）")
+    print(f"[SAVED] 板块信息 -> {store.sectors_file}（{saved} 条）")
     print(f"[SAVED] 数据源信息 -> {store.data_sources_file}")
     return 0
 

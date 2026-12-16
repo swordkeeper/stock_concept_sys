@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 import json
 import os
 from datetime import datetime
@@ -8,106 +9,112 @@ from typing import Any
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
+DATA_SOURCE_FIELDS = [
+    "id", "name", "category", "position", "status", "source_url",
+    "description", "last_fetched_at", "last_count", "last_error",
+]
+STOCK_FIELDS = ["symbol", "name", "market", "source", "updated_at"]
+SECTOR_FIELDS = [
+    "source", "source_name", "category", "code", "name", "change_percent",
+    "total_volume", "total_amount", "net_inflow", "up_count", "down_count",
+    "avg_price", "constituent_count", "lead_stock_name", "lead_stock_symbol",
+    "lead_stock_price", "lead_stock_change_percent", "extras", "fetched_at",
+]
+
 
 def now_iso() -> str:
     return datetime.now().astimezone().isoformat(timespec="seconds")
 
 
 class FileStore:
-    """文件型数据库：维护数据源信息、个股信息、板块信息三个 JSON 文件。"""
+    """文件型数据库：用三个 CSV 文件保存数据源信息、个股信息、板块信息。"""
 
     def __init__(self, data_dir: Path | None = None) -> None:
         self.data_dir = Path(data_dir) if data_dir is not None else DATA_DIR
         self.data_dir.mkdir(parents=True, exist_ok=True)
-        self.data_sources_file = self.data_dir / "data_sources.json"
-        self.stocks_file = self.data_dir / "stocks.json"
-        self.sectors_file = self.data_dir / "sectors.json"
-        self._ensure_files()
+        self.data_sources_file = self.data_dir / "data_sources.csv"
+        self.stocks_file = self.data_dir / "stocks.csv"
+        self.sectors_file = self.data_dir / "sectors.csv"
+        self._ensure_file(self.data_sources_file, DATA_SOURCE_FIELDS)
+        self._ensure_file(self.stocks_file, STOCK_FIELDS)
+        self._ensure_file(self.sectors_file, SECTOR_FIELDS)
 
-    def _ensure_files(self) -> None:
-        defaults: dict[Path, dict[str, Any]] = {
-            self.data_sources_file: {"updated_at": None, "items": []},
-            self.stocks_file: {"updated_at": None, "items": []},
-            self.sectors_file: {"updated_at": None, "sources": {}},
-        }
-        for path, default in defaults.items():
-            if not path.exists():
-                self._write(path, default)
-
-    def _read(self, path: Path, default: dict[str, Any]) -> dict[str, Any]:
+    def _ensure_file(self, path: Path, fields: list[str]) -> None:
         if not path.exists():
-            return default
-        try:
-            with path.open("r", encoding="utf-8") as file:
-                data = json.load(file)
-        except (json.JSONDecodeError, OSError):
-            return default
-        return data if isinstance(data, dict) else default
+            self._write_rows(path, fields, [])
 
-    def _write(self, path: Path, data: dict[str, Any]) -> None:
+    def _read_rows(self, path: Path, fields: list[str]) -> list[dict[str, str]]:
+        if not path.exists():
+            return []
+        with path.open("r", encoding="utf-8-sig", newline="") as file:
+            reader = csv.DictReader(file)
+            return [{field: (row.get(field) or "") for field in fields} for row in reader]
+
+    def _write_rows(self, path: Path, fields: list[str], rows: list[dict[str, Any]]) -> None:
         tmp_path = path.with_suffix(path.suffix + ".tmp")
-        with tmp_path.open("w", encoding="utf-8", newline="\n") as file:
-            json.dump(data, file, ensure_ascii=False, indent=2)
-            file.write("\n")
+        with tmp_path.open("w", encoding="utf-8-sig", newline="") as file:
+            writer = csv.DictWriter(file, fieldnames=fields, extrasaction="ignore")
+            writer.writeheader()
+            writer.writerows(rows)
         os.replace(tmp_path, path)
 
-    def load_data_sources(self) -> list[dict[str, Any]]:
-        data = self._read(self.data_sources_file, {"updated_at": None, "items": []})
-        items = data.get("items", [])
-        return items if isinstance(items, list) else []
+    def load_data_sources(self) -> list[dict[str, str]]:
+        return self._read_rows(self.data_sources_file, DATA_SOURCE_FIELDS)
 
     def update_data_source(self, source_id: str, **fields: Any) -> None:
-        data = self._read(
-            self.data_sources_file,
-            {"updated_at": None, "description": "数据源信息文件", "items": []},
-        )
-        items = data.get("items", [])
-        if not isinstance(items, list):
-            items = []
-        for item in items:
-            if isinstance(item, dict) and item.get("id") == source_id:
-                item.update(fields)
+        rows = self.load_data_sources()
+        clean = {key: ("" if value is None else str(value)) for key, value in fields.items()}
+        for row in rows:
+            if row.get("id") == source_id:
+                row.update(clean)
                 break
         else:
-            items.append({"id": source_id, **fields})
-        data["items"] = items
-        data["updated_at"] = now_iso()
-        self._write(self.data_sources_file, data)
+            rows.append({"id": source_id, **clean})
+        self._write_rows(self.data_sources_file, DATA_SOURCE_FIELDS, rows)
 
-    def load_stocks(self) -> dict[str, Any]:
-        return self._read(self.stocks_file, {"updated_at": None, "items": []})
+    def load_stocks(self) -> list[dict[str, str]]:
+        return self._read_rows(self.stocks_file, STOCK_FIELDS)
 
-    def load_sectors(self) -> dict[str, Any]:
-        return self._read(self.sectors_file, {"updated_at": None, "sources": {}})
+    def load_sectors(self, source_id: str | None = None) -> list[dict[str, str]]:
+        rows = self._read_rows(self.sectors_file, SECTOR_FIELDS)
+        if source_id is not None:
+            rows = [row for row in rows if row["source"] == source_id]
+        return rows
 
     def save_sector_items(
         self,
         source_id: str,
         source_name: str,
         items: list[dict[str, Any]],
-        meta: dict[str, Any] | None = None,
-    ) -> dict[str, Any]:
-        data = self._read(
-            self.sectors_file,
-            {"updated_at": None, "description": "板块信息文件", "sources": {}},
-        )
-        sources = data.get("sources")
-        if not isinstance(sources, dict):
-            sources = {}
+    ) -> int:
+        """覆盖写入某数据源的板块数据，并回写数据源信息。"""
         timestamp = now_iso()
-        entry: dict[str, Any] = {
-            "source": source_id,
-            "source_name": source_name,
-            "fetched_at": timestamp,
-            "count": len(items),
-            "items": items,
-        }
-        if meta:
-            entry.update(meta)
-        sources[source_id] = entry
-        data["sources"] = sources
-        data["updated_at"] = timestamp
-        self._write(self.sectors_file, data)
+        rows = [row for row in self.load_sectors() if row["source"] != source_id]
+        for item in items:
+            extras = item.get("extra") or {}
+            row = {
+                "source": source_id,
+                "source_name": source_name,
+                "category": item.get("category"),
+                "code": item.get("code"),
+                "name": item.get("name"),
+                "change_percent": item.get("change_percent"),
+                "total_volume": item.get("total_volume"),
+                "total_amount": item.get("total_amount"),
+                "net_inflow": item.get("net_inflow"),
+                "up_count": item.get("up_count"),
+                "down_count": item.get("down_count"),
+                "avg_price": item.get("avg_price"),
+                "constituent_count": item.get("constituent_count"),
+                "lead_stock_name": item.get("lead_stock_name"),
+                "lead_stock_symbol": item.get("lead_stock_symbol"),
+                "lead_stock_price": item.get("lead_stock_price"),
+                "lead_stock_change_percent": item.get("lead_stock_change_percent"),
+                "extras": json.dumps(extras, ensure_ascii=False) if extras else "",
+                "fetched_at": timestamp,
+            }
+            rows.append({key: ("" if value is None else value) for key, value in row.items()})
+        self._write_rows(self.sectors_file, SECTOR_FIELDS, rows)
         self.update_data_source(
             source_id,
             status="enabled",
@@ -115,4 +122,4 @@ class FileStore:
             last_count=len(items),
             last_error=None,
         )
-        return entry
+        return len(items)
