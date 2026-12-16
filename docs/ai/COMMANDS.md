@@ -100,4 +100,5 @@
 | CMD-0094 | 2026-12-16 | TASK-006 | 排查数量差异（`debug_blockrank.py`/`debug_blockrank2.py`）；运行 `--retry-incomplete --workers 2` | 重试未完成概念并核对差异 | `抽水蓄能` 等 5 个概念接口 `subcodeCount` 比 `items` 多 1~2，明细无空值无重复；重跑后 345 完整、6 未完成、64571 条关系 |
 | CMD-0095 | 2026-12-16 | TASK-006 | 修改 `ths_stocks.py` 完成判定为“`items` 全部解析即完成”（保留 `total_count`），再次 `--retry-incomplete --workers 2` | 补齐剩余概念 | 351/351 完整，64753 条关系，已保存 `backend/data/concept_stocks.json`（5.6MB） |
 | CMD-0096 | 2026-12-16 | TASK-006 | 运行临时脚本 `validate_concept_stocks.py` 校验 JSON | 验证完整性 | 351 个概念、唯一代码 351、与 sectors.csv 完全一致；complete=351；关系 64753；空名称 0、非法代码 0、概念内重复 0；人工智能 1088 只含 301391 卡莱特 |
-| CMD-0097 | 2026-12-16 | TASK-006 | 清理临时 Cookie 副本/调试脚本，更新 `backend/README.md`、`README.md`、`docs/ARCHITECTURE.md`、TASK-006、TASKS、COMMANDS | 同步文档与记录 | 完成 |
+| CMD-0097 | 2026-12-16 | TASK-006 | 清理临时 Cookie 副本/调试脚本，更新 `backend/README.md`、`README.md`、`docs/ARCHITECTURE.md`、TASK-006、TASKS、COMMANDS | 同步文档与记录 | 完成，清理临时文件 99 项 |
+| CMD-0098 | 2026-12-16 | TASK-006 | `git add -A; git commit -m "feat: fetch all THS concept constituents via blockrank API"`；`git push` | 提交并推送最终结果 | 提交 `9e276fa` 已推送至 `origin/main`（`e25c6fa..9e276fa`），包含 `backend/data/concept_stocks.json` |
