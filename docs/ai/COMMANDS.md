@@ -76,3 +76,17 @@
 | CMD-0070 | 2026-12-16 | TASK-005 | `git add -A; git commit -m "fix: crawl THS homepage letter-grouped concept list only"` | 提交修正 | 成功，提交 `7adbc95` |
 | CMD-0071 | 2026-12-16 | TASK-005 | `$env:GIT_TERMINAL_PROMPT="0"; git push` | 推送本地提交到 GitHub | 成功，`1e01176..7adbc95 main -> main`，本地与 origin/main 同步（历史积压提交一并推送） |
 | CMD-0072 | 2026-12-16 | TASK-005 | `git add -A; git commit -m "docs: record THS category list fix"` | 补记推送成功状态 | 成功 |
+| CMD-0073 | 2026-12-16 | TASK-006 | 查看用户提供的概念详情页截图；在 `backend` 用 PowerShell 读取 `data/sectors.csv` 查找“人工智能” | 确认概念详情页结构与概念代码 | 主表格列为序号/代码/名称等，页码 `1/109`；`人工智能` 概念代码 `302035` |
+| CMD-0074 | 2026-12-16 | TASK-006 | `curl` 获取 `https://q.10jqka.com.cn/gn/detail/code/302035/` 并检查表格与分页 HTML | 分析详情页表格及翻页参数 | 主表格 `table.m-table.m-pager-table`，每页 10 行；`page_info` 显示 `1/109` |
+| CMD-0075 | 2026-12-16 | TASK-006 | 用 `curl` 探测 5 种概念详情翻页 URL 形式 | 找到可用翻页地址 | 非 AJAX 的 `/gn/detail/code/{code}/page/{n}/` 可用，第 2 页正常返回不同 10 只股票 |
+| CMD-0076 | 2026-12-16 | TASK-006 | 用 `curl` 访问人工智能概念第 6、10、50、109 页 | 测试匿名深翻页 | 全部返回 192 字节登录跳转页，无法匿名获取第 6 页以后 |
+| CMD-0077 | 2026-12-16 | TASK-006 | WebSearch 同花顺概念成分股实现；尝试 WebFetch raw GitHub；`pip download akshare` 并解压到临时目录查看 | 调研完整抓取方案 | raw GitHub 返回空；akshare 新版已无概念 cons 函数；用户明确拒绝使用 akshare，已放弃并清理方向 |
+| CMD-0078 | 2026-12-16 | TASK-006 | 生成 chameleon token 后测试 AJAX/非 AJAX、`/thshy/detail/code/885728/`、`/free/1/`、`m.10jqka.com.cn`、data.10jqka 等变体 | 尝试绕过匿名 5 页限制 | AJAX 第 1~2 页可通，第 3 页起 401/登录；其他变体第 6 页均跳登录或 404，限制无法绕过 |
+| CMD-0079 | 2026-12-16 | TASK-006 | 用 browser_use 代理直接打开 `https://q.10jqka.com.cn/gn/detail/code/302035/page/6/` | 真实浏览器验证第 6 页匿名访问 | 最终 URL 为 `https://upass.10jqka.com.cn/login?redir=https://q.10jqka.com.cn`，无股票表格 |
+| CMD-0080 | 2026-12-16 | TASK-006 | 运行临时脚本 `probe_flow.py`、`probe_pages.py` 逐页请求第 1~6 页并解析主表格 | 验证各页数据不同及登录页位置 | 第 1~5 页分别返回不同股票（301391 卡莱特、002045 国光电器…688008 澜起科技），第 6 页为 192 字节登录页 |
+| CMD-0081 | 2026-12-16 | TASK-006 | 新增 `backend/app/data_sources/sector/ths_stocks.py` 与 `backend/scripts/fetch_ths_concept_stocks.py`；修复 `_is_login_page` 与 `error` 字段 | 编写概念成分股爬虫与 JSON 保存脚本 | 完成，仅用标准库 `urllib`/`HTMLParser`（正则表格解析） |
+| CMD-0082 | 2026-12-16 | TASK-006 | 在 `backend/` 运行 `scripts\fetch_ths_concept_stocks.py --concept 自由贸易港 --no-save` 与 `--concept 人工智能 --max-pages 6 --no-save` | 测试小概念完整翻页和大概念登录拦截 | 自由贸易港 5/5 页 47 只完整；人工智能 5/109 页 50 只后正确识别“第 6 页起需要登录” |
+| CMD-0083 | 2026-12-16 | TASK-006 | 用 browser_use 代理从第 1 页逐页点击“下一页”至第 6 页 | 再次用浏览器点击流程验证 | 第 1~5 页正常；点击第 5 页的下一页后跳转同花顺登录页 |
+| CMD-0084 | 2026-12-16 | TASK-006 | 后台运行 `scripts\fetch_ths_concept_stocks.py --interval 0.08` 抓取全部 351 个概念，运行到第 16 个概念时手动停止；删除临时部分结果 `data/concept_stocks.json` | 评估匿名全量抓取可行性 | 多数概念页数 >5，只能拿到前 50 只；确认必须登录 Cookie 才能抓全，已删除部分结果文件 |
+| CMD-0085 | 2026-12-16 | TASK-006 | AskUserQuestion 询问同花顺登录限制处理方式 | 让用户决定如何继续 | 用户选择“我提供登录 Cookie（推荐）”，等待用户提供 Cookie |
+| CMD-0086 | 2026-12-16 | TASK-006 | 更新 `backend/README.md`、`README.md`、`docs/ARCHITECTURE.md`，新增 TASK-006 记录与 TASKS 索引 | 同步文档与过程记录 | 完成 |

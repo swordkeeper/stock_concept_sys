@@ -30,10 +30,12 @@ stock_concept_sys/
 │  ├─ data/                # 文件型数据库（CSV）
 │  │  ├─ data_sources.csv  # 数据源信息（同花顺/通达信/开盘啦）
 │  │  ├─ stocks.csv        # 个股信息（预留）
-│  │  └─ sectors.csv       # 板块信息（按数据源保存）
+│  │  ├─ sectors.csv       # 板块信息（按数据源保存）
+│  │  └─ concept_stocks.json # 同花顺概念 → 股票代码/名称（脚本生成）
 │  ├─ scripts/
-│  │  ├─ test_sector_sources.py  # 三个板块数据源测试程序
-│  │  └─ fetch_ths_sectors.py    # 同花顺板块获取并保存
+│  │  ├─ test_sector_sources.py       # 三个板块数据源测试程序
+│  │  ├─ fetch_ths_sectors.py         # 同花顺板块获取并保存
+│  │  └─ fetch_ths_concept_stocks.py  # 同花顺概念成分股抓取并保存 JSON
 │  └─ app/
 │     ├─ main.py           # 应用入口、CORS、/health
 │     ├─ core/config.py    # 配置
@@ -87,9 +89,13 @@ python scripts/test_sector_sources.py
 
 # 获取同花顺板块数据并保存到 backend/data/sectors.csv
 python scripts/fetch_ths_sectors.py
+
+# 抓取所有概念下所有股票（代码+名称），保存到 backend/data/concept_stocks.json
+python scripts/fetch_ths_concept_stocks.py
 ```
 
 - 同花顺：已实现，解析该网页首页按 `A~E / F~J / K~O / P~T / U~Z / 数字` 分组列出的全部 351 个概念板块（仅板块类型列表，不含成分股），结果写入 `data/sectors.csv` 并更新 `data/data_sources.csv`。
+- 同花顺概念成分股：已实现，从每个概念的详情页按分页抓取全部股票代码和名称并保存为一个 JSON 文件；同花顺匿名只开放前 5 页（50 只），第 6 页起需登录，可通过环境变量 `THS_COOKIE` 提供登录 Cookie。
 - 通达信、开盘啦/开盘红：已预留 `app/data_sources/sector/tdx.py`、`kaipanla.py` 位置，测试程序会标记为"预留（未实现）"。
 
 ### 前端
