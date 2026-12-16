@@ -8,7 +8,7 @@
 | CMD-0002 | 2026-12-16 | TASK-000 | `git remote add origin https://github.com/swordkeeper/stock_concept_sys.git; git branch -M main; git remote -v; git branch --show-current` | 绑定远程并确认分支 | origin 已绑定，当前分支 main |
 | CMD-0003 | 2026-12-16 | TASK-001 | `Get-ChildItem -Force \| Select-Object Mode,Name; git log --oneline -5` | 查看项目目录与提交历史 | 仅存在 `.git`，无任何提交 |
 | CMD-0004 | 2026-12-16 | TASK-001 | 多次文件写入操作（`Write` 工具创建 backend/、frontend/、docs/、AGENTS.md、README.md、.gitignore） | 生成项目骨架与文档 | 全部创建成功 |
-| CMD-0005 | 2026-12-16 | TASK-001 | `python --version` / `node --version` / `npm --version` | 检查可用运行时 | Python 未安装（仅 Microsoft Store 占位别名），Node v26.15.0，npm 11.21.3 |
+| CMD-0005 | 2026-12-16 | TASK-001 | `python --version` / `node --version` / `npm --version` | 检查可用运行时 | Python 未安装（仅 Microsoft Store 占位别名），Node v26.15.0，npm 11.21.3（更正：TASK-002 中发现 `C:\Users\CR\miniconda3\python.exe` 可用，Python 3.14.10） |
 | CMD-0006 | 2026-12-16 | TASK-001 | `py --version` / `Get-Command python3,python,py` | 确认是否存在其他 Python 解释器 | 无可用 Python 解释器 |
 | CMD-0007 | 2026-12-16 | TASK-001 | 在 `frontend/` 执行 `npm install --no-audit --no-fund` | 安装前端依赖 | 成功，安装 68 个包，生成 `package-lock.json` |
 | CMD-0008 | 2026-12-16 | TASK-001 | 在 `frontend/` 执行 `npm run build` | 类型检查并构建前端 | 成功，`tsc -b && vite build` 通过，产出 `dist/` |
@@ -17,3 +17,25 @@
 | CMD-0011 | 2026-12-16 | TASK-001 | `git add -A; git commit -m "chore: bootstrap project structure and AI docs"; git status --short --branch; git log --oneline -1` | 重新提交项目骨架与 AI 文档 | 成功，提交 `2dbe24c` 创建，工作区干净 |
 | CMD-0012 | 2026-12-16 | TASK-001 | `$env:GIT_TERMINAL_PROMPT="0"; git push -u origin main` | 推送 main 到 GitHub 远程 | 成功，`main -> main`，已建立 upstream 跟踪 |
 | CMD-0013 | 2026-12-16 | TASK-001 | `git add -A; git commit -m "docs: record verification, commit and push results"; git push` | 补记验证与推送记录并同步远程 | 成功，文档提交已推送 |
+| CMD-0014 | 2026-12-16 | TASK-002 | 搜索 Python 安装路径（`Get-ChildItem C:\Python*, ...\miniconda3...`）与 `Get-Command uv,conda,pip,winget` | 寻找可用 Python 运行时 | 发现 `C:\Users\CR\miniconda3\python.exe`，以及 `winget` |
+| CMD-0015 | 2026-12-16 | TASK-002 | `curl.exe -s -L -A "<UA>" -H "Referer: https://q.10jqka.com.cn/" "https://q.10jqka.com.cn/thshy/"` | 探测同花顺行业板块页面 | 200，63958 字节，GBK 编码 HTML，含行业一览表 |
+| CMD-0016 | 2026-12-16 | TASK-002 | PowerShell 按 GBK 解码 `ths_hy.html` 并查看 `<table>` 片段 | 分析行业板块表结构 | 表格 12 列：序号/板块/涨跌幅/总成交量/总成交额/净流入/上涨/下跌/均价/领涨股/最新价/涨跌幅 |
+| CMD-0017 | 2026-12-16 | TASK-002 | `& "C:\Users\CR\miniconda3\python.exe" --version` 及导入检查 | 确认 Python 版本与已装包 | Python 3.14.10；httpx/requests 可用，无 fastapi/bs4/lxml/pandas |
+| CMD-0018 | 2026-12-16 | TASK-002 | `curl.exe` 获取 `https://q.10jqka.com.cn/gn/` 并统计链接与分页 | 探测同花顺概念板块页面 | 200，103559 字节；分页 1/39，每页 10 行；页面内嵌 `gnSection` 数据 |
+| CMD-0019 | 2026-12-16 | TASK-002 | PowerShell 统计行业页去重详情链接与分页信息 | 确认行业板块总数与页数 | 详情链接去重 90 个，分页 `1/2` |
+| CMD-0020 | 2026-12-16 | TASK-002 | PowerShell 查看行业页与概念页 `m-pager` HTML | 分析翻页 URL 规律 | 行业 `baseUrl=thshy/index`；概念 `baseUrl=gn/index`；分页需按字段排序 |
+| CMD-0021 | 2026-12-16 | TASK-002 | `curl.exe` 请求 `/thshy/index/field/199112/order/desc/page/2/ajax/1/` 与 `/gn/index/field/addtime/order/desc/page/2/ajax/1/` | 探测 AJAX 分页接口 | 均返回 401 + chameleon JS 跳转页，不可用 |
+| CMD-0022 | 2026-12-16 | TASK-002 | `curl.exe` 请求行业非 AJAX 第 2 页 `/thshy/index/field/199112/order/desc/page/2/` | 验证非 AJAX 分页 | 200，57127 字节，含 41 个 `<tr>` |
+| CMD-0023 | 2026-12-16 | TASK-002 | `curl.exe` 请求概念非 AJAX 第 2 页 `/gn/index/field/addtime/order/desc/page/2/` | 验证概念非 AJAX 分页 | 200，含 10 行表格与 `page_info 2/39` |
+| CMD-0024 | 2026-12-16 | TASK-002 | `python -m venv backend\.venv` 并 `pip install -q -r backend\requirements.txt` | 创建后端虚拟环境并安装依赖 | 成功：fastapi 0.168.1、pydantic 2.14.4、uvicorn 可用 |
+| CMD-0025 | 2026-12-16 | TASK-002 | 写入 backend 数据文件、storage、sector 数据源与 scripts 等文件（`Write` 工具） | 实现文件库、同花顺爬虫、预留数据源与脚本 | 全部创建成功 |
+| CMD-0026 | 2026-12-16 | TASK-002 | `python scripts\test_sector_sources.py`（首次，miniconda Python） | 首次测试三个板块数据源 | 同花顺 140 条（industry=90、concept=50），20.1s；tdx/kaipanla 预留；发现概念数量异常 |
+| CMD-0027 | 2026-12-16 | TASK-002 | 运行临时调试脚本 `dbg_ths.py` 检查概念页 1~39 解析结果 | 定位概念板块只拿到 50 条的原因 | 1~5 页各 10 行正常；6~39 页为 192 字节 chameleon 校验页，解析出 0 行被静默忽略 |
+| CMD-0028 | 2026-12-16 | TASK-002 | 运行临时调试脚本 `dbg_gn.py` 检查 `gnSection` | 评估替代方案 | 各页 `gnSection` 均含 294 个概念及 platecode/涨跌幅/净流入，可一次取全 |
+| CMD-0029 | 2026-12-16 | TASK-002 | 修改 `ths.py`（概念改用 gnSection + 表格补充 + 增加校验页检测）后运行 `python scripts\test_sector_sources.py` | 复测三个数据源 | 同花顺成功 388 条（concept=298、industry=90），0.9s；tdx/kaipanla 预留（未实现） |
+| CMD-0030 | 2026-12-16 | TASK-002 | `python scripts\fetch_ths_sectors.py` | 同花顺板块获取并保存 | 成功：388 条保存到 `backend/data/sectors.json`，更新 `data_sources.json` |
+| CMD-0031 | 2026-12-16 | TASK-002 | 运行临时校验脚本 `check_db.py` | 校验保存结果与数据源状态 | sectors.json 含 ths 388 条（concept 298、industry 90）；data_sources.json 中 ths 状态 enabled、last_count 388、last_error null |
+| CMD-0032 | 2026-12-16 | TASK-002 | `from app.main import app` 导入检查 | 验证后端应用可导入 | 导入成功，标题 Stock Concept Sys API（首次打印路由属性报 `_IncludedRouter` 无 `path`，改用 getattr 后通过） |
+| CMD-0033 | 2026-12-16 | TASK-002 | 临时启动 uvicorn（8123 端口）并 `curl /health`、`/api/v1/stocks/quotes`，随后停止进程 | 验证后端接口可访问 | `/health` 返回 `{"status":"ok"}`；行情接口返回贵州茅台、宁德时代示例数据 |
+| CMD-0034 | 2026-12-16 | TASK-002 | `Remove-Item` 清理临时调试脚本与 HTML 缓存 | 清理调研产生的临时文件 | 已清理 |
+| CMD-0035 | 2026-12-16 | TASK-002 | `git add -A; git commit -m "feat: add file database and sector data sources with THS crawler"; git push` | 提交并推送 TASK-002 成果 | 成功，已推送至 origin/main |

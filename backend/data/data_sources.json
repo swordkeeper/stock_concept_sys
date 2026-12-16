@@ -1,0 +1,48 @@
+{
+  "updated_at": "2026-12-16T22:37:59+08:00",
+  "description": "数据源信息文件：登记系统使用的数据源及其接入状态",
+  "items": [
+    {
+      "id": "ths",
+      "name": "同花顺",
+      "category": [
+        "sector"
+      ],
+      "position": "板块数据（行业板块、概念板块）",
+      "status": "enabled",
+      "source_url": "https://q.10jqka.com.cn/",
+      "description": "同花顺行业与概念板块数据，由 backend/app/data_sources/sector/ths.py 负责获取",
+      "last_fetched_at": "2026-12-16T22:37:59+08:00",
+      "last_count": 388,
+      "last_error": null
+    },
+    {
+      "id": "tdx",
+      "name": "通达信",
+      "category": [
+        "sector"
+      ],
+      "position": "板块数据（行业板块、概念板块）",
+      "status": "reserved",
+      "source_url": null,
+      "description": "预留位置：通达信板块数据源，尚未实现",
+      "last_fetched_at": null,
+      "last_count": null,
+      "last_error": null
+    },
+    {
+      "id": "kaipanla",
+      "name": "开盘啦/开盘红",
+      "category": [
+        "sector"
+      ],
+      "position": "板块数据（题材板块）",
+      "status": "reserved",
+      "source_url": null,
+      "description": "预留位置：开盘啦/开盘红板块数据源，尚未实现",
+      "last_fetched_at": null,
+      "last_count": null,
+      "last_error": null
+    }
+  ]
+}

@@ -38,7 +38,58 @@
 | GET | `/api/v1/stocks/quotes` | 行情列表（当前为示例数据） |
 | GET | `/api/v1/stocks/{symbol}/quote` | 单只股票行情，未知代码返回 404 |
 
-## 3. 前端分层
+## 3. 数据存储（文件型数据库）
+
+系统数据库由 `backend/data/` 下的几个 JSON 文件组成，由 `app/storage/file_store.py` 中的 `FileStore` 统一读写（UTF-8、原子写入）：
+
+| 文件 | 类别 | 说明 |
+| --- | --- | --- |
+| `data/data_sources.json` | 数据源信息 | 登记数据源（同花顺 / 通达信 / 开盘啦/开盘红）、状态（`enabled` / `reserved`）、最近获取时间、条数与错误 |
+| `data/stocks.json` | 个股信息 | 预留文件，待个股数据源接入后写入 |
+| `data/sectors.json` | 板块信息 | 按数据源保存最近一次获取结果：`sources.<id>.items` |
+
+## 4. 板块数据源获取
+
+统一入口：`app/data_sources/sector/`
+
+| 文件 | 职责 |
+| --- | --- |
+| `base.py` | `SectorInfo` 统一板块模型（代码、名称、类别、涨跌幅、成交额、净流入、涨跌家数、领涨股、成分股数量等）与 `SectorDataSource` 抽象 |
+| `ths.py` | 同花顺板块数据源：抓取行业板块（分页表格）+ 概念板块（页面内嵌 `gnSection` 全量数据，叠加首页表格补充字段） |
+| `tdx.py` | 通达信板块数据源（预留，`implemented = False`） |
+| `kaipanla.py` | 开盘啦/开盘红板块数据源（预留，`implemented = False`） |
+| `__init__.py` | `get_sector_sources()` 注册表，返回 `{source_id: source}` |
+
+脚本（`backend/scripts/`）：
+
+- `test_sector_sources.py`：依次测试三个数据源，输出成功/预留/失败与样例；`--save` 会保存成功获取的数据。
+- `fetch_ths_sectors.py`：调用同花顺数据源并保存到 `data/sectors.json`，同步更新 `data/data_sources.json`。
+
+实现要点：
+
+- 同花顺页面为 GBK 编码，使用 Python 标准库 `urllib` + `HTMLParser` 解析，不新增第三方依赖。
+- 分页采用非 AJAX 的 `/page/{n}/` 地址（AJAX 接口会返回 401 chameleon 校验）；同花顺对短时间高频翻页会返回 chameleon 校验页，代码通过 `_is_challenge_page` 识别并明确报错，避免静默丢数据。
+- 概念板块列表来自概念页内嵌的 `gnSection`（约 294 条，含板块代码、涨跌幅、净流入），首页表格补充最新概念的上市日期、驱动事件、成分股数量等信息。
+
+数据结构示例（`sectors.json`）：
+
+```json
+{
+  "updated_at": "2026-12-16T22:37:59+08:00",
+  "sources": {
+    "ths": {
+      "source": "ths",
+      "source_name": "同花顺",
+      "fetched_at": "2026-12-16T22:37:59+08:00",
+      "count": 388,
+      "counts_by_category": { "concept": 298, "industry": 90 },
+      "items": [{ "source": "ths", "code": "881267", "name": "能源金属", "category": "industry", "change_percent": 1.61 }]
+    }
+  }
+}
+```
+
+## 5. 前端分层
 
 | 目录 | 职责 |
 | --- | --- |
@@ -52,7 +103,7 @@
 
 **开发代理**：`vite.config.ts` 将 `/api` 代理至 `http://localhost:8000`，生产环境可通过反向代理或环境变量配置后端地址。
 
-## 4. AI 文档体系与本项目的关联
+## 6. AI 文档体系与本项目的关联
 
 项目分为两个层面：
 

@@ -53,7 +53,9 @@ stock_concept_sys/
 ├─ backend/                   # FastAPI 后端
 │  ├─ requirements.txt
 │  ├─ .env.example
-│  └─ app/ ...
+│  ├─ data/                   # 文件型数据库：data_sources.json / stocks.json / sectors.json
+│  ├─ scripts/                # 数据源测试与抓取脚本
+│  └─ app/ ...                # data_sources/sector/ 板块数据源，storage/ 文件库读写
 └─ frontend/                  # Vite + React + TypeScript 前端
    ├─ package.json
    └─ src/ ...
