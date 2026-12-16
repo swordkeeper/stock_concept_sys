@@ -65,4 +65,12 @@
 | CMD-0059 | 2026-12-16 | TASK-004 | 清理临时探测脚本、jsdom 目录与 HTML 缓存 | 清理调研文件 | 已清理 |
 | CMD-0060 | 2026-12-16 | TASK-004 | `git add -A; git commit -m "feat: crawl all 390 THS concept boards from gn page"` | 提交本次改动 | 成功，提交 `08d8b9f`，本地领先 origin/main 4 个提交 |
 | CMD-0061 | 2026-12-16 | TASK-004 | `$env:GIT_TERMINAL_PROMPT="0"; git push` | 推送提交到 GitHub | 失败：github.com 域名解析失败（当前网络无法访问 GitHub） |
-| CMD-0062 | 2026-12-16 | TASK-004 | `git add -A; git commit -m "docs: record THS crawler and push status"` | 补记推送失败状态 | 成功 |
+| CMD-0062 | 2026-12-16 | TASK-004 | `git add -A; git commit -m "docs: record THS crawler and push status"` | 补记推送失败状态 | 成功，提交 `a8a3d5f` |
+| CMD-0063 | 2026-12-16 | TASK-005 | `curl` 获取 `https://q.10jqka.com.cn/gn/` 并搜索 `阿尔茨海默`、`A~E`、`F~J`、`U~Z`、`数字`、`分类` 等关键词 | 定位首页字母分组概念列表 | 200，103554 字节；关键词均命中，确认首页内嵌分组列表 |
+| CMD-0064 | 2026-12-16 | TASK-005 | PowerShell 查看 `div.category` HTML 片段 | 分析分组列表结构 | 结构为 `cate_group > span.cate_letter + div.cate_items > a`，链接指向 `/gn/detail/code/{code}/` |
+| CMD-0065 | 2026-12-16 | TASK-005 | 运行临时脚本 `probe_cate.py` 解析首页分类区 | 统计分组与概念数量 | 6 个分组：A~E 58、F~J 81、K~O 35、P~T 79、U~Z 95、数字 3，共 351 条，代码/名称均唯一，与临时图片识别一致 |
+| CMD-0066 | 2026-12-16 | TASK-005 | 重写 `backend/app/data_sources/sector/ths.py`（仅解析首页分组列表），调整 `scripts/fetch_ths_sectors.py` 与 `scripts/test_sector_sources.py` | 按用户要求简化爬虫 | 完成 |
+| CMD-0067 | 2026-12-16 | TASK-005 | 在 `backend/` 运行 `.venv\Scripts\python.exe scripts\test_sector_sources.py` 与 `scripts\fetch_ths_sectors.py` | 测试并保存同花顺概念板块列表 | 同花顺成功 351 条（0.3s/0.1s），保存 351 条到 `data/sectors.csv` 并更新 `data_sources.csv` |
+| CMD-0068 | 2026-12-16 | TASK-005 | 检查 `data/sectors.csv`（首尾行、行数）与 `data_sources.csv` | 验证保存结果 | `sectors.csv` 352 行（含表头），首条 `308614 阿尔茨海默概念`，末三条 `3D打印`、`5G`、`6G概念`；ths `last_count=351` |
+| CMD-0069 | 2026-12-16 | TASK-005 | 更新 `backend/README.md`、`README.md`、`docs/ARCHITECTURE.md`、`data_sources.csv`，登记 TASK-005 与命令 | 同步文档与记录 | 完成 |
+| CMD-0070 | 2026-12-16 | TASK-005 | `git add -A; git commit -m "fix: crawl THS homepage letter-grouped concept list only"` | 提交修正 | 成功（推送情况见下条） |

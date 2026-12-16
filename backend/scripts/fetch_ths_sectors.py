@@ -24,13 +24,12 @@ from app.storage.file_store import FileStore
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="获取同花顺板块（行业/概念）数据并保存到板块信息文件")
+    parser = argparse.ArgumentParser(description="获取同花顺概念板块列表并保存到板块信息文件")
     parser.add_argument("--timeout", type=float, default=15.0, help="单次请求超时秒数")
-    parser.add_argument("--interval", type=float, default=0.3, help="翻页间隔秒数")
     parser.add_argument("--no-save", action="store_true", help="只获取不保存")
     args = parser.parse_args()
 
-    source = ThsSectorDataSource(timeout=args.timeout, page_interval=args.interval)
+    source = ThsSectorDataSource(timeout=args.timeout)
     store = FileStore()
     started = time.perf_counter()
     try:
@@ -52,7 +51,7 @@ def main() -> int:
     for item in items[:5]:
         print(
             f"  - [{item.category}] {item.code} {item.name} "
-            f"涨跌幅={item.change_percent} 领涨股={item.lead_stock_name}"
+            f"分组={item.extra.get('group')}"
         )
 
     if args.no_save:

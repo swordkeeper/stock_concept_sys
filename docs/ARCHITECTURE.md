@@ -57,7 +57,7 @@
 | 文件 | 职责 |
 | --- | --- |
 | `base.py` | `SectorInfo` 统一板块模型（代码、名称、类别、涨跌幅、成交额、净流入、涨跌家数、领涨股、成分股数量等）与 `SectorDataSource` 抽象 |
-| `ths.py` | 同花顺板块数据源：来源网页 **https://q.10jqka.com.cn/gn/**，获取该网页全部 390 个概念板块（`gnSection` + 同花顺数据中心概念资金流列表合并校验） |
+| `ths.py` | 同花顺板块数据源：来源网页 **https://q.10jqka.com.cn/gn/**，解析首页 `div.category` 按字母/数字分组列出的全部 351 个概念板块 |
 | `tdx.py` | 通达信板块数据源（预留，`implemented = False`） |
 | `kaipanla.py` | 开盘啦/开盘红板块数据源（预留，`implemented = False`） |
 | `__init__.py` | `get_sector_sources()` 注册表，返回 `{source_id: source}` |
@@ -71,15 +71,15 @@
 
 - 同花顺板块数据来源网页固定为 `https://q.10jqka.com.cn/gn/`，详见 [backend/README.md](../backend/README.md)。
 - 页面为 GBK 编码，使用 Python 标准库 `urllib` + `HTMLParser` 解析，不新增第三方依赖。
-- 该网页概念列表共 39 页、每页 10 条（共 390 个概念），但匿名访问第 6 页起会被跳转登录；因此完整清单同时取自同花顺数据中心概念资金流列表（`https://data.10jqka.com.cn/funds/gnzjl/`，8 页 387 条），再与网页内嵌 `gnSection`（294 条，含同花顺指数代码）合并去重，得到全部 390 个概念。
-- 代码通过 `_is_challenge_page()` 识别 chameleon 校验页/登录跳转页并明确报错，避免静默丢数据。
-- 每个概念输出：概念代码、名称、涨跌幅、净流入、成分股数量、领涨股及其代码/最新价/涨跌幅、扩展字段（同花顺指数代码 `quote_code`、指数点位、流入/流出资金、上市日期、驱动事件等）。
+- 只解析首页 `div.category` 内的字母分组（`span.cate_letter` 的 `A~E`、`F~J`、`K~O`、`P~T`、`U~Z`、`数字`）及 `div.cate_items` 下的概念链接，单次请求获取全部 351 个概念板块，不抓取成分股。
+- 每个概念输出：概念代码、名称、类别（`concept`）、扩展字段（所属字母分组 `group`、详情页地址 `detail_url`）。
+- 通过 `_is_challenge_page()` 识别 chameleon 校验页/登录跳转页并明确报错，解析为空时抛出异常。
 
 数据结构示例（`sectors.csv` 前两行）：
 
 ```csv
 source,source_name,category,code,name,change_percent,total_volume,total_amount,net_inflow,up_count,down_count,avg_price,constituent_count,lead_stock_name,lead_stock_symbol,lead_stock_price,lead_stock_change_percent,extras,fetched_at
-ths,同花顺,concept,300188,移动支付,-0.15,,,4.31,,,,78,格尔软件,603232,20.38,9.1,"{""quote_code"": ""885333"", ""index_value"": 2086.41, ""inflow"": 111.61, ""outflow"": 107.3}",2026-12-16T22:50:52+08:00
+ths,同花顺,concept,308614,阿尔茨海默概念,,,,,,,,,,,,,"{""group"": ""A~E"", ""detail_url"": ""http://q.10jqka.com.cn/gn/detail/code/308614/""}",2026-12-16T23:04:24+08:00
 ```
 
 ## 5. 前端分层

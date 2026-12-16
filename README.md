@@ -89,7 +89,7 @@ python scripts/test_sector_sources.py
 python scripts/fetch_ths_sectors.py
 ```
 
-- 同花顺：已实现，获取该网页全部 390 个概念板块，结果写入 `data/sectors.csv` 并更新 `data/data_sources.csv`。
+- 同花顺：已实现，解析该网页首页按 `A~E / F~J / K~O / P~T / U~Z / 数字` 分组列出的全部 351 个概念板块（仅板块类型列表，不含成分股），结果写入 `data/sectors.csv` 并更新 `data/data_sources.csv`。
 - 通达信、开盘啦/开盘红：已预留 `app/data_sources/sector/tdx.py`、`kaipanla.py` 位置，测试程序会标记为"预留（未实现）"。
 
 ### 前端

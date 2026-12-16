@@ -53,7 +53,6 @@ def main() -> int:
         try:
             if source_id == "ths":
                 source.timeout = args.timeout
-                source.page_interval = args.interval
             items = source.fetch_sectors()
         except NotImplementedError as exc:
             print(f"  状态: 预留（未实现）- {exc}")
@@ -73,7 +72,7 @@ def main() -> int:
         for item in items[:3]:
             print(
                 f"  样例: [{item.category}] {item.code} {item.name} "
-                f"涨跌幅={item.change_percent} 领涨股={item.lead_stock_name}"
+                f"分组={item.extra.get('group')}"
             )
         results.append((source_id, source.source_name, f"成功：{len(items)} 条"))
 

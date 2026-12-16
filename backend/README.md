@@ -40,11 +40,10 @@ uvicorn app.main:app --reload --port 8000
 
 ### 同花顺数据源说明
 
-- **数据来源网页：https://q.10jqka.com.cn/gn/**（同花顺概念板块页面）。同花顺的板块信息今后统一从该网页获取，获取内容为该网页列出的全部概念板块（含概念代码、名称、涨跌幅、指数、资金流入/流出/净额、成分股数量、领涨股等）。
-- 网页数据获取方式：
-  - 直接抓取 `https://q.10jqka.com.cn/gn/`：解析页面内嵌的 `gnSection`（概念代码、同花顺指数代码、涨跌幅、资金净流入等）和首页表格（上市日期、驱动事件、龙头股、成分股数量）。
-  - 该网页列表共 39 页、每页 10 条，共 390 个概念板块；匿名访问第 6 页起会被跳转到登录页。为保证"不重不漏"，完整概念清单同时取自同花顺数据中心的概念资金流列表（`https://data.10jqka.com.cn/funds/gnzjl/`，8 页共 387 条），再与 `gnSection` 中的概念合并去重，最终得到全部 390 个概念板块。
-- 校验结果：390 条、代码无重复、名称无重复、无空名称；`gnSection` 的 294 个概念及该网页前 5 页的 50 个概念全部包含在内，总数与网页 39 页 × 10 条一致。
+- **数据来源网页：https://q.10jqka.com.cn/gn/**。
+- 获取内容：只抓取该网页首页分类区（`div.category`）按字母/数字分组列出的**全部概念板块名称**，即 `A~E`、`F~J`、`K~O`、`P~T`、`U~Z`、`数字` 六组链接，每个板块包含概念代码、概念名称、所属分组和详情页地址。不抓取具体板块的成分股，也不抓取个股所属板块。
+- 解析方式：使用 Python 标准库 `urllib` + `HTMLParser` 直接解析首页 HTML 中的 `span.cate_letter` 分组与 `div.cate_items` 下的概念链接，单次请求即可拿全，无需翻页。
+- 当前结果：共 **351 个概念板块**（`A~E` 58、`F~J` 81、`K~O` 35、`P~T` 79、`U~Z` 95、`数字` 3），代码、名称均无重复无遗漏，与网页首页分组列表一一对应。
 
 ## 4. 使用方式
 
@@ -57,7 +56,7 @@ python scripts/test_sector_sources.py
 # 只测试同花顺
 python scripts/test_sector_sources.py --source ths
 
-# 获取同花顺板块信息并保存到 data/sectors.csv、更新 data/data_sources.csv
+# 获取同花顺概念板块列表并保存到 data/sectors.csv、更新 data/data_sources.csv
 python scripts/fetch_ths_sectors.py
 
 # 只获取不保存
