@@ -102,3 +102,5 @@
 | CMD-0096 | 2026-12-16 | TASK-006 | 运行临时脚本 `validate_concept_stocks.py` 校验 JSON | 验证完整性 | 351 个概念、唯一代码 351、与 sectors.csv 完全一致；complete=351；关系 64753；空名称 0、非法代码 0、概念内重复 0；人工智能 1088 只含 301391 卡莱特 |
 | CMD-0097 | 2026-12-16 | TASK-006 | 清理临时 Cookie 副本/调试脚本，更新 `backend/README.md`、`README.md`、`docs/ARCHITECTURE.md`、TASK-006、TASKS、COMMANDS | 同步文档与记录 | 完成，清理临时文件 99 项 |
 | CMD-0098 | 2026-12-16 | TASK-006 | `git add -A; git commit -m "feat: fetch all THS concept constituents via blockrank API"`；`git push` | 提交并推送最终结果 | 提交 `9e276fa` 已推送至 `origin/main`（`e25c6fa..9e276fa`），包含 `backend/data/concept_stocks.json` |
+| CMD-0099 | 2026-12-17 | TASK-007 | 编辑 `backend/README.md`、`docs/ARCHITECTURE.md`、TASK-005/006，新增 TASK-007 与索引 | 记录同花顺概念列表与概念成分股获取的方法和细节 | 完成：`backend/README.md` 增加完整接口地址、HTML 结构、解析规则、字段映射、重试并发、输出结构、校验数据和 5 个计数差异说明 |
+| CMD-0100 | 2026-12-17 | TASK-007 | `git add -A; git commit -m "docs: detail THS concept list and constituent crawling methods"`；`git push` | 提交并推送文档更新 | 待记录 |

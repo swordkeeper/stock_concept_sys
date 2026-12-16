@@ -70,13 +70,15 @@
 - `fetch_ths_sectors.py`：调用同花顺数据源并保存到 `data/sectors.csv`，同步更新 `data/data_sources.csv`。
 - `fetch_ths_concept_stocks.py`：读取 `sectors.csv` 中全部同花顺概念，逐个获取概念详情页 `clid` 并调用同花顺公开板块接口 `d.10jqka.com.cn/v2/blockrank/{index_code}/8/d{count}.js`，只取股票代码（字段 `5`）和名称（字段 `55`），保存为单个 JSON 文件 `data/concept_stocks.json`；支持并发 `--workers`、`--retries`、`--concept`、`--retry-incomplete` 等参数，无需登录。
 
-实现要点：
+实现要点（**接口地址、字段映射、解析细节与排查过程完整记录在 [backend/README.md](../backend/README.md) 的“同花顺数据源说明”“同花顺概念成分股”两节**）：
 
-- 同花顺板块数据来源网页固定为 `https://q.10jqka.com.cn/gn/`，详见 [backend/README.md](../backend/README.md)。
-- 页面为 GBK 编码，使用 Python 标准库 `urllib` + `HTMLParser` 解析，不新增第三方依赖。
-- 只解析首页 `div.category` 内的字母分组（`span.cate_letter` 的 `A~E`、`F~J`、`K~O`、`P~T`、`U~Z`、`数字`）及 `div.cate_items` 下的概念链接，单次请求获取全部 351 个概念板块，不抓取成分股。
-- 每个概念输出：概念代码、名称、类别（`concept`）、扩展字段（所属字母分组 `group`、详情页地址 `detail_url`）。
-- 通过 `_is_challenge_page()` 识别 chameleon 校验页/登录跳转页并明确报错，解析为空时抛出异常。
+- 概念列表：同花顺板块数据来源网页固定为 `https://q.10jqka.com.cn/gn/`；页面 GBK 编码，使用 Python 标准库 `urllib` + `HTMLParser` 解析首页 `div.category` 内 `span.cate_letter` 分组（`A~E`、`F~J`、`K~O`、`P~T`、`U~Z`、`数字`）及 `div.cate_items` 下 `/gn/detail/code/{概念代码}/` 链接，单次请求获取全部 351 个概念板块（58+81+35+79+95+3），不抓取成分股；每个概念输出代码、名称、类别（`concept`）、扩展字段（所属字母分组 `group`、详情页地址 `detail_url`）；通过 `_is_challenge_page()` 识别 chameleon 校验页/登录跳转页并明确报错。详细 HTML 结构、解析与保存步骤见后端说明。
+- 概念成分股：
+  1. 从每个概念详情页 `https://q.10jqka.com.cn/gn/detail/code/{概念代码}/` 的隐藏字段 `id="clid"` 提取概念指数代码（如 `302035 → 885728`）；
+  2. 调用同花顺公开接口 `http://d.10jqka.com.cn/v2/blockrank/{指数代码}/8/d15.js` 获取 `block.subcodeCount` 与概念名，再按 `ceil(总数/15)*15` 请求一次 `d{数量}.js`（如人工智能 `d1095.js`），总数 ≥3000 时合并 `a3000.js` + `d3000.js`；
+  3. 只取 JSONP `items` 中的 `"5"`（股票代码）和 `"55"`（股票名称），忽略全部行情字段，按代码去重；
+  4. 匿名详情页第 6 页起会被强制跳转登录页，因此不使用详情页逐页翻页；`blockrank` 接口无需登录，配合并发、HTTP/HTTPS 交替重试和 `--retry-incomplete` 续抓完成全量抓取；
+  5. 输出 `data/concept_stocks.json`：351 个概念、64753 条概念-股票关系，351 个全部 `complete=true`，无空名称、无非法代码、无重复。
 
 数据结构示例（`sectors.csv` 前两行）：
 
