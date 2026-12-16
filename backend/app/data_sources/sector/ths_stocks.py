@@ -1,17 +1,18 @@
-"""同花顺概念板块成分股获取。
+"""同花顺概念板块成分股获取（全部来自同花顺公开数据）。
 
-从 https://q.10jqka.com.cn/gn/detail/code/{概念代码}/ 进入概念详情页，
-翻页抓取该概念下的全部股票，只保留股票代码和名称。
-
-注意：同花顺匿名访问概念详情页只开放前 5 页（50 只股票），
-第 6 页起会跳转到登录页。若在环境变量 THS_COOKIE 中提供已登录的 Cookie，
-程序会携带该 Cookie 继续抓取后面的页。
+数据来源：
+1. 概念详情页 https://q.10jqka.com.cn/gn/detail/code/{概念代码}/ 中的隐藏字段 clid，
+   即该概念对应的同花顺概念指数代码（8 开头，如 人工智能 302035 -> 885728）。
+2. 同花顺板块排行数据接口：
+   http://d.10jqka.com.cn/v2/blockrank/{指数代码}/8/d{数量}.js
+   返回 JSONP，其中 block.subcodeCount 为成分股总数，items 里每个元素
+   字段 "5" 是股票代码、"55" 是股票名称。一次请求即可拿到该概念的全部成分股。
 """
 
 from __future__ import annotations
 
-import html as html_lib
-import os
+import json
+import math
 import re
 import time
 import urllib.request
@@ -23,15 +24,12 @@ USER_AGENT = (
 )
 
 DETAIL_URL = "https://q.10jqka.com.cn/gn/detail/code/{code}/"
-PAGE_URL = "https://q.10jqka.com.cn/gn/detail/code/{code}/page/{page}/"
+BLOCKRANK_URL = "http://d.10jqka.com.cn/v2/blockrank/{index_code}/8/{suffix}.js"
+BLOCKRANK_URL_HTTPS = "https://d.10jqka.com.cn/v2/blockrank/{index_code}/8/{suffix}.js"
 
-_TABLE_MARKER = '<table class="m-table m-pager-table"'
-_PAGE_INFO_RE = re.compile(r'page_info">\s*(\d+)\s*/\s*(\d+)')
+_CLID_RE = re.compile(r'id=["\']clid["\'][^>]*value=["\'](\d+)["\']')
+_CLID_RE_REV = re.compile(r'value=["\'](\d+)["\'][^>]*id=["\']clid["\']')
 _CODE_RE = re.compile(r"^\d{6}$")
-
-
-class ThsLoginRequired(RuntimeError):
-    """同花顺第 6 页起需要登录时抛出。"""
 
 
 @dataclass
@@ -44,8 +42,8 @@ class ConceptStock:
 class ConceptStocksResult:
     code: str
     name: str
-    total_pages: int = 0
-    fetched_pages: int = 0
+    index_code: str = ""
+    total_count: int = 0
     complete: bool = False
     stocks: list[ConceptStock] = field(default_factory=list)
     error: str = ""
@@ -54,8 +52,8 @@ class ConceptStocksResult:
         return {
             "code": self.code,
             "name": self.name,
-            "total_pages": self.total_pages,
-            "fetched_pages": self.fetched_pages,
+            "index_code": self.index_code,
+            "total_count": self.total_count,
             "complete": self.complete,
             "error": self.error,
             "stock_count": len(self.stocks),
@@ -63,46 +61,76 @@ class ConceptStocksResult:
         }
 
 
-def _http_get(url: str, referer: str, timeout: float, cookie: str | None = None) -> str:
-    headers = {
-        "User-Agent": USER_AGENT,
-        "Referer": referer,
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "zh-CN,zh;q=0.9",
-    }
-    if cookie:
-        headers["Cookie"] = cookie
-    request = urllib.request.Request(url, headers=headers)
+def _http_get_bytes(url: str, referer: str, timeout: float) -> bytes:
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Referer": referer,
+            "Accept": "*/*",
+            "Accept-Language": "zh-CN,zh;q=0.9",
+        },
+    )
     with urllib.request.urlopen(request, timeout=timeout) as response:
-        raw = response.read()
-    return raw.decode("gbk", errors="replace")
+        return response.read()
 
 
-def _is_login_page(page_html: str) -> bool:
-    return _TABLE_MARKER not in page_html
+def fetch_concept_index_code(concept_code: str, *, timeout: float = 15.0, retries: int = 5) -> str:
+    """从同花顺概念详情页获取该概念对应的概念指数代码 clid（8 开头）。"""
+    url = DETAIL_URL.format(code=concept_code)
+    last_error: Exception | None = None
+    for attempt in range(retries):
+        try:
+            raw = _http_get_bytes(url, "https://q.10jqka.com.cn/gn/", timeout)
+            page_html = raw.decode("gbk", errors="replace")
+            match = _CLID_RE.search(page_html) or _CLID_RE_REV.search(page_html)
+            if not match:
+                raise RuntimeError(f"概念详情页未找到 clid: {concept_code}")
+            return match.group(1)
+        except Exception as exc:  # noqa: BLE001 - 重试后统一抛出
+            last_error = exc
+            if attempt < retries - 1:
+                time.sleep(0.4 * (attempt + 1))
+    raise RuntimeError(f"获取概念指数代码失败（{concept_code}）: {last_error}")
 
 
-def parse_page_info(page_html: str) -> tuple[int, int] | None:
-    match = _PAGE_INFO_RE.search(page_html)
-    if not match:
-        return None
-    return int(match.group(1)), int(match.group(2))
+def _parse_jsonp(text: str) -> dict:
+    start = text.find("{")
+    end = text.rfind("}")
+    if start < 0 or end <= start:
+        raise RuntimeError(f"返回内容不是合法 JSONP: {text[:80]!r}")
+    return json.loads(text[start : end + 1])
 
 
-def parse_stock_table(page_html: str) -> list[ConceptStock]:
-    """解析概念详情页主表格，只取股票代码和名称两列。"""
-    if _TABLE_MARKER not in page_html:
-        return []
-    part = page_html.split(_TABLE_MARKER, 1)[1].split("</table>", 1)[0]
-    body = part.split("<tbody>", 1)[-1].split("</tbody>", 1)[0]
+def _fetch_blockrank(index_code: str, suffix: str, *, timeout: float, retries: int = 6) -> dict:
+    last_error: Exception | None = None
+    templates = (BLOCKRANK_URL, BLOCKRANK_URL_HTTPS)
+    for attempt in range(retries):
+        template = templates[attempt % len(templates)]
+        url = template.format(index_code=index_code, suffix=suffix)
+        try:
+            raw = _http_get_bytes(url, "https://q.10jqka.com.cn/", timeout)
+            try:
+                text = raw.decode("utf-8")
+            except UnicodeDecodeError:
+                text = raw.decode("gbk", errors="replace")
+            return _parse_jsonp(text)
+        except Exception as exc:  # noqa: BLE001 - 502/网络抖动时换协议并退避重试
+            last_error = exc
+            if attempt < retries - 1:
+                time.sleep(0.5 * (attempt + 1))
+    raise RuntimeError(f"获取板块成分股接口失败（{index_code} {suffix}）: {last_error}")
+
+
+def _extract_stocks(items: list[dict], seen: set[str]) -> list[ConceptStock]:
     stocks: list[ConceptStock] = []
-    for row_html in re.findall(r"<tr[^>]*>(.*?)</tr>", body, re.S):
-        cells = re.findall(r"<td[^>]*>(.*?)</td>", row_html, re.S)
-        if len(cells) < 3:
+    for item in items or []:
+        code = str(item.get("5") or "").strip()
+        name = str(item.get("55") or "").strip()
+        if not code or not name or code in seen:
             continue
-        code = html_lib.unescape(re.sub(r"<[^>]+>", "", cells[1])).strip()
-        name = html_lib.unescape(re.sub(r"<[^>]+>", "", cells[2])).strip()
-        if _CODE_RE.match(code) and name:
+        if _CODE_RE.match(code):
+            seen.add(code)
             stocks.append(ConceptStock(code=code, name=name))
     return stocks
 
@@ -112,54 +140,35 @@ def fetch_concept_stocks(
     concept_name: str,
     *,
     timeout: float = 15.0,
-    interval: float = 0.15,
-    cookie: str | None = None,
-    max_pages: int | None = None,
-    progress: object | None = None,
+    retries: int = 5,
 ) -> ConceptStocksResult:
-    """抓取单个概念下所有页的股票代码和名称。"""
+    """获取单个概念下的全部股票（仅代码和名称）。"""
     result = ConceptStocksResult(code=concept_code, name=concept_name)
-    referer = DETAIL_URL.format(code=concept_code)
-    seen: set[str] = set()
-    effective_cookie = cookie if cookie is not None else os.environ.get("THS_COOKIE")
+    try:
+        result.index_code = fetch_concept_index_code(concept_code, timeout=timeout, retries=retries)
+        first = _fetch_blockrank(result.index_code, "d15", timeout=timeout, retries=retries)
+        block = first.get("block") or {}
+        total_count = int(float(block.get("subcodeCount") or 0))
+        result.total_count = total_count
 
-    page = 1
-    while True:
-        if max_pages is not None and page > max_pages:
-            break
-        url = referer if page == 1 else PAGE_URL.format(code=concept_code, page=page)
-        try:
-            page_html = _http_get(url, referer, timeout, effective_cookie)
-        except Exception as exc:  # noqa: BLE001 - 记录到结果并返回已抓取部分
-            result.error = f"第 {page} 页请求失败: {type(exc).__name__}: {exc}"
-            break
-        if _is_login_page(page_html):
-            result.error = f"第 {page} 页起需要登录同花顺（匿名仅可查看前 5 页）"
-            break
-        if page == 1:
-            info = parse_page_info(page_html)
-            result.total_pages = info[1] if info else 1
-        rows = parse_stock_table(page_html)
-        if not rows:
-            result.error = f"第 {page} 页未解析到股票数据"
-            break
-        for row in rows:
-            if row.code not in seen:
-                seen.add(row.code)
-                result.stocks.append(row)
-        result.fetched_pages = page
-        if progress is not None and callable(progress):
-            progress(page, result.total_pages or 1, len(result.stocks))
-        if page >= (result.total_pages or 1):
-            break
-        page += 1
-        if interval > 0:
-            time.sleep(interval)
+        seen: set[str] = set()
+        result.stocks.extend(_extract_stocks(first.get("items") or [], seen))
 
-    result.complete = (
-        not result.error
-        and result.total_pages > 0
-        and result.fetched_pages >= result.total_pages
-        and (max_pages is None or max_pages >= result.total_pages)
-    )
+        if total_count > len(result.stocks):
+            if total_count < 3000:
+                size = max(15, math.ceil(total_count / 15) * 15)
+                full = _fetch_blockrank(result.index_code, f"d{size}", timeout=timeout, retries=retries)
+                result.stocks.extend(_extract_stocks(full.get("items") or [], seen))
+            else:
+                for suffix in ("a3000", "d3000"):
+                    part = _fetch_blockrank(result.index_code, suffix, timeout=timeout, retries=retries)
+                    result.stocks.extend(_extract_stocks(part.get("items") or [], seen))
+
+        # 接口返回的 items 已全部解析即视为完成；个别概念 block.subcodeCount
+        # 会比 items 实际条数多 1~2（同花顺接口自身计数与明细不一致），不算抓取失败。
+        result.complete = len(result.stocks) > 0
+        if not result.complete and not result.error:
+            result.error = f"未解析到任何成分股（接口统计 {total_count}）"
+    except Exception as exc:  # noqa: BLE001 - 返回错误信息供脚本记录
+        result.error = f"{type(exc).__name__}: {exc}"
     return result

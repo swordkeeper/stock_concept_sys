@@ -95,7 +95,7 @@ python scripts/fetch_ths_concept_stocks.py
 ```
 
 - 同花顺：已实现，解析该网页首页按 `A~E / F~J / K~O / P~T / U~Z / 数字` 分组列出的全部 351 个概念板块（仅板块类型列表，不含成分股），结果写入 `data/sectors.csv` 并更新 `data/data_sources.csv`。
-- 同花顺概念成分股：已实现，从每个概念的详情页按分页抓取全部股票代码和名称并保存为一个 JSON 文件；同花顺匿名只开放前 5 页（50 只），第 6 页起需登录，可通过环境变量 `THS_COOKIE` 提供登录 Cookie。
+- 同花顺概念成分股：已实现，通过概念详情页的 `clid`（概念指数代码）调用同花顺公开板块排行接口 `http://d.10jqka.com.cn/v2/blockrank/{指数代码}/8/d{数量}.js`，一次获取每个概念的全部成分股代码和名称，保存为单个 JSON 文件 `backend/data/concept_stocks.json`；共 351 个概念、64753 条概念-股票关系，无需登录。
 - 通达信、开盘啦/开盘红：已预留 `app/data_sources/sector/tdx.py`、`kaipanla.py` 位置，测试程序会标记为"预留（未实现）"。
 
 ### 前端

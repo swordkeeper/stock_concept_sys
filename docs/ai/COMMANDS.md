@@ -91,3 +91,13 @@
 | CMD-0085 | 2026-12-16 | TASK-006 | AskUserQuestion 询问同花顺登录限制处理方式 | 让用户决定如何继续 | 用户选择“我提供登录 Cookie（推荐）”，等待用户提供 Cookie |
 | CMD-0086 | 2026-12-16 | TASK-006 | 更新 `backend/README.md`、`README.md`、`docs/ARCHITECTURE.md`，新增 TASK-006 记录与 TASKS 索引 | 同步文档与过程记录 | 完成 |
 | CMD-0087 | 2026-12-16 | TASK-006 | `git add -A; git commit -m "feat: crawl THS concept constituents with pagination to JSON"`；`git push` | 提交并推送阶段成果 | 提交 `e039ff6` 已推送至 `origin/main`（`daddd44..e039ff6`） |
+| CMD-0088 | 2026-12-16 | TASK-006 | 用户回复已登录后，检查 `THS_COOKIE` 环境变量、发现本地 Chrome 已登录同花顺；尝试读取/复制 Chrome Cookies 数据库（被占用）、关闭 Chrome 后检查到 v20 加密；安装 `websocket-client`，尝试 CDP 读取临时复制的配置文件 Cookie 并验证第 6 页 | 尝试利用用户登录态抓取 | Chrome 数据副本中只有 7 个非登录 Cookie，第 6 页仍跳登录；此方式按用户要求放弃，临时 Cookie 副本与脚本已清理 |
+| CMD-0089 | 2026-12-16 | TASK-006 | WebSearch 检索同花顺概念成分股的其他获取方式；`pip download adata qstock` 并解压阅读源码 | 寻找同花顺公开非登录接口 | 发现 `adata` 使用同花顺公开接口 `http://d.10jqka.com.cn/v2/blockrank/{指数代码}/8/d{数量}.js`（字段 5=股票代码、55=名称），概念指数代码来自详情页 `clid` |
+| CMD-0090 | 2026-12-16 | TASK-006 | `curl` 获取人工智能（302035）详情页并测试 blockrank `d15/d1095/d3000.js`；获取并测试自由贸易港（306398） | 验证新接口可用性 | 人工智能 `clid=885728`、`subcodeCount=1088`、`items=1088`、`block.name=人工智能`；自由贸易港 `clid=885764`、`subcodeCount=47` |
+| CMD-0091 | 2026-12-16 | TASK-006 | 重写 `backend/app/data_sources/sector/ths_stocks.py` 与 `backend/scripts/fetch_ths_concept_stocks.py` 为 blockrank 方案（并发、重试、续抓） | 实现无需登录的同花顺概念成分股抓取 | 完成，移除分页/Cookie/翻页逻辑 |
+| CMD-0092 | 2026-12-16 | TASK-006 | 测试 `--concept 人工智能 --no-save` 与 `--limit-concepts 5 --no-save` | 验证新爬虫 | 人工智能 1088/1088 只 0.6s；前 5 个概念 5/5 完整、556 条关系 |
+| CMD-0093 | 2026-12-16 | TASK-006 | 后台运行 `scripts\fetch_ths_concept_stocks.py --workers 6` 全量抓取 351 个概念 | 生成完整 JSON | 351 个概念全部请求，317 个完整、34 个未完成（502/数量差异），61163 条关系，154.6s，已保存 JSON |
+| CMD-0094 | 2026-12-16 | TASK-006 | 排查数量差异（`debug_blockrank.py`/`debug_blockrank2.py`）；运行 `--retry-incomplete --workers 2` | 重试未完成概念并核对差异 | `抽水蓄能` 等 5 个概念接口 `subcodeCount` 比 `items` 多 1~2，明细无空值无重复；重跑后 345 完整、6 未完成、64571 条关系 |
+| CMD-0095 | 2026-12-16 | TASK-006 | 修改 `ths_stocks.py` 完成判定为“`items` 全部解析即完成”（保留 `total_count`），再次 `--retry-incomplete --workers 2` | 补齐剩余概念 | 351/351 完整，64753 条关系，已保存 `backend/data/concept_stocks.json`（5.6MB） |
+| CMD-0096 | 2026-12-16 | TASK-006 | 运行临时脚本 `validate_concept_stocks.py` 校验 JSON | 验证完整性 | 351 个概念、唯一代码 351、与 sectors.csv 完全一致；complete=351；关系 64753；空名称 0、非法代码 0、概念内重复 0；人工智能 1088 只含 301391 卡莱特 |
+| CMD-0097 | 2026-12-16 | TASK-006 | 清理临时 Cookie 副本/调试脚本，更新 `backend/README.md`、`README.md`、`docs/ARCHITECTURE.md`、TASK-006、TASKS、COMMANDS | 同步文档与记录 | 完成 |

@@ -71,17 +71,26 @@ python scripts/fetch_ths_concept_stocks.py --concept 人工智能 --no-save
 
 ### 同花顺概念成分股（股票代码 + 名称）
 
-- 入口：概念详情页 `https://q.10jqka.com.cn/gn/detail/code/{概念代码}/`（即首页概念分组链接指向的页面），翻页地址为 `https://q.10jqka.com.cn/gn/detail/code/{概念代码}/page/{页码}/`。
-- 只解析概念详情页主表格 `table.m-table.m-pager-table` 的股票代码、名称两列，忽略价格、涨跌幅等行情字段；按 `page_info` 的 `当前页/总页数` 从第 1 页翻到最后一页。
-- 输出文件：**`backend/data/concept_stocks.json`**，单个 JSON 文件，按概念保存 `code`（概念代码）、`name`（概念名称）、`total_pages`、`fetched_pages`、`complete`、`error`、`stock_count`、`stocks: [{code, name}]`。
-- 同花顺访问限制：匿名访问每个概念详情页只开放前 5 页（50 只股票），第 6 页起会强制跳转登录页（已用真实浏览器逐页点击 + 直接请求双重验证）。要抓全 351 个概念的所有股票，需在同花顺网页登录后把浏览器请求里的 Cookie 写入环境变量 `THS_COOKIE`（或传 `--cookie`），程序会自动携带 Cookie 翻完所有页：
+- 数据来源全部为同花顺公开数据，不需要登录或 Cookie：
+  1. 概念详情页 `https://q.10jqka.com.cn/gn/detail/code/{概念代码}/`（即首页概念分组链接指向的页面）HTML 中的隐藏字段 `id="clid"`，即该概念对应的同花顺概念指数代码（8 开头，例如 `人工智能 302035 -> 885728`）。
+  2. 同花顺板块排行数据接口：`http://d.10jqka.com.cn/v2/blockrank/{指数代码}/8/d{数量}.js`（JSONP）。其中 `block.subcodeCount` 为该概念成分股数量，`items` 中每个元素的 `"5"` 字段为股票代码、`"55"` 字段为股票名称；先取 `d15.js` 获取总数与名称，再按 `ceil(总数/15)*15` 一次请求该概念全部成分股（总数超过 3000 时合并 `a3000.js` 与 `d3000.js`）。
+- 只保留股票代码和名称，忽略现价、涨跌幅等行情字段；按股票代码去重。
+- 输出文件：**`backend/data/concept_stocks.json`**（单个 JSON 文件），结构：
+  - 顶层：`source`、`source_name`、`source_url`、`updated_at`、`concept_count`、`finished_concept_count`、`complete_concept_count`、`incomplete_concept_count`、`total_stock_links`、`concepts`。
+  - 每个概念：`code`（概念代码）、`name`（概念名称）、`index_code`（概念指数代码）、`total_count`（接口统计数）、`complete`、`error`、`stock_count`、`stocks: [{code, name}]`。
+- 说明：同花顺接口对极个别概念的 `subcodeCount` 计数会比 `items` 明细多 1（当前共 5 个概念：抽水蓄能、三胎概念、融资融券、新能源汽车、一带一路），程序已将接口返回的 `items` 全部解析并保留原始 `total_count` 与 `stock_count` 供核对。
+- 使用脚本抓取（`fetch_ths_concept_stocks.py` 支持并发、失败重试与续抓未完成概念）：
 
 ```powershell
-$env:THS_COOKIE = "你的同花顺登录 Cookie"
+# 全量抓取 351 个概念的全部股票并保存 JSON
 python scripts/fetch_ths_concept_stocks.py
-```
 
-未提供 Cookie 时脚本仍可运行：能完整抓取总页数 ≤ 5 的概念，页数 > 5 的概念只保存前 5 页并在 JSON 中标记 `complete: false` 和 `error`。
+# 只抓单个概念（不写文件）
+python scripts/fetch_ths_concept_stocks.py --concept 人工智能 --no-save
+
+# 只重试已有输出文件中未完成的概念
+python scripts/fetch_ths_concept_stocks.py --retry-incomplete --workers 2
+```
 
 ## 5. 目录结构
 

@@ -59,7 +59,7 @@
 | --- | --- |
 | `base.py` | `SectorInfo` 统一板块模型（代码、名称、类别、涨跌幅、成交额、净流入、涨跌家数、领涨股、成分股数量等）与 `SectorDataSource` 抽象 |
 | `ths.py` | 同花顺板块数据源：来源网页 **https://q.10jqka.com.cn/gn/**，解析首页 `div.category` 按字母/数字分组列出的全部 351 个概念板块 |
-| `ths_stocks.py` | 同花顺概念成分股：从概念详情页 `https://q.10jqka.com.cn/gn/detail/code/{code}/` 翻页抓取全部股票代码和名称，供 `scripts/fetch_ths_concept_stocks.py` 保存为 `data/concept_stocks.json` |
+| `ths_stocks.py` | 同花顺概念成分股：从概念详情页 `https://q.10jqka.com.cn/gn/detail/code/{code}/` 读取 `clid`（概念指数代码），调用同花顺公开接口 `http://d.10jqka.com.cn/v2/blockrank/{index_code}/8/d{count}.js` 一次获取全部股票代码和名称 |
 | `tdx.py` | 通达信板块数据源（预留，`implemented = False`） |
 | `kaipanla.py` | 开盘啦/开盘红板块数据源（预留，`implemented = False`） |
 | `__init__.py` | `get_sector_sources()` 注册表，返回 `{source_id: source}` |
@@ -68,7 +68,7 @@
 
 - `test_sector_sources.py`：依次测试三个数据源，输出成功/预留/失败与样例；`--save` 会保存成功获取的数据。
 - `fetch_ths_sectors.py`：调用同花顺数据源并保存到 `data/sectors.csv`，同步更新 `data/data_sources.csv`。
-- `fetch_ths_concept_stocks.py`：读取 `sectors.csv` 中全部同花顺概念，逐个进入概念详情页并翻完所有页，只取股票代码和名称，保存为单个 JSON 文件 `data/concept_stocks.json`；支持 `--concept`、`--max-pages`、`--cookie` / 环境变量 `THS_COOKIE`。同花顺匿名仅开放详情页前 5 页（50 只），第 6 页起强制登录；未提供 Cookie 时超过 5 页的概念会标记 `complete: false`。
+- `fetch_ths_concept_stocks.py`：读取 `sectors.csv` 中全部同花顺概念，逐个获取概念详情页 `clid` 并调用同花顺公开板块接口 `d.10jqka.com.cn/v2/blockrank/{index_code}/8/d{count}.js`，只取股票代码（字段 `5`）和名称（字段 `55`），保存为单个 JSON 文件 `data/concept_stocks.json`；支持并发 `--workers`、`--retries`、`--concept`、`--retry-incomplete` 等参数，无需登录。
 
 实现要点：
 
