@@ -1,0 +1,46 @@
+{
+  "source": "tdx",
+  "source_name": "通达信",
+  "description": "通达信概念筛选规则。rules 为空表示不做筛选；添加规则后运行 python scripts/apply_concept_filters.py --source tdx 生效。匹配到的概念会从主文件移出并另存到 *_removed 文件，对应股票关联同步移除。",
+  "match_help": {
+    "codes": "概念代码精确匹配列表",
+    "names": "概念名称精确匹配列表",
+    "name_contains": "概念名称包含任意关键词即匹配",
+    "name_regex": "概念名称正则匹配列表（re.search）",
+    "logic": "同一条规则内以上任意一项命中即匹配（OR）；多条规则之间也是任意一条命中即移除"
+  },
+  "rules": [
+    {
+      "id": "remove-tdx88",
+      "enabled": true,
+      "description": "删除 通达信88 概念",
+      "match": {
+        "names": ["通达信88"]
+      }
+    },
+    {
+      "id": "remove-h-share",
+      "enabled": true,
+      "description": "删除 含H股 概念",
+      "match": {
+        "names": ["含H股"]
+      }
+    },
+    {
+      "id": "remove-b-share",
+      "enabled": true,
+      "description": "删除 含B股 概念",
+      "match": {
+        "names": ["含B股"]
+      }
+    },
+    {
+      "id": "remove-gdr",
+      "enabled": true,
+      "description": "删除 含GDR 概念",
+      "match": {
+        "names": ["含GDR"]
+      }
+    }
+  ]
+}

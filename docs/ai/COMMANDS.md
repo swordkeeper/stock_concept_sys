@@ -174,3 +174,50 @@
 | CMD-0168 | 2026-12-17 | TASK-009~012 | `git add -A && git commit -m "获取通达信数据"` | 暂存并提交通达信数据相关全部改动 | 提交 `a9c081a` 成功，24 个文件变更，`main` 领先 `origin/main` 1 个提交 |
 | CMD-0169 | 2026-12-17 | TASK-009~012 | `GIT_TERMINAL_PROMPT=0 git push origin main` | 推送 main 到 GitHub 远程 | 成功，`1fe288d..a9c081a main -> main` |
 | CMD-0170 | 2026-12-17 | TASK-009~012 | 更新任务记录关联提交并追加命令台账，随后 `git add -A && git commit -m "docs: record tdx data commit and push" && git push` | 按 `AGENTS.md` 记录提交与推送结果 | 见本次提交记录 |
+| CMD-0171 | 2026-12-17 | TASK-013 | WebSearch/WebFetch 调研开盘啦接口；Python 测试 `apphq`/`apphwhq` 域名与官网 JS；查看 Apifox 接口文档 | 查找开盘啦/开盘红免费免登录获取概念与股票的方式 | 确认官网无数据接口；发现公开 App 接口与参数线索 |
+| CMD-0172 | 2026-12-17 | TASK-013 | `git clone --depth 1` 克隆 5 个公开开源仓库到 `C:\Users\Administrator\kpl_research`，Grep/Read 查阅接口文档与实现 | 参考社区整理的接口参数与域名 | 获取 `GetInterviewsByDateStock`、`GetConceptJXBKw23`、`ZhiShuStockList_W8`、`Theme` 等接口信息 |
+| CMD-0173 | 2026-12-17 | TASK-013 | Python 实测 `GetConceptJXBKw23`、`GetStockIDPlate`、`InfoSearch`/`InfoGet`、`RealRankingInfo`、`ZhiShuStockList_W8`、`GetInterviewsByDateStock` | 验证各接口是否免登录及数据完整性 | F10 概念接口免登录可用；Theme 为另一套题材；`ZhiShuStockList_W8` 需 Token；全市场清单 5577 只 |
+| CMD-0174 | 2026-12-17 | TASK-013 | Python 批量试抓：60 只抽样（0.56s、321 概念）+ 全量 5587 只临时抓取（19.1s、0 失败、717 概念、90604 条） | 验证全量可行性与稳定性 | 可行；概念代码 801xxx/803xxx，名称唯一 |
+| CMD-0175 | 2026-12-17 | TASK-013 | 使用 `Write` 实现 `app/data_sources/sector/kaipanla.py`、`scripts/fetch_kaipanla_sectors.py`、`scripts/fetch_kaipanla_concept_stocks.py` | 编写可复用的开盘啦数据源模块与抓取脚本 | 完成 |
+| CMD-0176 | 2026-12-17 | TASK-013 | 使用 `Edit` 更新 `data/data_sources.csv` 的 kaipanla 登记信息、`scripts/test_sector_sources.py` 注释 | 数据源状态改为已实现并补充来源说明 | 完成 |
+| CMD-0177 | 2026-12-17 | TASK-013 | 运行 `fetch_kaipanla_concept_stocks.py` 与 `fetch_kaipanla_sectors.py`；校验生成文件一致性 | 生成开盘啦概念集合与映射文件 | 717 概念、5577 A 股（有概念 5576、无概念 1）、90527 条关系；两个脚本均成功 |
+| CMD-0178 | 2026-12-17 | TASK-013 | 使用 `Edit` 更新 `backend/README.md`、`README.md`、`docs/ARCHITECTURE.md`；新增 `TASK-013` 并追加 `TASKS.md`、`COMMANDS.md` | 同步文档与 `AGENTS.md` 操作记录 | 完成，未提交 |
+| CMD-0179 | 2026-12-17 | TASK-013 | `python scripts/test_sector_sources.py --source kaipanla`；`git status -sb` | 通过统一测试程序验证开盘啦数据源并检查工作区 | 测试成功：717 条，耗时 21.1s；工作区为本次改动，未提交 |
+| CMD-0180 | 2026-12-17 | TASK-014 | Python 列出 717 个概念；请求 `RealRankingInfo`（`ZSType=6`）获取官方地域板块 50 个；计算交集与清洗影响 | 确定需删除的地域概念范围 | 交集 27 个 + 补充 5 个 = 32 个；涉及 5969 条关系、4171 只股票 |
+| CMD-0181 | 2026-12-17 | TASK-014 | 使用 `Write` 新增 `scripts/clean_kaipanla_regions.py` | 编写可重复使用的地域概念清洗脚本 | 完成 |
+| CMD-0182 | 2026-12-17 | TASK-014 | `python scripts/clean_kaipanla_regions.py` | 执行清洗并生成被删文件 | 删除 32 概念、5969 条关系；主文件剩 685 概念、84558 条关系；生成 `kaipanla_sectors_removed.csv`、`kaipanla_concept_stocks_removed.json` |
+| CMD-0183 | 2026-12-17 | TASK-014 | Python 校验主文件与被删除文件的概念数、关系数、`concept_count` 一致性及地域概念残留 | 确认清洗结果正确 | 全部一致，主文件无地域概念残留；`data_sources.csv` 的 `kaipanla.last_count=685` |
+| CMD-0184 | 2026-12-17 | TASK-014 | 使用 `Edit` 更新 `backend/README.md`、`README.md`、`docs/ARCHITECTURE.md`；新增 `TASK-014` 并追加 `TASKS.md`、`COMMANDS.md` | 同步文档与 `AGENTS.md` 操作记录 | 完成，未提交 |
+| CMD-0185 | 2026-12-17 | TASK-015 | Python 查看三数据源文件结构、概念名称唯一性；Grep 查看 `FileStore` 接口 | 为通用筛选逻辑设计做准备 | 三数据源概念名称均无重复；THS 无反向 stocks，TDX/KPL 有反向 stocks |
+| CMD-0186 | 2026-12-17 | TASK-015 | 使用 `Write` 新增 `data/ths_filters.json`、`data/tdx_filters.json`、`data/kaipanla_filters.json`、`app/services/concept_filter.py`、`scripts/apply_concept_filters.py` | 创建三份筛选规则文件与通用筛选程序 | 完成；THS/TDX 规则为空，KPL 内置 region 规则（32 个地域概念） |
+| CMD-0187 | 2026-12-17 | TASK-015 | 一次性 Python 脚本将开盘啦主文件与 `*_removed` 文件合并恢复为原始 717 概念数据 | 便于用通用规则重新执行并验证一致性 | 恢复为 717 概念、90527 条关系、5576 有概念、1 无概念 |
+| CMD-0188 | 2026-12-17 | TASK-015 | `python scripts/apply_concept_filters.py --source all` | 用三份规则文件执行通用筛选 | THS/TDX 无规则跳过；KPL 命中 region 规则移除 32 概念、5969 条关系，主文件剩 685 概念、84558 条关系 |
+| CMD-0189 | 2026-12-17 | TASK-015 | Python 校验 KPL 与 TASK-014 结果一致；临时目录测试 THS/TDX 规则执行 | 验证通用筛选正确性 | KPL 被删代码/名称/关系数/影响股票数与上次完全一致；THS（删除 阿尔茨海默概念，46 条）通过；TDX 首次测试关键词 `机器人` 无命中，改用 `通达信88`（88 条）验证通过 |
+| CMD-0190 | 2026-12-17 | TASK-015 | 使用 `DeleteFile` 删除旧脚本 `scripts/clean_kaipanla_regions.py`；使用 `Edit` 更新 `backend/README.md`、`README.md`、`docs/ARCHITECTURE.md`；新增 `TASK-015` 并追加 `TASKS.md`、`COMMANDS.md` | 移除旧专用脚本、同步文档与 `AGENTS.md` 记录 | 完成，未提交 |
+| CMD-0191 | 2026-12-17 | TASK-015 | `python scripts/apply_concept_filters.py --source all --dry-run`；`git status -sb` | 验证幂等性与工作区状态 | 三个数据源均无新增命中/未修改；工作区为本次改动，未提交 |
+| CMD-0192 | 2026-12-17 | TASK-016 | `ls -la docs`；`grep` 查看 `AGENTS.md` 中文档规范 | 确定 filter 功能文档放置位置 | 项目文档位于 `docs/`，后端使用说明位于 `backend/README.md` |
+| CMD-0193 | 2026-12-17 | TASK-016 | 使用 `Write` 新增 `docs/CONCEPT_FILTER.md` | 编写概念筛选功能完整文档（规则格式、匹配语义、执行流程、文件变化、添加条件、扩展位置） | 完成，共 280 行 |
+| CMD-0194 | 2026-12-17 | TASK-016 | 使用 `Edit` 扩充 `scripts/apply_concept_filters.py` docstring；在 `backend/README.md`、`README.md`、`docs/ARCHITECTURE.md` 增加文档链接 | 让程序自身与各处文档指向完整 filter 说明 | 完成 |
+| CMD-0195 | 2026-12-17 | TASK-016 | 使用 `Read` 检查 `docs/CONCEPT_FILTER.md` 末尾；运行 `python scripts/apply_concept_filters.py --source all --dry-run` | 确认文档内容完整且程序未受影响 | 文档正常；程序输出 THS/TDX 跳过、KPL 有 1 条规则无匹配，未改动数据 |
+| CMD-0196 | 2026-12-17 | TASK-016 | 使用 `Write`/`Edit` 新增 `TASK-016` 并追加 `TASKS.md`、`COMMANDS.md` | 按 `AGENTS.md` 留存本次操作记录 | 完成，未提交 |
+| CMD-0197 | 2026-12-17 | TASK-017 | `ls -la data`；Grep 查找代码中 `sectors.csv` / `concept_stocks.json` / `filters.json` / `OUTPUT_FILE` 等路径引用 | 盘点 data 目录与需要适配的代码/文档路径 | 确认 13 个数据文件与 5 个代码/脚本路径点 |
+| CMD-0198 | 2026-12-17 | TASK-017 | 使用 `Read` 查看 `file_store.py`、`concept_filter.py`、`fetch_ths_concept_stocks.py`、`test_sector_sources.py` | 确认路径生成与读写逻辑 | 明确需改 `sector_file`、`load_sectors`、`_write_rows`、筛选路径函数与 3 个 `OUTPUT_FILE` |
+| CMD-0199 | 2026-12-17 | TASK-017 | 在 `backend/data` 创建 `ths/`、`tdx/`、`kaipanla/` 并 `mv` 对应数据源文件 | 按数据源拆分数据目录 | 根目录仅保留 `data_sources.csv`、`stocks.csv` 与三个子目录 |
+| CMD-0200 | 2026-12-17 | TASK-017 | 使用 `Edit` 修改 `file_store.py`、`concept_filter.py`、`apply_concept_filters.py`、`fetch_ths_concept_stocks.py`、`fetch_tdx_concept_stocks.py`、`fetch_kaipanla_concept_stocks.py` | 适配子目录路径并自动创建父目录 | 完成 |
+| CMD-0201 | 2026-12-17 | TASK-017 | Python 批量替换 `README.md`、`backend/README.md`、`docs/ARCHITECTURE.md`、`docs/CONCEPT_FILTER.md` 中的数据路径；`Edit` 调整两处目录树；替换 `CONCEPT_FILTER.md` 中 `{source}` 模板路径 | 同步文档路径为数据源子目录结构 | 完成；历史任务记录未改写 |
+| CMD-0202 | 2026-12-17 | TASK-017 | Python 校验 `FileStore` 读取（ths 351 / tdx 269 / kaipanla 685 / 合计 1305）、筛选路径函数与 `load_concepts`；运行 `apply_concept_filters.py --source all --dry-run` | 验证迁移后代码与数据读取正常 | 全部正常：路径指向子目录、数据条数不变、dry-run 三个数据源均按预期跳过 |
+| CMD-0203 | 2026-12-17 | TASK-017 | 使用 `Write`/`Edit` 新增 `TASK-017` 并追加 `TASKS.md`、`COMMANDS.md` | 按 `AGENTS.md` 留存本次操作记录 | 完成，未提交 |
+| CMD-0204 | 2026-12-17 | TASK-018 | Python 检查通达信概念中 `通达信88`、`H股`、`B股`、`GDR` 的名称与成分股数 | 确认规则匹配名称与影响范围 | 命中 `通达信88`（88）、`含H股`（211）、`含B股`（71）、`含GDR`（23），合计 393 条关系 |
+| CMD-0205 | 2026-12-17 | TASK-018 | 使用 `Edit` 在 `data/tdx/tdx_filters.json` 的 `rules` 中添加 4 条规则 | 加入待删除的四个通达信概念 | 完成（`remove-tdx88`、`remove-h-share`、`remove-b-share`、`remove-gdr`） |
+| CMD-0206 | 2026-12-17 | TASK-018 | `python scripts/apply_concept_filters.py --source tdx --dry-run`；`python scripts/apply_concept_filters.py --source tdx` | 确认命中并正式执行通达信筛选 | dry-run 命中 4 个概念、393 条关系；执行后主文件 265 概念、41054 条关系，生成 `tdx_sectors_removed.csv` 与 `tdx_concept_stocks_removed.json` |
+| CMD-0207 | 2026-12-17 | TASK-018 | Python 校验通达信主文件/被删文件概念数、关系数、股票 `concept_count`、`data_sources.csv` 的 `last_count` | 确认清洗结果一致 | 主文件 265 概念 / 41054 条（有概念 5380、无概念 207）；被删 4 概念 / 393 条 / 366 只受影响股票；`tdx.last_count=265`；无残留 |
+| CMD-0208 | 2026-12-17 | TASK-018 | 使用 `Edit` 更新 `backend/README.md`、`README.md`、`docs/ARCHITECTURE.md`、`docs/CONCEPT_FILTER.md`、`AGENTS.md` | 同步通达信筛选规则、清洗后结果、被删文件与目录结构说明 | 完成 |
+| CMD-0209 | 2026-12-17 | TASK-018 | `grep` 核对文档中 `366` / `tdx_filters` 描述；运行 `python scripts/apply_concept_filters.py --source all --dry-run` | 确认文档一致与程序当前状态 | 文档一致；dry-run 显示 ths 无规则跳过、tdx 4 条规则无匹配、kaipanla 1 条规则无匹配 |
+| CMD-0210 | 2026-12-17 | TASK-018 | 使用 `Write`/`Edit` 新增 `TASK-018` 并追加 `TASKS.md`、`COMMANDS.md` | 按 `AGENTS.md` 留存本次操作记录 | 完成，未提交 |
+| CMD-0211 | 2026-12-17 | TASK-019 | Python 检查同花顺概念中 `出海`、`漂亮`、`中特估` 的名称与成分股数 | 确认规则匹配名称与影响范围 | 命中 `同花顺出海50`（309127，50）、`同花顺漂亮100`（308718，100）、`同花顺中特估100`（309062，100），合计 250 条关系 |
+| CMD-0212 | 2026-12-17 | TASK-019 | 使用 `Edit` 在 `data/ths/ths_filters.json` 的 `rules` 中添加 3 条规则 | 加入待删除的三个同花顺概念 | 完成（`remove-ths-overseas50`、`remove-ths-beautiful100`、`remove-ths-zhongtegu100`） |
+| CMD-0213 | 2026-12-17 | TASK-019 | `python scripts/apply_concept_filters.py --source ths --dry-run`；`python scripts/apply_concept_filters.py --source ths` | 确认命中并正式执行同花顺筛选 | dry-run 命中 3 个概念、250 条关系；执行后主文件 348 概念、64503 条关系，生成 `ths_sectors_removed.csv` 与 `ths_concept_stocks_removed.json` |
+| CMD-0214 | 2026-12-17 | TASK-019 | Python 校验同花顺主文件/被删文件概念数、关系数、`data_sources.csv` 的 `last_count` | 确认清洗结果一致 | 主文件 348 概念 / 64503 条（complete 348）；被删 3 概念 / 250 条 / 213 只受影响股票；`ths.last_count=348`；汇总 1298 条 |
+| CMD-0215 | 2026-12-17 | TASK-019 | 使用 `Edit` 更新 `backend/README.md`、`README.md`、`docs/ARCHITECTURE.md`、`docs/CONCEPT_FILTER.md` | 同步同花顺筛选规则、清洗后结果与被删文件说明 | 完成 |
+| CMD-0216 | 2026-12-17 | TASK-019 | `grep` 核对文档中 `ths_filters` 描述；运行 `python scripts/apply_concept_filters.py --source all --dry-run` | 确认文档一致与程序当前状态 | 文档一致（修正 ARCHITECTURE 一处旧描述）；dry-run 三个数据源均显示无匹配 |
+| CMD-0217 | 2026-12-17 | TASK-019 | 使用 `Write`/`Edit` 新增 `TASK-019` 并追加 `TASKS.md`、`COMMANDS.md` | 按 `AGENTS.md` 留存本次操作记录 | 完成，未提交 |

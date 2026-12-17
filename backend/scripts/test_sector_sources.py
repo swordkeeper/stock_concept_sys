@@ -2,8 +2,8 @@
 
 依次测试三个板块数据源能否获取数据：
     1. 同花顺（ths）
-    2. 通达信（tdx，预留）
-    3. 开盘啦/开盘红（kaipanla，预留）
+    2. 通达信（tdx）
+    3. 开盘啦/开盘红（kaipanla）
 
 用法（在 backend 目录下）:
     python scripts/test_sector_sources.py

@@ -1,0 +1,5 @@
+﻿source,source_name,category,code,name,change_percent,total_volume,total_amount,net_inflow,up_count,down_count,avg_price,constituent_count,lead_stock_name,lead_stock_symbol,lead_stock_price,lead_stock_change_percent,extras,fetched_at
+tdx,通达信,concept,通达信88,通达信88,,,,,,,,88,,,,,"{""block_type"": 2, ""block_file"": ""block_gn.dat""}",2026-12-17T12:05:55+08:00
+tdx,通达信,concept,含H股,含H股,,,,,,,,211,,,,,"{""block_type"": 2, ""block_file"": ""block_gn.dat""}",2026-12-17T12:05:55+08:00
+tdx,通达信,concept,含B股,含B股,,,,,,,,71,,,,,"{""block_type"": 2, ""block_file"": ""block_gn.dat""}",2026-12-17T12:05:55+08:00
+tdx,通达信,concept,含GDR,含GDR,,,,,,,,23,,,,,"{""block_type"": 2, ""block_file"": ""block_gn.dat""}",2026-12-17T12:05:55+08:00

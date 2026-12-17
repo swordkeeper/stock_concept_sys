@@ -2,11 +2,11 @@
   "source": "tdx",
   "source_name": "通达信",
   "source_url": "tdx://block_gn.dat",
-  "updated_at": "2026-12-17T11:44:57+08:00",
-  "concept_count": 269,
+  "updated_at": "2026-12-17T13:09:45+08:00",
+  "concept_count": 265,
   "stock_count": 5587,
-  "stock_with_concept_count": 5398,
-  "total_stock_links": 41447,
+  "stock_with_concept_count": 5380,
+  "total_stock_links": 41054,
   "market_stock_counts": {
     "sz": 2907,
     "sh": 2319,
@@ -15,454 +15,6 @@
   "unmatched_code_count": 0,
   "unmatched_codes": [],
   "concepts": [
-    {
-      "code": "通达信88",
-      "name": "通达信88",
-      "block_type": 2,
-      "stock_count": 88,
-      "stocks": [
-        {
-          "code": "000408",
-          "name": "藏格矿业",
-          "market": "sz"
-        },
-        {
-          "code": "000538",
-          "name": "云南白药",
-          "market": "sz"
-        },
-        {
-          "code": "000708",
-          "name": "中信特钢",
-          "market": "sz"
-        },
-        {
-          "code": "000792",
-          "name": "盐湖股份",
-          "market": "sz"
-        },
-        {
-          "code": "000895",
-          "name": "双汇发展",
-          "market": "sz"
-        },
-        {
-          "code": "002001",
-          "name": "新 和 成",
-          "market": "sz"
-        },
-        {
-          "code": "002027",
-          "name": "分众传媒",
-          "market": "sz"
-        },
-        {
-          "code": "002311",
-          "name": "海大集团",
-          "market": "sz"
-        },
-        {
-          "code": "002371",
-          "name": "北方华创",
-          "market": "sz"
-        },
-        {
-          "code": "002384",
-          "name": "东山精密",
-          "market": "sz"
-        },
-        {
-          "code": "002415",
-          "name": "海康威视",
-          "market": "sz"
-        },
-        {
-          "code": "002463",
-          "name": "沪电股份",
-          "market": "sz"
-        },
-        {
-          "code": "002468",
-          "name": "申通快递",
-          "market": "sz"
-        },
-        {
-          "code": "002475",
-          "name": "立讯精密",
-          "market": "sz"
-        },
-        {
-          "code": "002558",
-          "name": "巨人网络",
-          "market": "sz"
-        },
-        {
-          "code": "002602",
-          "name": "世纪华通",
-          "market": "sz"
-        },
-        {
-          "code": "002648",
-          "name": "卫星化学",
-          "market": "sz"
-        },
-        {
-          "code": "002714",
-          "name": "牧原股份",
-          "market": "sz"
-        },
-        {
-          "code": "002837",
-          "name": "英维克",
-          "market": "sz"
-        },
-        {
-          "code": "002916",
-          "name": "深南电路",
-          "market": "sz"
-        },
-        {
-          "code": "300033",
-          "name": "同花顺",
-          "market": "sz"
-        },
-        {
-          "code": "300059",
-          "name": "东方财富",
-          "market": "sz"
-        },
-        {
-          "code": "300124",
-          "name": "汇川技术",
-          "market": "sz"
-        },
-        {
-          "code": "300274",
-          "name": "阳光电源",
-          "market": "sz"
-        },
-        {
-          "code": "300308",
-          "name": "中际旭创",
-          "market": "sz"
-        },
-        {
-          "code": "300394",
-          "name": "天孚通信",
-          "market": "sz"
-        },
-        {
-          "code": "300413",
-          "name": "芒果超媒",
-          "market": "sz"
-        },
-        {
-          "code": "300442",
-          "name": "润泽科技",
-          "market": "sz"
-        },
-        {
-          "code": "300476",
-          "name": "胜宏科技",
-          "market": "sz"
-        },
-        {
-          "code": "300502",
-          "name": "新易盛",
-          "market": "sz"
-        },
-        {
-          "code": "300750",
-          "name": "宁德时代",
-          "market": "sz"
-        },
-        {
-          "code": "300803",
-          "name": "指南针",
-          "market": "sz"
-        },
-        {
-          "code": "600018",
-          "name": "上港集团",
-          "market": "sh"
-        },
-        {
-          "code": "600030",
-          "name": "中信证券",
-          "market": "sh"
-        },
-        {
-          "code": "600036",
-          "name": "招商银行",
-          "market": "sh"
-        },
-        {
-          "code": "600039",
-          "name": "四川路桥",
-          "market": "sh"
-        },
-        {
-          "code": "600221",
-          "name": "海航控股",
-          "market": "sh"
-        },
-        {
-          "code": "600276",
-          "name": "恒瑞医药",
-          "market": "sh"
-        },
-        {
-          "code": "600323",
-          "name": "瀚蓝环境",
-          "market": "sh"
-        },
-        {
-          "code": "600346",
-          "name": "恒力石化",
-          "market": "sh"
-        },
-        {
-          "code": "600388",
-          "name": "紫金龙净",
-          "market": "sh"
-        },
-        {
-          "code": "600415",
-          "name": "小商品城",
-          "market": "sh"
-        },
-        {
-          "code": "600461",
-          "name": "洪城环境",
-          "market": "sh"
-        },
-        {
-          "code": "600519",
-          "name": "贵州茅台",
-          "market": "sh"
-        },
-        {
-          "code": "600585",
-          "name": "海螺水泥",
-          "market": "sh"
-        },
-        {
-          "code": "600673",
-          "name": "东阳光",
-          "market": "sh"
-        },
-        {
-          "code": "600754",
-          "name": "锦江酒店",
-          "market": "sh"
-        },
-        {
-          "code": "600760",
-          "name": "中航沈飞",
-          "market": "sh"
-        },
-        {
-          "code": "600803",
-          "name": "新奥股份",
-          "market": "sh"
-        },
-        {
-          "code": "600809",
-          "name": "山西汾酒",
-          "market": "sh"
-        },
-        {
-          "code": "600895",
-          "name": "张江高科",
-          "market": "sh"
-        },
-        {
-          "code": "600900",
-          "name": "长江电力",
-          "market": "sh"
-        },
-        {
-          "code": "600901",
-          "name": "江苏金租",
-          "market": "sh"
-        },
-        {
-          "code": "600916",
-          "name": "中国黄金",
-          "market": "sh"
-        },
-        {
-          "code": "600968",
-          "name": "海油发展",
-          "market": "sh"
-        },
-        {
-          "code": "600989",
-          "name": "宝丰能源",
-          "market": "sh"
-        },
-        {
-          "code": "601061",
-          "name": "中信金属",
-          "market": "sh"
-        },
-        {
-          "code": "601127",
-          "name": "赛力斯",
-          "market": "sh"
-        },
-        {
-          "code": "601155",
-          "name": "新城控股",
-          "market": "sh"
-        },
-        {
-          "code": "601225",
-          "name": "陕西煤业",
-          "market": "sh"
-        },
-        {
-          "code": "601288",
-          "name": "农业银行",
-          "market": "sh"
-        },
-        {
-          "code": "601336",
-          "name": "新华保险",
-          "market": "sh"
-        },
-        {
-          "code": "601360",
-          "name": "三六零",
-          "market": "sh"
-        },
-        {
-          "code": "601668",
-          "name": "中国建筑",
-          "market": "sh"
-        },
-        {
-          "code": "601689",
-          "name": "拓普集团",
-          "market": "sh"
-        },
-        {
-          "code": "601728",
-          "name": "中国电信",
-          "market": "sh"
-        },
-        {
-          "code": "601899",
-          "name": "紫金矿业",
-          "market": "sh"
-        },
-        {
-          "code": "603099",
-          "name": "长白山",
-          "market": "sh"
-        },
-        {
-          "code": "603195",
-          "name": "公牛集团",
-          "market": "sh"
-        },
-        {
-          "code": "603259",
-          "name": "药明康德",
-          "market": "sh"
-        },
-        {
-          "code": "603268",
-          "name": "恒力重工",
-          "market": "sh"
-        },
-        {
-          "code": "603298",
-          "name": "杭叉集团",
-          "market": "sh"
-        },
-        {
-          "code": "603568",
-          "name": "伟明环保",
-          "market": "sh"
-        },
-        {
-          "code": "603605",
-          "name": "珀莱雅",
-          "market": "sh"
-        },
-        {
-          "code": "603699",
-          "name": "纽威股份",
-          "market": "sh"
-        },
-        {
-          "code": "603733",
-          "name": "仙鹤股份",
-          "market": "sh"
-        },
-        {
-          "code": "603776",
-          "name": "永安行",
-          "market": "sh"
-        },
-        {
-          "code": "603816",
-          "name": "顾家家居",
-          "market": "sh"
-        },
-        {
-          "code": "603899",
-          "name": "晨光股份",
-          "market": "sh"
-        },
-        {
-          "code": "603993",
-          "name": "洛阳钼业",
-          "market": "sh"
-        },
-        {
-          "code": "605117",
-          "name": "德业股份",
-          "market": "sh"
-        },
-        {
-          "code": "605499",
-          "name": "东鹏饮料",
-          "market": "sh"
-        },
-        {
-          "code": "688041",
-          "name": "海光信息",
-          "market": "sh"
-        },
-        {
-          "code": "688111",
-          "name": "金山办公",
-          "market": "sh"
-        },
-        {
-          "code": "688187",
-          "name": "时代电气",
-          "market": "sh"
-        },
-        {
-          "code": "688256",
-          "name": "寒武纪",
-          "market": "sh"
-        },
-        {
-          "code": "688300",
-          "name": "联瑞新材",
-          "market": "sh"
-        },
-        {
-          "code": "688617",
-          "name": "惠泰医疗",
-          "market": "sh"
-        }
-      ]
-    },
     {
       "code": "海峡西岸",
       "name": "海峡西岸",
@@ -8849,1555 +8401,6 @@
           "code": "920319",
           "name": "天广实",
           "market": "bj"
-        }
-      ]
-    },
-    {
-      "code": "含H股",
-      "name": "含H股",
-      "block_type": 2,
-      "stock_count": 211,
-      "stocks": [
-        {
-          "code": "000002",
-          "name": "万 科Ａ",
-          "market": "sz"
-        },
-        {
-          "code": "000039",
-          "name": "中集集团",
-          "market": "sz"
-        },
-        {
-          "code": "000063",
-          "name": "中兴通讯",
-          "market": "sz"
-        },
-        {
-          "code": "000157",
-          "name": "中联重科",
-          "market": "sz"
-        },
-        {
-          "code": "000166",
-          "name": "申万宏源",
-          "market": "sz"
-        },
-        {
-          "code": "000333",
-          "name": "美的集团",
-          "market": "sz"
-        },
-        {
-          "code": "000338",
-          "name": "潍柴动力",
-          "market": "sz"
-        },
-        {
-          "code": "000488",
-          "name": "ST晨鸣",
-          "market": "sz"
-        },
-        {
-          "code": "000513",
-          "name": "丽珠集团",
-          "market": "sz"
-        },
-        {
-          "code": "000756",
-          "name": "新华制药",
-          "market": "sz"
-        },
-        {
-          "code": "000776",
-          "name": "广发证券",
-          "market": "sz"
-        },
-        {
-          "code": "000898",
-          "name": "鞍钢股份",
-          "market": "sz"
-        },
-        {
-          "code": "000921",
-          "name": "海信家电",
-          "market": "sz"
-        },
-        {
-          "code": "001236",
-          "name": "弘业期货",
-          "market": "sz"
-        },
-        {
-          "code": "001246",
-          "name": "力勤资源",
-          "market": "sz"
-        },
-        {
-          "code": "001289",
-          "name": "龙源电力",
-          "market": "sz"
-        },
-        {
-          "code": "001389",
-          "name": "广合科技",
-          "market": "sz"
-        },
-        {
-          "code": "002050",
-          "name": "三花智控",
-          "market": "sz"
-        },
-        {
-          "code": "002130",
-          "name": "沃尔核材",
-          "market": "sz"
-        },
-        {
-          "code": "002202",
-          "name": "金风科技",
-          "market": "sz"
-        },
-        {
-          "code": "002352",
-          "name": "顺丰控股",
-          "market": "sz"
-        },
-        {
-          "code": "002384",
-          "name": "东山精密",
-          "market": "sz"
-        },
-        {
-          "code": "002399",
-          "name": "海普瑞",
-          "market": "sz"
-        },
-        {
-          "code": "002460",
-          "name": "赣锋锂业",
-          "market": "sz"
-        },
-        {
-          "code": "002466",
-          "name": "天齐锂业",
-          "market": "sz"
-        },
-        {
-          "code": "002475",
-          "name": "立讯精密",
-          "market": "sz"
-        },
-        {
-          "code": "002487",
-          "name": "大金重工",
-          "market": "sz"
-        },
-        {
-          "code": "002490",
-          "name": "山东墨龙",
-          "market": "sz"
-        },
-        {
-          "code": "002594",
-          "name": "比亚迪",
-          "market": "sz"
-        },
-        {
-          "code": "002600",
-          "name": "领益智造",
-          "market": "sz"
-        },
-        {
-          "code": "002672",
-          "name": "东江环保",
-          "market": "sz"
-        },
-        {
-          "code": "002703",
-          "name": "浙江世宝",
-          "market": "sz"
-        },
-        {
-          "code": "002714",
-          "name": "牧原股份",
-          "market": "sz"
-        },
-        {
-          "code": "002747",
-          "name": "埃斯顿",
-          "market": "sz"
-        },
-        {
-          "code": "002768",
-          "name": "国恩股份",
-          "market": "sz"
-        },
-        {
-          "code": "002803",
-          "name": "吉宏股份",
-          "market": "sz"
-        },
-        {
-          "code": "002821",
-          "name": "凯莱英",
-          "market": "sz"
-        },
-        {
-          "code": "002865",
-          "name": "钧达股份",
-          "market": "sz"
-        },
-        {
-          "code": "002881",
-          "name": "美格智能",
-          "market": "sz"
-        },
-        {
-          "code": "002936",
-          "name": "郑州银行",
-          "market": "sz"
-        },
-        {
-          "code": "002948",
-          "name": "青岛银行",
-          "market": "sz"
-        },
-        {
-          "code": "003021",
-          "name": "兆威机电",
-          "market": "sz"
-        },
-        {
-          "code": "003816",
-          "name": "中国广核",
-          "market": "sz"
-        },
-        {
-          "code": "300077",
-          "name": "国民技术",
-          "market": "sz"
-        },
-        {
-          "code": "300223",
-          "name": "君正股份",
-          "market": "sz"
-        },
-        {
-          "code": "300308",
-          "name": "中际旭创",
-          "market": "sz"
-        },
-        {
-          "code": "300347",
-          "name": "泰格医药",
-          "market": "sz"
-        },
-        {
-          "code": "300408",
-          "name": "三环集团",
-          "market": "sz"
-        },
-        {
-          "code": "300433",
-          "name": "蓝思科技",
-          "market": "sz"
-        },
-        {
-          "code": "300450",
-          "name": "先导智能",
-          "market": "sz"
-        },
-        {
-          "code": "300476",
-          "name": "胜宏科技",
-          "market": "sz"
-        },
-        {
-          "code": "300568",
-          "name": "星源材质",
-          "market": "sz"
-        },
-        {
-          "code": "300638",
-          "name": "广和通",
-          "market": "sz"
-        },
-        {
-          "code": "300661",
-          "name": "圣邦股份",
-          "market": "sz"
-        },
-        {
-          "code": "300748",
-          "name": "金力永磁",
-          "market": "sz"
-        },
-        {
-          "code": "300750",
-          "name": "宁德时代",
-          "market": "sz"
-        },
-        {
-          "code": "300757",
-          "name": "罗博特科",
-          "market": "sz"
-        },
-        {
-          "code": "300759",
-          "name": "康龙化成",
-          "market": "sz"
-        },
-        {
-          "code": "300866",
-          "name": "安克创新",
-          "market": "sz"
-        },
-        {
-          "code": "300919",
-          "name": "中伟新材",
-          "market": "sz"
-        },
-        {
-          "code": "301087",
-          "name": "可孚医疗",
-          "market": "sz"
-        },
-        {
-          "code": "301200",
-          "name": "大族数控",
-          "market": "sz"
-        },
-        {
-          "code": "301308",
-          "name": "江波龙",
-          "market": "sz"
-        },
-        {
-          "code": "301377",
-          "name": "鼎泰高科",
-          "market": "sz"
-        },
-        {
-          "code": "600011",
-          "name": "华能国际",
-          "market": "sh"
-        },
-        {
-          "code": "600012",
-          "name": "皖通高速",
-          "market": "sh"
-        },
-        {
-          "code": "600016",
-          "name": "民生银行",
-          "market": "sh"
-        },
-        {
-          "code": "600026",
-          "name": "中远海能",
-          "market": "sh"
-        },
-        {
-          "code": "600027",
-          "name": "华电国际",
-          "market": "sh"
-        },
-        {
-          "code": "600028",
-          "name": "中国石化",
-          "market": "sh"
-        },
-        {
-          "code": "600029",
-          "name": "南方航空",
-          "market": "sh"
-        },
-        {
-          "code": "600030",
-          "name": "中信证券",
-          "market": "sh"
-        },
-        {
-          "code": "600031",
-          "name": "三一重工",
-          "market": "sh"
-        },
-        {
-          "code": "600036",
-          "name": "招商银行",
-          "market": "sh"
-        },
-        {
-          "code": "600115",
-          "name": "中国东航",
-          "market": "sh"
-        },
-        {
-          "code": "600188",
-          "name": "兖矿能源",
-          "market": "sh"
-        },
-        {
-          "code": "600196",
-          "name": "复星医药",
-          "market": "sh"
-        },
-        {
-          "code": "600276",
-          "name": "恒瑞医药",
-          "market": "sh"
-        },
-        {
-          "code": "600332",
-          "name": "白云山",
-          "market": "sh"
-        },
-        {
-          "code": "600362",
-          "name": "江西铜业",
-          "market": "sh"
-        },
-        {
-          "code": "600377",
-          "name": "宁沪高速",
-          "market": "sh"
-        },
-        {
-          "code": "600547",
-          "name": "山东黄金",
-          "market": "sh"
-        },
-        {
-          "code": "600548",
-          "name": "深高速",
-          "market": "sh"
-        },
-        {
-          "code": "600585",
-          "name": "海螺水泥",
-          "market": "sh"
-        },
-        {
-          "code": "600600",
-          "name": "青岛啤酒",
-          "market": "sh"
-        },
-        {
-          "code": "600635",
-          "name": "大众公用",
-          "market": "sh"
-        },
-        {
-          "code": "600660",
-          "name": "福耀玻璃",
-          "market": "sh"
-        },
-        {
-          "code": "600685",
-          "name": "中船防务",
-          "market": "sh"
-        },
-        {
-          "code": "600688",
-          "name": "上海石化",
-          "market": "sh"
-        },
-        {
-          "code": "600690",
-          "name": "海尔智家",
-          "market": "sh"
-        },
-        {
-          "code": "600699",
-          "name": "均胜电子",
-          "market": "sh"
-        },
-        {
-          "code": "600775",
-          "name": "南京熊猫",
-          "market": "sh"
-        },
-        {
-          "code": "600801",
-          "name": "华新建材",
-          "market": "sh"
-        },
-        {
-          "code": "600808",
-          "name": "马钢股份",
-          "market": "sh"
-        },
-        {
-          "code": "600860",
-          "name": "京城股份",
-          "market": "sh"
-        },
-        {
-          "code": "600871",
-          "name": "石化油服",
-          "market": "sh"
-        },
-        {
-          "code": "600874",
-          "name": "创业环保",
-          "market": "sh"
-        },
-        {
-          "code": "600875",
-          "name": "东方电气",
-          "market": "sh"
-        },
-        {
-          "code": "600876",
-          "name": "凯盛新能",
-          "market": "sh"
-        },
-        {
-          "code": "600938",
-          "name": "中国海油",
-          "market": "sh"
-        },
-        {
-          "code": "600941",
-          "name": "中国移动",
-          "market": "sh"
-        },
-        {
-          "code": "600956",
-          "name": "新天绿能",
-          "market": "sh"
-        },
-        {
-          "code": "600958",
-          "name": "东方证券",
-          "market": "sh"
-        },
-        {
-          "code": "600988",
-          "name": "赤峰黄金",
-          "market": "sh"
-        },
-        {
-          "code": "600999",
-          "name": "招商证券",
-          "market": "sh"
-        },
-        {
-          "code": "601005",
-          "name": "重庆钢铁",
-          "market": "sh"
-        },
-        {
-          "code": "601038",
-          "name": "一拖股份",
-          "market": "sh"
-        },
-        {
-          "code": "601066",
-          "name": "中信建投",
-          "market": "sh"
-        },
-        {
-          "code": "601068",
-          "name": "中铝国际",
-          "market": "sh"
-        },
-        {
-          "code": "601077",
-          "name": "渝农商行",
-          "market": "sh"
-        },
-        {
-          "code": "601088",
-          "name": "中国神华",
-          "market": "sh"
-        },
-        {
-          "code": "601107",
-          "name": "四川成渝",
-          "market": "sh"
-        },
-        {
-          "code": "601111",
-          "name": "中国国航",
-          "market": "sh"
-        },
-        {
-          "code": "601127",
-          "name": "赛力斯",
-          "market": "sh"
-        },
-        {
-          "code": "601186",
-          "name": "中国铁建",
-          "market": "sh"
-        },
-        {
-          "code": "601211",
-          "name": "国泰海通",
-          "market": "sh"
-        },
-        {
-          "code": "601238",
-          "name": "广汽集团",
-          "market": "sh"
-        },
-        {
-          "code": "601288",
-          "name": "农业银行",
-          "market": "sh"
-        },
-        {
-          "code": "601298",
-          "name": "青岛港",
-          "market": "sh"
-        },
-        {
-          "code": "601318",
-          "name": "中国平安",
-          "market": "sh"
-        },
-        {
-          "code": "601319",
-          "name": "中国人保",
-          "market": "sh"
-        },
-        {
-          "code": "601326",
-          "name": "秦港股份",
-          "market": "sh"
-        },
-        {
-          "code": "601328",
-          "name": "交通银行",
-          "market": "sh"
-        },
-        {
-          "code": "601330",
-          "name": "绿色动力",
-          "market": "sh"
-        },
-        {
-          "code": "601333",
-          "name": "广深铁路",
-          "market": "sh"
-        },
-        {
-          "code": "601336",
-          "name": "新华保险",
-          "market": "sh"
-        },
-        {
-          "code": "601375",
-          "name": "中原证券",
-          "market": "sh"
-        },
-        {
-          "code": "601390",
-          "name": "中国中铁",
-          "market": "sh"
-        },
-        {
-          "code": "601398",
-          "name": "工商银行",
-          "market": "sh"
-        },
-        {
-          "code": "601456",
-          "name": "国联民生",
-          "market": "sh"
-        },
-        {
-          "code": "601588",
-          "name": "北辰实业",
-          "market": "sh"
-        },
-        {
-          "code": "601598",
-          "name": "中国外运",
-          "market": "sh"
-        },
-        {
-          "code": "601600",
-          "name": "中国铝业",
-          "market": "sh"
-        },
-        {
-          "code": "601601",
-          "name": "中国太保",
-          "market": "sh"
-        },
-        {
-          "code": "601607",
-          "name": "上海医药",
-          "market": "sh"
-        },
-        {
-          "code": "601618",
-          "name": "中国中冶",
-          "market": "sh"
-        },
-        {
-          "code": "601628",
-          "name": "中国人寿",
-          "market": "sh"
-        },
-        {
-          "code": "601633",
-          "name": "长城汽车",
-          "market": "sh"
-        },
-        {
-          "code": "601658",
-          "name": "邮储银行",
-          "market": "sh"
-        },
-        {
-          "code": "601678",
-          "name": "滨化股份",
-          "market": "sh"
-        },
-        {
-          "code": "601688",
-          "name": "华泰证券",
-          "market": "sh"
-        },
-        {
-          "code": "601717",
-          "name": "中创智领",
-          "market": "sh"
-        },
-        {
-          "code": "601727",
-          "name": "上海电气",
-          "market": "sh"
-        },
-        {
-          "code": "601728",
-          "name": "中国电信",
-          "market": "sh"
-        },
-        {
-          "code": "601766",
-          "name": "中国中车",
-          "market": "sh"
-        },
-        {
-          "code": "601788",
-          "name": "光大证券",
-          "market": "sh"
-        },
-        {
-          "code": "601800",
-          "name": "中国交建",
-          "market": "sh"
-        },
-        {
-          "code": "601808",
-          "name": "中海油服",
-          "market": "sh"
-        },
-        {
-          "code": "601811",
-          "name": "新华文轩",
-          "market": "sh"
-        },
-        {
-          "code": "601818",
-          "name": "光大银行",
-          "market": "sh"
-        },
-        {
-          "code": "601828",
-          "name": "美凯龙",
-          "market": "sh"
-        },
-        {
-          "code": "601857",
-          "name": "中国石油",
-          "market": "sh"
-        },
-        {
-          "code": "601865",
-          "name": "福莱特",
-          "market": "sh"
-        },
-        {
-          "code": "601866",
-          "name": "中远海发",
-          "market": "sh"
-        },
-        {
-          "code": "601868",
-          "name": "中国能建",
-          "market": "sh"
-        },
-        {
-          "code": "601869",
-          "name": "长飞光纤",
-          "market": "sh"
-        },
-        {
-          "code": "601880",
-          "name": "辽港股份",
-          "market": "sh"
-        },
-        {
-          "code": "601881",
-          "name": "中国银河",
-          "market": "sh"
-        },
-        {
-          "code": "601888",
-          "name": "中国中免",
-          "market": "sh"
-        },
-        {
-          "code": "601898",
-          "name": "中煤能源",
-          "market": "sh"
-        },
-        {
-          "code": "601899",
-          "name": "紫金矿业",
-          "market": "sh"
-        },
-        {
-          "code": "601916",
-          "name": "浙商银行",
-          "market": "sh"
-        },
-        {
-          "code": "601919",
-          "name": "中远海控",
-          "market": "sh"
-        },
-        {
-          "code": "601939",
-          "name": "建设银行",
-          "market": "sh"
-        },
-        {
-          "code": "601963",
-          "name": "重庆银行",
-          "market": "sh"
-        },
-        {
-          "code": "601988",
-          "name": "中国银行",
-          "market": "sh"
-        },
-        {
-          "code": "601991",
-          "name": "大唐发电",
-          "market": "sh"
-        },
-        {
-          "code": "601992",
-          "name": "金隅集团",
-          "market": "sh"
-        },
-        {
-          "code": "601995",
-          "name": "中金公司",
-          "market": "sh"
-        },
-        {
-          "code": "601998",
-          "name": "中信银行",
-          "market": "sh"
-        },
-        {
-          "code": "603083",
-          "name": "剑桥科技",
-          "market": "sh"
-        },
-        {
-          "code": "603093",
-          "name": "南华期货",
-          "market": "sh"
-        },
-        {
-          "code": "603127",
-          "name": "昭衍新药",
-          "market": "sh"
-        },
-        {
-          "code": "603228",
-          "name": "景旺电子",
-          "market": "sh"
-        },
-        {
-          "code": "603259",
-          "name": "药明康德",
-          "market": "sh"
-        },
-        {
-          "code": "603288",
-          "name": "海天味业",
-          "market": "sh"
-        },
-        {
-          "code": "603296",
-          "name": "华勤技术",
-          "market": "sh"
-        },
-        {
-          "code": "603341",
-          "name": "龙旗科技",
-          "market": "sh"
-        },
-        {
-          "code": "603345",
-          "name": "安井食品",
-          "market": "sh"
-        },
-        {
-          "code": "603501",
-          "name": "豪威集团",
-          "market": "sh"
-        },
-        {
-          "code": "603650",
-          "name": "彤程新材",
-          "market": "sh"
-        },
-        {
-          "code": "603906",
-          "name": "龙蟠科技",
-          "market": "sh"
-        },
-        {
-          "code": "603986",
-          "name": "兆易创新",
-          "market": "sh"
-        },
-        {
-          "code": "603993",
-          "name": "洛阳钼业",
-          "market": "sh"
-        },
-        {
-          "code": "605198",
-          "name": "安德利",
-          "market": "sh"
-        },
-        {
-          "code": "605499",
-          "name": "东鹏饮料",
-          "market": "sh"
-        },
-        {
-          "code": "688008",
-          "name": "澜起科技",
-          "market": "sh"
-        },
-        {
-          "code": "688009",
-          "name": "中国通号",
-          "market": "sh"
-        },
-        {
-          "code": "688031",
-          "name": "星环科技",
-          "market": "sh"
-        },
-        {
-          "code": "688036",
-          "name": "传音控股",
-          "market": "sh"
-        },
-        {
-          "code": "688052",
-          "name": "纳芯微",
-          "market": "sh"
-        },
-        {
-          "code": "688062",
-          "name": "迈威生物",
-          "market": "sh"
-        },
-        {
-          "code": "688180",
-          "name": "君实生物",
-          "market": "sh"
-        },
-        {
-          "code": "688185",
-          "name": "康希诺",
-          "market": "sh"
-        },
-        {
-          "code": "688187",
-          "name": "时代电气",
-          "market": "sh"
-        },
-        {
-          "code": "688234",
-          "name": "天岳先进",
-          "market": "sh"
-        },
-        {
-          "code": "688235",
-          "name": "百济神州",
-          "market": "sh"
-        },
-        {
-          "code": "688236",
-          "name": "春立医疗",
-          "market": "sh"
-        },
-        {
-          "code": "688249",
-          "name": "晶合集成",
-          "market": "sh"
-        },
-        {
-          "code": "688279",
-          "name": "峰岹科技",
-          "market": "sh"
-        },
-        {
-          "code": "688331",
-          "name": "荣昌生物",
-          "market": "sh"
-        },
-        {
-          "code": "688337",
-          "name": "普源精电",
-          "market": "sh"
-        },
-        {
-          "code": "688339",
-          "name": "亿华通",
-          "market": "sh"
-        },
-        {
-          "code": "688347",
-          "name": "华虹宏力",
-          "market": "sh"
-        },
-        {
-          "code": "688366",
-          "name": "昊海生科",
-          "market": "sh"
-        },
-        {
-          "code": "688385",
-          "name": "复旦微电",
-          "market": "sh"
-        },
-        {
-          "code": "688428",
-          "name": "诺诚健华",
-          "market": "sh"
-        },
-        {
-          "code": "688505",
-          "name": "复旦张江",
-          "market": "sh"
-        },
-        {
-          "code": "688630",
-          "name": "芯碁微装",
-          "market": "sh"
-        },
-        {
-          "code": "688796",
-          "name": "百奥赛图",
-          "market": "sh"
-        },
-        {
-          "code": "688981",
-          "name": "中芯国际",
-          "market": "sh"
-        }
-      ]
-    },
-    {
-      "code": "含B股",
-      "name": "含B股",
-      "block_type": 2,
-      "stock_count": 71,
-      "stocks": [
-        {
-          "code": "000011",
-          "name": "深物业A",
-          "market": "sz"
-        },
-        {
-          "code": "000012",
-          "name": "南 玻Ａ",
-          "market": "sz"
-        },
-        {
-          "code": "000017",
-          "name": "深中华A",
-          "market": "sz"
-        },
-        {
-          "code": "000019",
-          "name": "深粮控股",
-          "market": "sz"
-        },
-        {
-          "code": "000020",
-          "name": "深华发Ａ",
-          "market": "sz"
-        },
-        {
-          "code": "000025",
-          "name": "特 力Ａ",
-          "market": "sz"
-        },
-        {
-          "code": "000026",
-          "name": "飞亚达",
-          "market": "sz"
-        },
-        {
-          "code": "000028",
-          "name": "国药一致",
-          "market": "sz"
-        },
-        {
-          "code": "000029",
-          "name": "深深房Ａ",
-          "market": "sz"
-        },
-        {
-          "code": "000030",
-          "name": "富奥股份",
-          "market": "sz"
-        },
-        {
-          "code": "000037",
-          "name": "深南电A",
-          "market": "sz"
-        },
-        {
-          "code": "000045",
-          "name": "深纺织Ａ",
-          "market": "sz"
-        },
-        {
-          "code": "000055",
-          "name": "方大集团",
-          "market": "sz"
-        },
-        {
-          "code": "000056",
-          "name": "*ST皇庭",
-          "market": "sz"
-        },
-        {
-          "code": "000058",
-          "name": "深 赛 格",
-          "market": "sz"
-        },
-        {
-          "code": "000429",
-          "name": "粤高速Ａ",
-          "market": "sz"
-        },
-        {
-          "code": "000488",
-          "name": "ST晨鸣",
-          "market": "sz"
-        },
-        {
-          "code": "000505",
-          "name": "京粮控股",
-          "market": "sz"
-        },
-        {
-          "code": "000521",
-          "name": "长虹美菱",
-          "market": "sz"
-        },
-        {
-          "code": "000530",
-          "name": "冰山冷热",
-          "market": "sz"
-        },
-        {
-          "code": "000539",
-          "name": "粤电力Ａ",
-          "market": "sz"
-        },
-        {
-          "code": "000541",
-          "name": "佛山照明",
-          "market": "sz"
-        },
-        {
-          "code": "000550",
-          "name": "江铃汽车",
-          "market": "sz"
-        },
-        {
-          "code": "000553",
-          "name": "安道麦A",
-          "market": "sz"
-        },
-        {
-          "code": "000570",
-          "name": "苏常柴Ａ",
-          "market": "sz"
-        },
-        {
-          "code": "000581",
-          "name": "威孚高科",
-          "market": "sz"
-        },
-        {
-          "code": "000596",
-          "name": "古井贡酒",
-          "market": "sz"
-        },
-        {
-          "code": "000625",
-          "name": "长安汽车",
-          "market": "sz"
-        },
-        {
-          "code": "000725",
-          "name": "京东方Ａ",
-          "market": "sz"
-        },
-        {
-          "code": "000726",
-          "name": "鲁 泰Ａ",
-          "market": "sz"
-        },
-        {
-          "code": "000761",
-          "name": "本钢板材",
-          "market": "sz"
-        },
-        {
-          "code": "000869",
-          "name": "张 裕Ａ",
-          "market": "sz"
-        },
-        {
-          "code": "001872",
-          "name": "招商港口",
-          "market": "sz"
-        },
-        {
-          "code": "600054",
-          "name": "黄山旅游",
-          "market": "sh"
-        },
-        {
-          "code": "600094",
-          "name": "大名城",
-          "market": "sh"
-        },
-        {
-          "code": "600221",
-          "name": "海航控股",
-          "market": "sh"
-        },
-        {
-          "code": "600272",
-          "name": "开开实业",
-          "market": "sh"
-        },
-        {
-          "code": "600295",
-          "name": "鄂尔多斯",
-          "market": "sh"
-        },
-        {
-          "code": "600320",
-          "name": "振华重工",
-          "market": "sh"
-        },
-        {
-          "code": "600602",
-          "name": "云赛智联",
-          "market": "sh"
-        },
-        {
-          "code": "600604",
-          "name": "市北高新",
-          "market": "sh"
-        },
-        {
-          "code": "600610",
-          "name": "中毅达",
-          "market": "sh"
-        },
-        {
-          "code": "600611",
-          "name": "大众交通",
-          "market": "sh"
-        },
-        {
-          "code": "600612",
-          "name": "老凤祥",
-          "market": "sh"
-        },
-        {
-          "code": "600613",
-          "name": "神奇制药",
-          "market": "sh"
-        },
-        {
-          "code": "600617",
-          "name": "国新能源",
-          "market": "sh"
-        },
-        {
-          "code": "600618",
-          "name": "氯碱化工",
-          "market": "sh"
-        },
-        {
-          "code": "600619",
-          "name": "海立股份",
-          "market": "sh"
-        },
-        {
-          "code": "600623",
-          "name": "华谊集团",
-          "market": "sh"
-        },
-        {
-          "code": "600639",
-          "name": "浦东金桥",
-          "market": "sh"
-        },
-        {
-          "code": "600648",
-          "name": "外高桥",
-          "market": "sh"
-        },
-        {
-          "code": "600650",
-          "name": "锦江在线",
-          "market": "sh"
-        },
-        {
-          "code": "600663",
-          "name": "陆家嘴",
-          "market": "sh"
-        },
-        {
-          "code": "600679",
-          "name": "上海凤凰",
-          "market": "sh"
-        },
-        {
-          "code": "600689",
-          "name": "上海三毛",
-          "market": "sh"
-        },
-        {
-          "code": "600698",
-          "name": "湖南天雁",
-          "market": "sh"
-        },
-        {
-          "code": "600726",
-          "name": "华电能源",
-          "market": "sh"
-        },
-        {
-          "code": "600751",
-          "name": "海航科技",
-          "market": "sh"
-        },
-        {
-          "code": "600754",
-          "name": "锦江酒店",
-          "market": "sh"
-        },
-        {
-          "code": "600776",
-          "name": "东方通信",
-          "market": "sh"
-        },
-        {
-          "code": "600818",
-          "name": "ST中路",
-          "market": "sh"
-        },
-        {
-          "code": "600819",
-          "name": "耀皮玻璃",
-          "market": "sh"
-        },
-        {
-          "code": "600822",
-          "name": "上海物贸",
-          "market": "sh"
-        },
-        {
-          "code": "600827",
-          "name": "百联股份",
-          "market": "sh"
-        },
-        {
-          "code": "600835",
-          "name": "上海机电",
-          "market": "sh"
-        },
-        {
-          "code": "600841",
-          "name": "动力新科",
-          "market": "sh"
-        },
-        {
-          "code": "600843",
-          "name": "上工申贝",
-          "market": "sh"
-        },
-        {
-          "code": "600844",
-          "name": "金煤科技",
-          "market": "sh"
-        },
-        {
-          "code": "600845",
-          "name": "宝信软件",
-          "market": "sh"
-        },
-        {
-          "code": "600848",
-          "name": "上海临港",
-          "market": "sh"
-        },
-        {
-          "code": "600851",
-          "name": "海欣股份",
-          "market": "sh"
-        }
-      ]
-    },
-    {
-      "code": "含GDR",
-      "name": "含GDR",
-      "block_type": 2,
-      "stock_count": 23,
-      "stocks": [
-        {
-          "code": "000301",
-          "name": "东方盛虹",
-          "market": "sz"
-        },
-        {
-          "code": "002074",
-          "name": "国轩高科",
-          "market": "sz"
-        },
-        {
-          "code": "002326",
-          "name": "永太科技",
-          "market": "sz"
-        },
-        {
-          "code": "002340",
-          "name": "格林美",
-          "market": "sz"
-        },
-        {
-          "code": "002444",
-          "name": "巨星科技",
-          "market": "sz"
-        },
-        {
-          "code": "300003",
-          "name": "乐普医疗",
-          "market": "sz"
-        },
-        {
-          "code": "300207",
-          "name": "欣旺达",
-          "market": "sz"
-        },
-        {
-          "code": "300373",
-          "name": "扬杰科技",
-          "market": "sz"
-        },
-        {
-          "code": "300568",
-          "name": "星源材质",
-          "market": "sz"
-        },
-        {
-          "code": "600380",
-          "name": "健康元",
-          "market": "sh"
-        },
-        {
-          "code": "600499",
-          "name": "科达制造",
-          "market": "sh"
-        },
-        {
-          "code": "600516",
-          "name": "方大炭素",
-          "market": "sh"
-        },
-        {
-          "code": "600884",
-          "name": "杉杉股份",
-          "market": "sh"
-        },
-        {
-          "code": "600886",
-          "name": "国投电力",
-          "market": "sh"
-        },
-        {
-          "code": "600900",
-          "name": "长江电力",
-          "market": "sh"
-        },
-        {
-          "code": "601601",
-          "name": "中国太保",
-          "market": "sh"
-        },
-        {
-          "code": "601615",
-          "name": "明阳智能",
-          "market": "sh"
-        },
-        {
-          "code": "601688",
-          "name": "华泰证券",
-          "market": "sh"
-        },
-        {
-          "code": "603501",
-          "name": "豪威集团",
-          "market": "sh"
-        },
-        {
-          "code": "603799",
-          "name": "华友钴业",
-          "market": "sh"
-        },
-        {
-          "code": "688006",
-          "name": "杭可科技",
-          "market": "sh"
-        },
-        {
-          "code": "688700",
-          "name": "东威科技",
-          "market": "sh"
-        },
-        {
-          "code": "688777",
-          "name": "中控技术",
-          "market": "sh"
         }
       ]
     },
@@ -209417,10 +207420,9 @@
       "code": "000002",
       "name": "万 科Ａ",
       "market": "sz",
-      "concept_count": 7,
+      "concept_count": 6,
       "concepts": [
         "粤港澳",
-        "含H股",
         "体育概念",
         "养老概念",
         "智能机器",
@@ -209522,11 +207524,10 @@
       "code": "000011",
       "name": "深物业A",
       "market": "sz",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
         "一带一路",
         "粤港澳",
-        "含B股",
         "物业管理",
         "免税概念",
         "新型城镇"
@@ -209536,11 +207537,10 @@
       "code": "000012",
       "name": "南 玻Ａ",
       "market": "sz",
-      "concept_count": 12,
+      "concept_count": 11,
       "concepts": [
         "一带一路",
         "雄安新区",
-        "含B股",
         "光伏",
         "特斯拉",
         "消费电子",
@@ -209567,10 +207567,9 @@
       "code": "000017",
       "name": "深中华A",
       "market": "sz",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
         "粤港澳",
-        "含B股",
         "黄金概念",
         "锂电池",
         "智能穿戴",
@@ -209581,10 +207580,9 @@
       "code": "000019",
       "name": "深粮控股",
       "market": "sz",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
         "一带一路",
-        "含B股",
         "预制菜",
         "冷链物流",
         "粮食概念"
@@ -209594,10 +207592,9 @@
       "code": "000020",
       "name": "深华发Ａ",
       "market": "sz",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
         "粤港澳",
-        "含B股",
         "物业管理"
       ]
     },
@@ -209630,10 +207627,9 @@
       "code": "000025",
       "name": "特 力Ａ",
       "market": "sz",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
         "粤港澳",
-        "含B股",
         "黄金概念",
         "物业管理"
       ]
@@ -209642,9 +207638,8 @@
       "code": "000026",
       "name": "飞亚达",
       "market": "sz",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
-        "含B股",
         "智能穿戴",
         "智能机器",
         "减速器",
@@ -209684,9 +207679,8 @@
       "code": "000028",
       "name": "国药一致",
       "market": "sz",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "含B股",
         "仿制药",
         "智能医疗",
         "冷链物流",
@@ -209697,10 +207691,9 @@
       "code": "000029",
       "name": "深深房Ａ",
       "market": "sz",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
         "粤港澳",
-        "含B股",
         "物业管理"
       ]
     },
@@ -209708,9 +207701,8 @@
       "code": "000030",
       "name": "富奥股份",
       "market": "sz",
-      "concept_count": 15,
+      "concept_count": 14,
       "concepts": [
-        "含B股",
         "锂电池",
         "汽车电子",
         "新能源车",
@@ -209856,11 +207848,10 @@
       "code": "000037",
       "name": "深南电A",
       "market": "sz",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
         "一带一路",
         "粤港澳",
-        "含B股",
         "核电核能",
         "节能环保",
         "储能"
@@ -209870,11 +207861,10 @@
       "code": "000039",
       "name": "中集集团",
       "market": "sz",
-      "concept_count": 26,
+      "concept_count": 25,
       "concepts": [
         "一带一路",
         "粤港澳",
-        "含H股",
         "国防军工",
         "物联网",
         "航运概念",
@@ -209914,9 +207904,8 @@
       "code": "000045",
       "name": "深纺织Ａ",
       "market": "sz",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "含B股",
         "物业管理",
         "虚拟现实",
         "OLED概念",
@@ -209993,11 +207982,10 @@
       "code": "000055",
       "name": "方大集团",
       "market": "sz",
-      "concept_count": 12,
+      "concept_count": 11,
       "concepts": [
         "一带一路",
         "粤港澳",
-        "含B股",
         "高铁",
         "乡村振兴",
         "物业管理",
@@ -210013,10 +208001,9 @@
       "code": "000056",
       "name": "*ST皇庭",
       "market": "sz",
-      "concept_count": 9,
+      "concept_count": 8,
       "concepts": [
         "ST板块",
-        "含B股",
         "物联网",
         "固态电池",
         "芯片",
@@ -210030,9 +208017,8 @@
       "code": "000058",
       "name": "深 赛 格",
       "market": "sz",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
-        "含B股",
         "创投概念",
         "光伏",
         "卫星导航",
@@ -210110,10 +208096,9 @@
       "code": "000063",
       "name": "中兴通讯",
       "market": "sz",
-      "concept_count": 46,
+      "concept_count": 45,
       "concepts": [
         "粤港澳",
-        "含H股",
         "5G概念",
         "物联网",
         "锂电池",
@@ -210484,10 +208469,9 @@
       "code": "000157",
       "name": "中联重科",
       "market": "sz",
-      "concept_count": 21,
+      "concept_count": 20,
       "concepts": [
         "一带一路",
-        "含H股",
         "物联网",
         "高端装备",
         "燃料电池",
@@ -210565,18 +208549,15 @@
       "code": "000166",
       "name": "申万宏源",
       "market": "sz",
-      "concept_count": 1,
-      "concepts": [
-        "含H股"
-      ]
+      "concept_count": 0,
+      "concepts": []
     },
     {
       "code": "000301",
       "name": "东方盛虹",
       "market": "sz",
-      "concept_count": 7,
+      "concept_count": 6,
       "concepts": [
-        "含GDR",
         "含可转债",
         "光伏",
         "锂电池",
@@ -210589,10 +208570,9 @@
       "code": "000333",
       "name": "美的集团",
       "market": "sz",
-      "concept_count": 16,
+      "concept_count": 15,
       "concepts": [
         "一带一路",
-        "含H股",
         "物联网",
         "数据中心",
         "芯片",
@@ -210613,9 +208593,8 @@
       "code": "000338",
       "name": "潍柴动力",
       "market": "sz",
-      "concept_count": 14,
+      "concept_count": 13,
       "concepts": [
-        "含H股",
         "高端装备",
         "锂电池",
         "燃料电池",
@@ -210721,9 +208700,8 @@
       "code": "000408",
       "name": "藏格矿业",
       "market": "sz",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
-        "通达信88",
         "黄金概念",
         "锂电池",
         "盐湖提锂",
@@ -210936,10 +208914,9 @@
       "code": "000429",
       "name": "粤高速Ａ",
       "market": "sz",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
         "粤港澳",
-        "含B股",
         "充电桩",
         "绿色电力"
       ]
@@ -210957,11 +208934,9 @@
       "code": "000488",
       "name": "ST晨鸣",
       "market": "sz",
-      "concept_count": 5,
+      "concept_count": 3,
       "concepts": [
         "ST板块",
-        "含H股",
-        "含B股",
         "碳中和",
         "区块链"
       ]
@@ -211041,11 +209016,10 @@
       "code": "000505",
       "name": "京粮控股",
       "market": "sz",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
         "海南自贸",
         "一带一路",
-        "含B股",
         "网红经济",
         "新零售",
         "粮食概念"
@@ -211106,10 +209080,9 @@
       "code": "000513",
       "name": "丽珠集团",
       "market": "sz",
-      "concept_count": 12,
+      "concept_count": 11,
       "concepts": [
         "粤港澳",
-        "含H股",
         "生物疫苗",
         "基因概念",
         "创新药",
@@ -211206,10 +209179,9 @@
       "code": "000521",
       "name": "长虹美菱",
       "market": "sz",
-      "concept_count": 14,
+      "concept_count": 13,
       "concepts": [
         "一带一路",
-        "含B股",
         "物联网",
         "小米概念",
         "华为鸿蒙",
@@ -211331,9 +209303,8 @@
       "code": "000530",
       "name": "冰山冷热",
       "market": "sz",
-      "concept_count": 18,
+      "concept_count": 17,
       "concepts": [
-        "含B股",
         "国防军工",
         "军民融合",
         "碳中和",
@@ -211452,9 +209423,8 @@
       "code": "000538",
       "name": "云南白药",
       "market": "sz",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
-        "通达信88",
         "创新药",
         "跨境电商",
         "工业大麻",
@@ -211466,10 +209436,9 @@
       "code": "000539",
       "name": "粤电力Ａ",
       "market": "sz",
-      "concept_count": 9,
+      "concept_count": 8,
       "concepts": [
         "粤港澳",
-        "含B股",
         "创投概念",
         "风电",
         "储能",
@@ -211483,9 +209452,8 @@
       "code": "000541",
       "name": "佛山照明",
       "market": "sz",
-      "concept_count": 13,
+      "concept_count": 12,
       "concepts": [
-        "含B股",
         "华为汽车",
         "新能源车",
         "芯片",
@@ -211606,9 +209574,8 @@
       "code": "000550",
       "name": "江铃汽车",
       "market": "sz",
-      "concept_count": 9,
+      "concept_count": 8,
       "concepts": [
-        "含B股",
         "燃料电池",
         "百度概念",
         "华为汽车",
@@ -211659,9 +209626,8 @@
       "code": "000553",
       "name": "安道麦A",
       "market": "sz",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "含B股",
         "草甘膦",
         "虫害防治"
       ]
@@ -211874,9 +209840,8 @@
       "code": "000570",
       "name": "苏常柴Ａ",
       "market": "sz",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "含B股",
         "锂电池",
         "固态电池",
         "乡村振兴",
@@ -211947,9 +209912,8 @@
       "code": "000581",
       "name": "威孚高科",
       "market": "sz",
-      "concept_count": 13,
+      "concept_count": 12,
       "concepts": [
-        "含B股",
         "燃料电池",
         "氢能源",
         "节能环保",
@@ -212085,9 +210049,8 @@
       "code": "000596",
       "name": "古井贡酒",
       "market": "sz",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含B股",
         "白酒概念"
       ]
     },
@@ -212350,10 +210313,9 @@
       "code": "000625",
       "name": "长安汽车",
       "market": "sz",
-      "concept_count": 19,
+      "concept_count": 18,
       "concepts": [
         "一带一路",
-        "含B股",
         "燃料电池",
         "固态电池",
         "钠电池",
@@ -213133,9 +211095,8 @@
       "code": "000708",
       "name": "中信特钢",
       "market": "sz",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
-        "通达信88",
         "含可转债",
         "核电核能",
         "氢能源",
@@ -213348,9 +211309,8 @@
       "code": "000725",
       "name": "京东方Ａ",
       "market": "sz",
-      "concept_count": 29,
+      "concept_count": 28,
       "concepts": [
-        "含B股",
         "物联网",
         "光伏",
         "钙钛矿",
@@ -213385,10 +211345,9 @@
       "code": "000726",
       "name": "鲁 泰Ａ",
       "market": "sz",
-      "concept_count": 9,
+      "concept_count": 8,
       "concepts": [
         "一带一路",
-        "含B股",
         "创投概念",
         "生物疫苗",
         "职业教育",
@@ -213625,9 +211584,8 @@
       "code": "000756",
       "name": "新华制药",
       "market": "sz",
-      "concept_count": 11,
+      "concept_count": 10,
       "concepts": [
-        "含H股",
         "维生素",
         "创新药",
         "阿里概念",
@@ -213689,9 +211647,8 @@
       "code": "000761",
       "name": "本钢板材",
       "market": "sz",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含B股",
         "绿色电力"
       ]
     },
@@ -213755,10 +211712,8 @@
       "code": "000776",
       "name": "广发证券",
       "market": "sz",
-      "concept_count": 1,
-      "concepts": [
-        "含H股"
-      ]
+      "concept_count": 0,
+      "concepts": []
     },
     {
       "code": "000777",
@@ -213925,9 +211880,8 @@
       "code": "000792",
       "name": "盐湖股份",
       "market": "sz",
-      "concept_count": 9,
+      "concept_count": 8,
       "concepts": [
-        "通达信88",
         "稀缺资源",
         "锂电池",
         "盐湖提锂",
@@ -214690,9 +212644,8 @@
       "code": "000869",
       "name": "张 裕Ａ",
       "market": "sz",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含B股",
         "旅游概念"
       ]
     },
@@ -214958,9 +212911,8 @@
       "code": "000895",
       "name": "双汇发展",
       "market": "sz",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
-        "通达信88",
         "猪肉",
         "人造肉",
         "预制菜"
@@ -214979,9 +212931,8 @@
       "code": "000898",
       "name": "鞍钢股份",
       "market": "sz",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "含H股",
         "高铁",
         "氢能源",
         "数据中心",
@@ -215243,10 +213194,9 @@
       "code": "000921",
       "name": "海信家电",
       "market": "sz",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
         "粤港澳",
-        "含H股",
         "新能源车",
         "智能家居",
         "热管理",
@@ -216547,9 +214497,8 @@
       "code": "001236",
       "name": "弘业期货",
       "market": "sz",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含H股",
         "创投概念"
       ]
     },
@@ -216592,11 +214541,10 @@
       "code": "001246",
       "name": "力勤资源",
       "market": "sz",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
         "一带一路",
         "次新股",
-        "含H股",
         "钴金属",
         "镍金属"
       ]
@@ -216927,10 +214875,9 @@
       "code": "001289",
       "name": "龙源电力",
       "market": "sz",
-      "concept_count": 10,
+      "concept_count": 9,
       "concepts": [
         "一带一路",
-        "含H股",
         "碳中和",
         "光伏",
         "风电",
@@ -217658,11 +215605,10 @@
       "code": "001389",
       "name": "广合科技",
       "market": "sz",
-      "concept_count": 14,
+      "concept_count": 13,
       "concepts": [
         "一带一路",
         "粤港澳",
-        "含H股",
         "国防军工",
         "5G概念",
         "卫星导航",
@@ -217797,11 +215743,10 @@
       "code": "001872",
       "name": "招商港口",
       "market": "sz",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
         "一带一路",
         "粤港澳",
-        "含B股",
         "航运概念",
         "中特估"
       ]
@@ -217873,9 +215818,8 @@
       "code": "002001",
       "name": "新 和 成",
       "market": "sz",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
-        "通达信88",
         "维生素",
         "氟概念",
         "新材料",
@@ -218313,9 +216257,8 @@
       "code": "002027",
       "name": "分众传媒",
       "market": "sz",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
-        "通达信88",
         "阿里概念",
         "体育概念",
         "智能穿戴",
@@ -218719,10 +216662,9 @@
       "code": "002050",
       "name": "三花智控",
       "market": "sz",
-      "concept_count": 15,
+      "concept_count": 14,
       "concepts": [
         "一带一路",
-        "含H股",
         "燃料电池",
         "小米概念",
         "华为汽车",
@@ -219148,9 +217090,8 @@
       "code": "002074",
       "name": "国轩高科",
       "market": "sz",
-      "concept_count": 16,
+      "concept_count": 15,
       "concepts": [
-        "含GDR",
         "碳中和",
         "风电",
         "锂电池",
@@ -220090,10 +218031,9 @@
       "code": "002130",
       "name": "沃尔核材",
       "market": "sz",
-      "concept_count": 21,
+      "concept_count": 20,
       "concepts": [
         "粤港澳",
-        "含H股",
         "大飞机",
         "核电核能",
         "风电",
@@ -221472,9 +219412,8 @@
       "code": "002202",
       "name": "金风科技",
       "market": "sz",
-      "concept_count": 11,
+      "concept_count": 10,
       "concepts": [
-        "含H股",
         "碳中和",
         "风电",
         "氢能源",
@@ -223371,9 +221310,8 @@
       "code": "002311",
       "name": "海大集团",
       "market": "sz",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "通达信88",
         "猪肉",
         "宠物经济"
       ]
@@ -223617,9 +221555,8 @@
       "code": "002326",
       "name": "永太科技",
       "market": "sz",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
-        "含GDR",
         "锂电池",
         "钠电池",
         "氟概念",
@@ -223881,10 +221818,9 @@
       "code": "002340",
       "name": "格林美",
       "market": "sz",
-      "concept_count": 25,
+      "concept_count": 24,
       "concepts": [
         "一带一路",
-        "含GDR",
         "稀缺资源",
         "碳中和",
         "锂电池",
@@ -224092,9 +222028,8 @@
       "code": "002352",
       "name": "顺丰控股",
       "market": "sz",
-      "concept_count": 15,
+      "concept_count": 14,
       "concepts": [
-        "含H股",
         "物联网",
         "阿里概念",
         "乡村振兴",
@@ -224490,9 +222425,8 @@
       "code": "002371",
       "name": "北方华创",
       "market": "sz",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
-        "通达信88",
         "锂电池",
         "华为海思",
         "芯片",
@@ -224722,10 +222656,8 @@
       "code": "002384",
       "name": "东山精密",
       "market": "sz",
-      "concept_count": 20,
+      "concept_count": 18,
       "concepts": [
-        "通达信88",
-        "含H股",
         "5G概念",
         "苹果概念",
         "小米概念",
@@ -225018,9 +222950,8 @@
       "code": "002399",
       "name": "海普瑞",
       "market": "sz",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
-        "含H股",
         "生物疫苗",
         "创新药",
         "CXO概念"
@@ -225353,9 +223284,8 @@
       "code": "002415",
       "name": "海康威视",
       "market": "sz",
-      "concept_count": 24,
+      "concept_count": 23,
       "concepts": [
-        "通达信88",
         "物联网",
         "汽车电子",
         "安防服务",
@@ -225886,9 +223816,8 @@
       "code": "002444",
       "name": "巨星科技",
       "market": "sz",
-      "concept_count": 9,
+      "concept_count": 8,
       "concepts": [
-        "含GDR",
         "安防服务",
         "芯片",
         "智能家居",
@@ -226153,9 +224082,8 @@
       "code": "002460",
       "name": "赣锋锂业",
       "market": "sz",
-      "concept_count": 19,
+      "concept_count": 18,
       "concepts": [
-        "含H股",
         "光伏",
         "锂电池",
         "燃料电池",
@@ -226201,9 +224129,8 @@
       "code": "002463",
       "name": "沪电股份",
       "market": "sz",
-      "concept_count": 9,
+      "concept_count": 8,
       "concepts": [
-        "通达信88",
         "5G概念",
         "汽车电子",
         "云计算",
@@ -226253,9 +224180,8 @@
       "code": "002466",
       "name": "天齐锂业",
       "market": "sz",
-      "concept_count": 9,
+      "concept_count": 8,
       "concepts": [
-        "含H股",
         "锂电池",
         "固态电池",
         "盐湖提锂",
@@ -226300,9 +224226,8 @@
       "code": "002468",
       "name": "申通快递",
       "market": "sz",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "通达信88",
         "阿里概念",
         "乡村振兴",
         "人工智能",
@@ -226415,11 +224340,9 @@
       "code": "002475",
       "name": "立讯精密",
       "market": "sz",
-      "concept_count": 27,
+      "concept_count": 25,
       "concepts": [
-        "通达信88",
         "粤港澳",
-        "含H股",
         "5G概念",
         "苹果概念",
         "消费电子",
@@ -226596,9 +224519,8 @@
       "code": "002487",
       "name": "大金重工",
       "market": "sz",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "含H股",
         "航运概念",
         "高端装备",
         "风电",
@@ -226639,10 +224561,9 @@
       "code": "002490",
       "name": "山东墨龙",
       "market": "sz",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
         "一带一路",
-        "含H股",
         "氢能源",
         "页岩气",
         "天然气"
@@ -227702,9 +225623,8 @@
       "code": "002558",
       "name": "巨人网络",
       "market": "sz",
-      "concept_count": 19,
+      "concept_count": 18,
       "concepts": [
-        "通达信88",
         "创投概念",
         "阿里概念",
         "腾讯概念",
@@ -228367,9 +226287,8 @@
       "code": "002594",
       "name": "比亚迪",
       "market": "sz",
-      "concept_count": 20,
+      "concept_count": 19,
       "concepts": [
-        "含H股",
         "光伏",
         "锂电池",
         "钠电池",
@@ -228490,9 +226409,8 @@
       "code": "002600",
       "name": "领益智造",
       "market": "sz",
-      "concept_count": 26,
+      "concept_count": 25,
       "concepts": [
-        "含H股",
         "5G概念",
         "光伏",
         "稀土永磁",
@@ -228540,9 +226458,8 @@
       "code": "002602",
       "name": "世纪华通",
       "market": "sz",
-      "concept_count": 17,
+      "concept_count": 16,
       "concepts": [
-        "通达信88",
         "腾讯概念",
         "特斯拉",
         "新能源车",
@@ -229276,9 +227193,8 @@
       "code": "002648",
       "name": "卫星化学",
       "market": "sz",
-      "concept_count": 11,
+      "concept_count": 10,
       "concepts": [
-        "通达信88",
         "光伏",
         "锂电池",
         "燃料电池",
@@ -229711,10 +227627,9 @@
       "code": "002672",
       "name": "东江环保",
       "market": "sz",
-      "concept_count": 13,
+      "concept_count": 12,
       "concepts": [
         "粤港澳",
-        "含H股",
         "碳中和",
         "黄金概念",
         "节能环保",
@@ -230150,9 +228065,8 @@
       "code": "002703",
       "name": "浙江世宝",
       "market": "sz",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "含H股",
         "汽车电子",
         "新能源车",
         "无人驾驶",
@@ -230302,10 +228216,8 @@
       "code": "002714",
       "name": "牧原股份",
       "market": "sz",
-      "concept_count": 6,
+      "concept_count": 4,
       "concepts": [
-        "通达信88",
-        "含H股",
         "含可转债",
         "猪肉",
         "乡村振兴",
@@ -230717,9 +228629,8 @@
       "code": "002747",
       "name": "埃斯顿",
       "market": "sz",
-      "concept_count": 12,
+      "concept_count": 11,
       "concepts": [
-        "含H股",
         "国防军工",
         "高端装备",
         "养老概念",
@@ -230974,9 +228885,8 @@
       "code": "002768",
       "name": "国恩股份",
       "market": "sz",
-      "concept_count": 20,
+      "concept_count": 19,
       "concepts": [
-        "含H股",
         "风电",
         "锂电池",
         "碳纤维",
@@ -231475,11 +229385,10 @@
       "code": "002803",
       "name": "吉宏股份",
       "market": "sz",
-      "concept_count": 19,
+      "concept_count": 18,
       "concepts": [
         "海峡西岸",
         "一带一路",
-        "含H股",
         "白酒概念",
         "网络游戏",
         "跨境电商",
@@ -231741,9 +229650,8 @@
       "code": "002821",
       "name": "凯莱英",
       "market": "sz",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "含H股",
         "创新药",
         "CXO概念",
         "减肥药",
@@ -231965,9 +229873,8 @@
       "code": "002837",
       "name": "英维克",
       "market": "sz",
-      "concept_count": 14,
+      "concept_count": 13,
       "concepts": [
-        "通达信88",
         "阿里概念",
         "腾讯概念",
         "充电桩",
@@ -232408,10 +230315,9 @@
       "code": "002865",
       "name": "钧达股份",
       "market": "sz",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
         "海南自贸",
-        "含H股",
         "光伏",
         "TOPCon",
         "钙钛矿",
@@ -232648,9 +230554,8 @@
       "code": "002881",
       "name": "美格智能",
       "market": "sz",
-      "concept_count": 29,
+      "concept_count": 28,
       "concepts": [
-        "含H股",
         "国防军工",
         "5G概念",
         "物联网",
@@ -233237,9 +231142,8 @@
       "code": "002916",
       "name": "深南电路",
       "market": "sz",
-      "concept_count": 13,
+      "concept_count": 12,
       "concepts": [
-        "通达信88",
         "粤港澳",
         "5G概念",
         "苹果概念",
@@ -233549,10 +231453,8 @@
       "code": "002936",
       "name": "郑州银行",
       "market": "sz",
-      "concept_count": 1,
-      "concepts": [
-        "含H股"
-      ]
+      "concept_count": 0,
+      "concepts": []
     },
     {
       "code": "002937",
@@ -233711,10 +231613,9 @@
       "code": "002948",
       "name": "青岛银行",
       "market": "sz",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
         "一带一路",
-        "含H股",
         "跨境支付"
       ]
     },
@@ -234912,9 +232813,8 @@
       "code": "003021",
       "name": "兆威机电",
       "market": "sz",
-      "concept_count": 12,
+      "concept_count": 11,
       "concepts": [
-        "含H股",
         "5G概念",
         "小米概念",
         "华为汽车",
@@ -235264,10 +233164,9 @@
       "code": "003816",
       "name": "中国广核",
       "market": "sz",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
         "一带一路",
-        "含H股",
         "含可转债",
         "核电核能",
         "核污防治",
@@ -235348,9 +233247,8 @@
       "code": "300003",
       "name": "乐普医疗",
       "market": "sz",
-      "concept_count": 14,
+      "concept_count": 13,
       "concepts": [
-        "含GDR",
         "基因概念",
         "仿制药",
         "创新药",
@@ -235949,9 +233847,8 @@
       "code": "300033",
       "name": "同花顺",
       "market": "sz",
-      "concept_count": 12,
+      "concept_count": 11,
       "concepts": [
-        "通达信88",
         "华为鸿蒙",
         "国产软件",
         "大数据",
@@ -236536,9 +234433,8 @@
       "code": "300059",
       "name": "东方财富",
       "market": "sz",
-      "concept_count": 7,
+      "concept_count": 6,
       "concepts": [
-        "通达信88",
         "互联金融",
         "区块链",
         "人工智能",
@@ -236893,9 +234789,8 @@
       "code": "300077",
       "name": "国民技术",
       "market": "sz",
-      "concept_count": 29,
+      "concept_count": 28,
       "concepts": [
-        "含H股",
         "物联网",
         "光伏",
         "锂电池",
@@ -237746,9 +235641,8 @@
       "code": "300124",
       "name": "汇川技术",
       "market": "sz",
-      "concept_count": 18,
+      "concept_count": 17,
       "concepts": [
-        "通达信88",
         "碳中和",
         "新能源车",
         "换电概念",
@@ -239332,10 +237226,9 @@
       "code": "300207",
       "name": "欣旺达",
       "market": "sz",
-      "concept_count": 35,
+      "concept_count": 34,
       "concepts": [
         "一带一路",
-        "含GDR",
         "创投概念",
         "锂电池",
         "固态电池",
@@ -239665,9 +237558,8 @@
       "code": "300223",
       "name": "君正股份",
       "market": "sz",
-      "concept_count": 23,
+      "concept_count": 22,
       "concepts": [
-        "含H股",
         "物联网",
         "3D打印",
         "小米概念",
@@ -240676,9 +238568,8 @@
       "code": "300274",
       "name": "阳光电源",
       "market": "sz",
-      "concept_count": 11,
+      "concept_count": 10,
       "concepts": [
-        "通达信88",
         "光伏",
         "风电",
         "氢能源",
@@ -241333,10 +239224,8 @@
       "code": "300308",
       "name": "中际旭创",
       "market": "sz",
-      "concept_count": 12,
+      "concept_count": 10,
       "concepts": [
-        "通达信88",
-        "含H股",
         "5G概念",
         "创投概念",
         "汽车电子",
@@ -241990,9 +239879,8 @@
       "code": "300347",
       "name": "泰格医药",
       "market": "sz",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "含H股",
         "创新药",
         "CXO概念",
         "AIGC概念",
@@ -242499,9 +240387,8 @@
       "code": "300373",
       "name": "扬杰科技",
       "market": "sz",
-      "concept_count": 22,
+      "concept_count": 21,
       "concepts": [
-        "含GDR",
         "5G概念",
         "光伏",
         "固态电池",
@@ -242843,9 +240730,8 @@
       "code": "300394",
       "name": "天孚通信",
       "market": "sz",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
-        "通达信88",
         "5G概念",
         "数据中心",
         "无人驾驶",
@@ -243089,9 +240975,8 @@
       "code": "300408",
       "name": "三环集团",
       "market": "sz",
-      "concept_count": 10,
+      "concept_count": 9,
       "concepts": [
-        "含H股",
         "5G概念",
         "燃料电池",
         "小米概念",
@@ -243193,9 +241078,8 @@
       "code": "300413",
       "name": "芒果超媒",
       "market": "sz",
-      "concept_count": 22,
+      "concept_count": 21,
       "concepts": [
-        "通达信88",
         "5G概念",
         "阿里概念",
         "华为鸿蒙",
@@ -243568,9 +241452,8 @@
       "code": "300433",
       "name": "蓝思科技",
       "market": "sz",
-      "concept_count": 34,
+      "concept_count": 33,
       "concepts": [
-        "含H股",
         "光伏",
         "TOPCon",
         "3D打印",
@@ -243742,9 +241625,8 @@
       "code": "300442",
       "name": "润泽科技",
       "market": "sz",
-      "concept_count": 7,
+      "concept_count": 6,
       "concepts": [
-        "通达信88",
         "数据中心",
         "抖音概念",
         "东数西算",
@@ -243901,9 +241783,8 @@
       "code": "300450",
       "name": "先导智能",
       "market": "sz",
-      "concept_count": 23,
+      "concept_count": 22,
       "concepts": [
-        "含H股",
         "高端装备",
         "光伏",
         "锂电池",
@@ -244440,11 +242321,9 @@
       "code": "300476",
       "name": "胜宏科技",
       "market": "sz",
-      "concept_count": 23,
+      "concept_count": 21,
       "concepts": [
-        "通达信88",
         "粤港澳",
-        "含H股",
         "5G概念",
         "物联网",
         "苹果概念",
@@ -244967,9 +242846,8 @@
       "code": "300502",
       "name": "新易盛",
       "market": "sz",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
-        "通达信88",
         "5G概念",
         "数据中心",
         "芯片",
@@ -246120,10 +243998,8 @@
       "code": "300568",
       "name": "星源材质",
       "market": "sz",
-      "concept_count": 10,
+      "concept_count": 8,
       "concepts": [
-        "含H股",
-        "含GDR",
         "锂电池",
         "固态电池",
         "钠电池",
@@ -247407,10 +245283,9 @@
       "code": "300638",
       "name": "广和通",
       "market": "sz",
-      "concept_count": 24,
+      "concept_count": 23,
       "concepts": [
         "粤港澳",
-        "含H股",
         "5G概念",
         "物联网",
         "卫星导航",
@@ -247828,9 +245703,8 @@
       "code": "300661",
       "name": "圣邦股份",
       "market": "sz",
-      "concept_count": 11,
+      "concept_count": 10,
       "concepts": [
-        "含H股",
         "锂电池",
         "消费电子",
         "汽车电子",
@@ -249334,9 +247208,8 @@
       "code": "300748",
       "name": "金力永磁",
       "market": "sz",
-      "concept_count": 7,
+      "concept_count": 6,
       "concepts": [
-        "含H股",
         "风电",
         "稀土永磁",
         "特斯拉",
@@ -249361,11 +247234,9 @@
       "code": "300750",
       "name": "宁德时代",
       "market": "sz",
-      "concept_count": 10,
+      "concept_count": 8,
       "concepts": [
-        "通达信88",
         "海峡西岸",
-        "含H股",
         "锂电池",
         "固态电池",
         "钠电池",
@@ -249460,9 +247331,8 @@
       "code": "300757",
       "name": "罗博特科",
       "market": "sz",
-      "concept_count": 17,
+      "concept_count": 16,
       "concepts": [
-        "含H股",
         "高端装备",
         "HJT电池",
         "TOPCon",
@@ -249501,9 +247371,8 @@
       "code": "300759",
       "name": "康龙化成",
       "market": "sz",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
-        "含H股",
         "创新药",
         "CXO概念",
         "AI医疗"
@@ -250238,9 +248107,8 @@
       "code": "300803",
       "name": "指南针",
       "market": "sz",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "通达信88",
         "国产软件",
         "互联金融"
       ]
@@ -251241,9 +249109,8 @@
       "code": "300866",
       "name": "安克创新",
       "market": "sz",
-      "concept_count": 9,
+      "concept_count": 8,
       "concepts": [
-        "含H股",
         "含可转债",
         "3D打印",
         "消费电子",
@@ -251991,9 +249858,8 @@
       "code": "300919",
       "name": "中伟新材",
       "market": "sz",
-      "concept_count": 12,
+      "concept_count": 11,
       "concepts": [
-        "含H股",
         "锂电池",
         "固态电池",
         "钠电池",
@@ -254302,9 +252168,8 @@
       "code": "301087",
       "name": "可孚医疗",
       "market": "sz",
-      "concept_count": 11,
+      "concept_count": 10,
       "concepts": [
-        "含H股",
         "阿里概念",
         "腾讯概念",
         "华为鸿蒙",
@@ -255814,9 +253679,8 @@
       "code": "301200",
       "name": "大族数控",
       "market": "sz",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
-        "含H股",
         "高端装备",
         "工业母机",
         "PCB概念",
@@ -257113,9 +254977,8 @@
       "code": "301308",
       "name": "江波龙",
       "market": "sz",
-      "concept_count": 11,
+      "concept_count": 10,
       "concepts": [
-        "含H股",
         "小米概念",
         "消费电子",
         "数据中心",
@@ -257922,10 +255785,9 @@
       "code": "301377",
       "name": "鼎泰高科",
       "market": "sz",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
         "粤港澳",
-        "含H股",
         "高端装备",
         "机器视觉",
         "工业母机",
@@ -260186,10 +258048,9 @@
       "code": "688981",
       "name": "中芯国际",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
         "上海自贸",
-        "含H股",
         "汽车电子",
         "存储芯片",
         "OLED概念"
@@ -260504,9 +258365,8 @@
       "code": "688796",
       "name": "百奥赛图",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "含H股",
         "基因概念",
         "CXO概念",
         "智能医疗",
@@ -260670,9 +258530,8 @@
       "code": "688777",
       "name": "中控技术",
       "market": "sh",
-      "concept_count": 17,
+      "concept_count": 16,
       "concepts": [
-        "含GDR",
         "大飞机",
         "碳中和",
         "核电核能",
@@ -261075,9 +258934,8 @@
       "code": "688700",
       "name": "东威科技",
       "market": "sh",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
-        "含GDR",
         "高端装备",
         "HJT电池",
         "固态电池",
@@ -261656,9 +259514,8 @@
       "code": "688630",
       "name": "芯碁微装",
       "market": "sh",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
-        "含H股",
         "高端装备",
         "TOPCon",
         "BC电池",
@@ -261833,10 +259690,8 @@
       "code": "688617",
       "name": "惠泰医疗",
       "market": "sh",
-      "concept_count": 1,
-      "concepts": [
-        "通达信88"
-      ]
+      "concept_count": 0,
+      "concepts": []
     },
     {
       "code": "688616",
@@ -263062,9 +260917,8 @@
       "code": "688505",
       "name": "复旦张江",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
-        "含H股",
         "基因概念",
         "仿制药",
         "创新药"
@@ -263484,9 +261338,8 @@
       "code": "688428",
       "name": "诺诚健华",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含H股",
         "创新药"
       ]
     },
@@ -263826,9 +261679,8 @@
       "code": "688385",
       "name": "复旦微电",
       "market": "sh",
-      "concept_count": 10,
+      "concept_count": 9,
       "concepts": [
-        "含H股",
         "卫星导航",
         "MCU芯片",
         "汽车芯片",
@@ -264051,9 +261903,8 @@
       "code": "688366",
       "name": "昊海生科",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含H股",
         "医美概念"
       ]
     },
@@ -264249,9 +262100,8 @@
       "code": "688347",
       "name": "华虹宏力",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含H股",
         "存储芯片"
       ]
     },
@@ -264295,9 +262145,8 @@
       "code": "688339",
       "name": "亿华通",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "含H股",
         "燃料电池",
         "氢能源"
       ]
@@ -264313,9 +262162,8 @@
       "code": "688337",
       "name": "普源精电",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "含H股",
         "跨境电商",
         "量子科技"
       ]
@@ -264388,9 +262236,8 @@
       "code": "688331",
       "name": "荣昌生物",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "含H股",
         "创新药",
         "免疫治疗"
       ]
@@ -264778,9 +262625,8 @@
       "code": "688300",
       "name": "联瑞新材",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
-        "通达信88",
         "含可转债",
         "存储芯片",
         "先进封装"
@@ -265006,10 +262852,8 @@
       "code": "688279",
       "name": "峰岹科技",
       "market": "sh",
-      "concept_count": 1,
-      "concepts": [
-        "含H股"
-      ]
+      "concept_count": 0,
+      "concepts": []
     },
     {
       "code": "688278",
@@ -265251,9 +263095,8 @@
       "code": "688256",
       "name": "寒武纪",
       "market": "sh",
-      "concept_count": 9,
+      "concept_count": 8,
       "concepts": [
-        "通达信88",
         "阿里概念",
         "边缘计算",
         "汽车芯片",
@@ -265313,9 +263156,8 @@
       "code": "688249",
       "name": "晶合集成",
       "market": "sh",
-      "concept_count": 7,
+      "concept_count": 6,
       "concepts": [
-        "含H股",
         "MCU芯片",
         "汽车芯片",
         "量子科技",
@@ -265417,9 +263259,8 @@
       "code": "688236",
       "name": "春立医疗",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "含H股",
         "3D打印",
         "智能医疗"
       ]
@@ -265428,9 +263269,8 @@
       "code": "688235",
       "name": "百济神州",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含H股",
         "创新药"
       ]
     },
@@ -265438,9 +263278,8 @@
       "code": "688234",
       "name": "天岳先进",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "含H股",
         "智能电网",
         "三代半导",
         "先进封装",
@@ -266039,10 +263878,8 @@
       "code": "688187",
       "name": "时代电气",
       "market": "sh",
-      "concept_count": 14,
+      "concept_count": 12,
       "concepts": [
-        "通达信88",
-        "含H股",
         "高端装备",
         "氢能源",
         "可燃冰",
@@ -266075,9 +263912,8 @@
       "code": "688185",
       "name": "康希诺",
       "market": "sh",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
-        "含H股",
         "生物疫苗",
         "CXO概念",
         "婴童概念",
@@ -266144,10 +263980,9 @@
       "code": "688180",
       "name": "君实生物",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
         "上海自贸",
-        "含H股",
         "生物疫苗",
         "创新药",
         "AIGC概念"
@@ -266940,9 +264775,8 @@
       "code": "688111",
       "name": "金山办公",
       "market": "sh",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
-        "通达信88",
         "腾讯概念",
         "小米概念",
         "华为鸿蒙",
@@ -267550,9 +265384,8 @@
       "code": "688062",
       "name": "迈威生物",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含H股",
         "创新药"
       ]
     },
@@ -267657,9 +265490,8 @@
       "code": "688052",
       "name": "纳芯微",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "含H股",
         "汽车电子",
         "MCU芯片",
         "汽车芯片",
@@ -267763,9 +265595,8 @@
       "code": "688041",
       "name": "海光信息",
       "market": "sh",
-      "concept_count": 9,
+      "concept_count": 8,
       "concepts": [
-        "通达信88",
         "水利建设",
         "阿里概念",
         "腾讯概念",
@@ -267840,9 +265671,8 @@
       "code": "688036",
       "name": "传音控股",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "含H股",
         "智能穿戴",
         "操作系统",
         "AI手机PC",
@@ -267895,9 +265725,8 @@
       "code": "688031",
       "name": "星环科技",
       "market": "sh",
-      "concept_count": 13,
+      "concept_count": 12,
       "concepts": [
-        "含H股",
         "华为算力",
         "国产软件",
         "大数据",
@@ -268171,9 +266000,8 @@
       "code": "688009",
       "name": "中国通号",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
-        "含H股",
         "5G概念",
         "高铁",
         "智慧城市"
@@ -268183,9 +266011,8 @@
       "code": "688008",
       "name": "澜起科技",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "含H股",
         "云计算",
         "存储芯片"
       ]
@@ -268208,9 +266035,8 @@
       "code": "688006",
       "name": "杭可科技",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
-        "含GDR",
         "固态电池",
         "特斯拉",
         "电池回收"
@@ -268443,11 +266269,9 @@
       "code": "605499",
       "name": "东鹏饮料",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 3,
       "concepts": [
-        "通达信88",
         "粤港澳",
-        "含H股",
         "乡村振兴",
         "新零售"
       ]
@@ -268940,9 +266764,8 @@
       "code": "605198",
       "name": "安德利",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含H股",
         "乡村振兴"
       ]
     },
@@ -269231,10 +267054,8 @@
       "code": "605117",
       "name": "德业股份",
       "market": "sh",
-      "concept_count": 1,
-      "concepts": [
-        "通达信88"
-      ]
+      "concept_count": 0,
+      "concepts": []
     },
     {
       "code": "605116",
@@ -269667,10 +267488,8 @@
       "code": "603993",
       "name": "洛阳钼业",
       "market": "sh",
-      "concept_count": 9,
+      "concept_count": 7,
       "concepts": [
-        "通达信88",
-        "含H股",
         "稀缺资源",
         "黄金概念",
         "盐湖提锂",
@@ -269760,9 +267579,8 @@
       "code": "603986",
       "name": "兆易创新",
       "market": "sh",
-      "concept_count": 10,
+      "concept_count": 9,
       "concepts": [
-        "含H股",
         "小米概念",
         "汽车电子",
         "无线耳机",
@@ -270344,9 +268162,8 @@
       "code": "603906",
       "name": "龙蟠科技",
       "market": "sh",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
-        "含H股",
         "燃料电池",
         "固态电池",
         "钠电池",
@@ -270395,9 +268212,8 @@
       "code": "603899",
       "name": "晨光股份",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "通达信88",
         "新零售",
         "IP经济"
       ]
@@ -271010,9 +268826,8 @@
       "code": "603816",
       "name": "顾家家居",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
-        "通达信88",
         "智能家居",
         "跨境电商",
         "免税概念"
@@ -271173,9 +268988,8 @@
       "code": "603799",
       "name": "华友钴业",
       "market": "sh",
-      "concept_count": 13,
+      "concept_count": 12,
       "concepts": [
-        "含GDR",
         "稀缺资源",
         "固态电池",
         "钠电池",
@@ -271312,9 +269126,8 @@
       "code": "603776",
       "name": "永安行",
       "market": "sh",
-      "concept_count": 9,
+      "concept_count": 8,
       "concepts": [
-        "通达信88",
         "燃料电池",
         "氢能源",
         "大数据",
@@ -271483,9 +269296,8 @@
       "code": "603733",
       "name": "仙鹤股份",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "通达信88",
         "口罩防护",
         "超级电容",
         "烟草概念",
@@ -271782,9 +269594,8 @@
       "code": "603699",
       "name": "纽威股份",
       "market": "sh",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
-        "通达信88",
         "核电核能",
         "风电",
         "氢能源",
@@ -272235,9 +270046,8 @@
       "code": "603650",
       "name": "彤程新材",
       "market": "sh",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
-        "含H股",
         "稀土永磁",
         "石墨烯",
         "存储芯片",
@@ -272583,9 +270393,8 @@
       "code": "603605",
       "name": "珀莱雅",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "通达信88",
         "含可转债",
         "抖音概念"
       ]
@@ -272846,9 +270655,8 @@
       "code": "603568",
       "name": "伟明环保",
       "market": "sh",
-      "concept_count": 7,
+      "concept_count": 6,
       "concepts": [
-        "通达信88",
         "含可转债",
         "节能环保",
         "生物质能",
@@ -273216,10 +271024,8 @@
       "code": "603501",
       "name": "豪威集团",
       "market": "sh",
-      "concept_count": 16,
+      "concept_count": 14,
       "concepts": [
-        "含H股",
-        "含GDR",
         "含可转债",
         "小米概念",
         "消费电子",
@@ -274051,10 +271857,9 @@
       "code": "603345",
       "name": "安井食品",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
         "海峡西岸",
-        "含H股",
         "预制菜"
       ]
     },
@@ -274072,9 +271877,8 @@
       "code": "603341",
       "name": "龙旗科技",
       "market": "sh",
-      "concept_count": 11,
+      "concept_count": 10,
       "concepts": [
-        "含H股",
         "5G概念",
         "消费电子",
         "汽车电子",
@@ -274559,9 +272363,8 @@
       "code": "603298",
       "name": "杭叉集团",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "通达信88",
         "5G概念",
         "人形机器"
       ]
@@ -274588,10 +272391,9 @@
       "code": "603296",
       "name": "华勤技术",
       "market": "sh",
-      "concept_count": 22,
+      "concept_count": 21,
       "concepts": [
         "上海自贸",
-        "含H股",
         "阿里概念",
         "腾讯概念",
         "小米概念",
@@ -274669,10 +272471,8 @@
       "code": "603288",
       "name": "海天味业",
       "market": "sh",
-      "concept_count": 1,
-      "concepts": [
-        "含H股"
-      ]
+      "concept_count": 0,
+      "concepts": []
     },
     {
       "code": "603286",
@@ -274888,9 +272688,8 @@
       "code": "603268",
       "name": "恒力重工",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
-        "通达信88",
         "高端装备",
         "跨境电商",
         "海洋经济"
@@ -274968,10 +272767,8 @@
       "code": "603259",
       "name": "药明康德",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 3,
       "concepts": [
-        "通达信88",
-        "含H股",
         "基因概念",
         "创新药",
         "CXO概念"
@@ -275188,9 +272985,8 @@
       "code": "603228",
       "name": "景旺电子",
       "market": "sh",
-      "concept_count": 14,
+      "concept_count": 13,
       "concepts": [
-        "含H股",
         "5G概念",
         "卫星导航",
         "特斯拉",
@@ -275615,9 +273411,8 @@
       "code": "603195",
       "name": "公牛集团",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "通达信88",
         "腾讯概念",
         "充电桩",
         "智能家居",
@@ -276278,9 +274073,8 @@
       "code": "603127",
       "name": "昭衍新药",
       "market": "sh",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
-        "含H股",
         "生物疫苗",
         "创新药",
         "免疫治疗",
@@ -276633,9 +274427,8 @@
       "code": "603099",
       "name": "长白山",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "通达信88",
         "体育概念",
         "旅游概念"
       ]
@@ -276696,10 +274489,8 @@
       "code": "603093",
       "name": "南华期货",
       "market": "sh",
-      "concept_count": 1,
-      "concepts": [
-        "含H股"
-      ]
+      "concept_count": 0,
+      "concepts": []
     },
     {
       "code": "603092",
@@ -276799,9 +274590,8 @@
       "code": "603083",
       "name": "剑桥科技",
       "market": "sh",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
-        "含H股",
         "5G概念",
         "边缘计算",
         "智能家居",
@@ -277829,9 +275619,8 @@
       "code": "601998",
       "name": "中信银行",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含H股",
         "中特估"
       ]
     },
@@ -277858,9 +275647,8 @@
       "code": "601995",
       "name": "中金公司",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含H股",
         "中特估"
       ]
     },
@@ -277868,10 +275656,9 @@
       "code": "601992",
       "name": "金隅集团",
       "market": "sh",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
         "雄安新区",
-        "含H股",
         "碳中和",
         "光伏",
         "物业管理",
@@ -277884,9 +275671,8 @@
       "code": "601991",
       "name": "大唐发电",
       "market": "sh",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
-        "含H股",
         "核电核能",
         "风电",
         "绿色电力",
@@ -277905,9 +275691,8 @@
       "code": "601988",
       "name": "中国银行",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "含H股",
         "跨境支付",
         "中特估"
       ]
@@ -277990,9 +275775,8 @@
       "code": "601963",
       "name": "重庆银行",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "含H股",
         "含可转债",
         "乡村振兴"
       ]
@@ -278053,9 +275837,8 @@
       "code": "601939",
       "name": "建设银行",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "含H股",
         "跨境支付",
         "中特估"
       ]
@@ -278143,9 +275926,8 @@
       "code": "601919",
       "name": "中远海控",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "含H股",
         "航运概念",
         "中特估"
       ]
@@ -278165,9 +275947,8 @@
       "code": "601916",
       "name": "浙商银行",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含H股",
         "数字货币"
       ]
     },
@@ -278208,10 +275989,8 @@
       "code": "601899",
       "name": "紫金矿业",
       "market": "sh",
-      "concept_count": 7,
+      "concept_count": 5,
       "concepts": [
-        "通达信88",
-        "含H股",
         "稀缺资源",
         "黄金概念",
         "氢能源",
@@ -278223,9 +276002,8 @@
       "code": "601898",
       "name": "中煤能源",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "含H股",
         "化肥概念",
         "中特估"
       ]
@@ -278247,10 +276025,9 @@
       "code": "601888",
       "name": "中国中免",
       "market": "sh",
-      "concept_count": 7,
+      "concept_count": 6,
       "concepts": [
         "海南自贸",
-        "含H股",
         "新零售",
         "跨境电商",
         "免税概念",
@@ -278288,9 +276065,8 @@
       "code": "601881",
       "name": "中国银河",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含H股",
         "中特估"
       ]
     },
@@ -278298,9 +276074,8 @@
       "code": "601880",
       "name": "辽港股份",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "含H股",
         "航运概念",
         "区块链",
         "绿色电力",
@@ -278348,9 +276123,8 @@
       "code": "601869",
       "name": "长飞光纤",
       "market": "sh",
-      "concept_count": 15,
+      "concept_count": 14,
       "concepts": [
-        "含H股",
         "5G概念",
         "风电",
         "特高压",
@@ -278371,9 +276145,8 @@
       "code": "601868",
       "name": "中国能建",
       "market": "sh",
-      "concept_count": 22,
+      "concept_count": 21,
       "concepts": [
-        "含H股",
         "国防军工",
         "核电核能",
         "风电",
@@ -278401,10 +276174,9 @@
       "code": "601866",
       "name": "中远海发",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
         "上海自贸",
-        "含H股",
         "航运概念",
         "中特估"
       ]
@@ -278413,9 +276185,8 @@
       "code": "601865",
       "name": "福莱特",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "含H股",
         "含可转债",
         "光伏"
       ]
@@ -278445,9 +276216,8 @@
       "code": "601857",
       "name": "中国石油",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "含H股",
         "氢能源",
         "页岩气",
         "天然气",
@@ -278465,9 +276235,8 @@
       "code": "601828",
       "name": "美凯龙",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "含H股",
         "阿里概念",
         "腾讯概念",
         "新零售",
@@ -278498,10 +276267,8 @@
       "code": "601818",
       "name": "光大银行",
       "market": "sh",
-      "concept_count": 1,
-      "concepts": [
-        "含H股"
-      ]
+      "concept_count": 0,
+      "concepts": []
     },
     {
       "code": "601816",
@@ -278517,9 +276284,8 @@
       "code": "601811",
       "name": "新华文轩",
       "market": "sh",
-      "concept_count": 9,
+      "concept_count": 8,
       "concepts": [
-        "含H股",
         "百度概念",
         "体育概念",
         "职业教育",
@@ -278534,9 +276300,8 @@
       "code": "601808",
       "name": "中海油服",
       "market": "sh",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
-        "含H股",
         "高端装备",
         "可燃冰",
         "天然气",
@@ -278561,9 +276326,8 @@
       "code": "601800",
       "name": "中国交建",
       "market": "sh",
-      "concept_count": 9,
+      "concept_count": 8,
       "concepts": [
-        "含H股",
         "高铁",
         "核电核能",
         "风电",
@@ -278630,10 +276394,8 @@
       "code": "601788",
       "name": "光大证券",
       "market": "sh",
-      "concept_count": 1,
-      "concepts": [
-        "含H股"
-      ]
+      "concept_count": 0,
+      "concepts": []
     },
     {
       "code": "601778",
@@ -278672,10 +276434,9 @@
       "code": "601766",
       "name": "中国中车",
       "market": "sh",
-      "concept_count": 11,
+      "concept_count": 10,
       "concepts": [
         "雄安新区",
-        "含H股",
         "高铁",
         "高端装备",
         "风电",
@@ -278691,10 +276452,8 @@
       "code": "601728",
       "name": "中国电信",
       "market": "sh",
-      "concept_count": 16,
+      "concept_count": 14,
       "concepts": [
-        "通达信88",
-        "含H股",
         "5G概念",
         "物联网",
         "卫星导航",
@@ -278715,9 +276474,8 @@
       "code": "601727",
       "name": "上海电气",
       "market": "sh",
-      "concept_count": 25,
+      "concept_count": 24,
       "concepts": [
-        "含H股",
         "国防军工",
         "大飞机",
         "高端装备",
@@ -278768,9 +276526,8 @@
       "code": "601717",
       "name": "中创智领",
       "market": "sh",
-      "concept_count": 7,
+      "concept_count": 6,
       "concepts": [
-        "含H股",
         "高端装备",
         "风电",
         "华为汽车",
@@ -278829,9 +276586,8 @@
       "code": "601689",
       "name": "拓普集团",
       "market": "sh",
-      "concept_count": 13,
+      "concept_count": 12,
       "concepts": [
-        "通达信88",
         "小米概念",
         "华为汽车",
         "特斯拉",
@@ -278850,10 +276606,8 @@
       "code": "601688",
       "name": "华泰证券",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 1,
       "concepts": [
-        "含H股",
-        "含GDR",
         "阿里概念"
       ]
     },
@@ -278872,9 +276626,8 @@
       "code": "601678",
       "name": "滨化股份",
       "market": "sh",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
-        "含H股",
         "燃料电池",
         "氢能源",
         "聚氨酯",
@@ -278930,9 +276683,8 @@
       "code": "601668",
       "name": "中国建筑",
       "market": "sh",
-      "concept_count": 13,
+      "concept_count": 12,
       "concepts": [
-        "通达信88",
         "核电核能",
         "风电",
         "水利建设",
@@ -278968,10 +276720,8 @@
       "code": "601658",
       "name": "邮储银行",
       "market": "sh",
-      "concept_count": 1,
-      "concepts": [
-        "含H股"
-      ]
+      "concept_count": 0,
+      "concepts": []
     },
     {
       "code": "601636",
@@ -278988,10 +276738,9 @@
       "code": "601633",
       "name": "长城汽车",
       "market": "sh",
-      "concept_count": 9,
+      "concept_count": 8,
       "concepts": [
         "雄安新区",
-        "含H股",
         "含可转债",
         "燃料电池",
         "固态电池",
@@ -279005,9 +276754,8 @@
       "code": "601628",
       "name": "中国人寿",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含H股",
         "中特估"
       ]
     },
@@ -279026,9 +276774,8 @@
       "code": "601618",
       "name": "中国中冶",
       "market": "sh",
-      "concept_count": 10,
+      "concept_count": 9,
       "concepts": [
-        "含H股",
         "高端装备",
         "光伏",
         "钴金属",
@@ -279056,10 +276803,9 @@
       "code": "601615",
       "name": "明阳智能",
       "market": "sh",
-      "concept_count": 12,
+      "concept_count": 11,
       "concepts": [
         "粤港澳",
-        "含GDR",
         "高端装备",
         "光伏",
         "风电",
@@ -279141,10 +276887,9 @@
       "code": "601607",
       "name": "上海医药",
       "market": "sh",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
         "上海自贸",
-        "含H股",
         "生物疫苗",
         "仿制药",
         "创新药",
@@ -279168,10 +276913,8 @@
       "code": "601601",
       "name": "中国太保",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 1,
       "concepts": [
-        "含H股",
-        "含GDR",
         "中特估"
       ]
     },
@@ -279179,9 +276922,8 @@
       "code": "601600",
       "name": "中国铝业",
       "market": "sh",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
-        "含H股",
         "风电",
         "稀土永磁",
         "乡村振兴",
@@ -279206,9 +276948,8 @@
       "code": "601598",
       "name": "中国外运",
       "market": "sh",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
-        "含H股",
         "航运概念",
         "跨境电商",
         "无人驾驶",
@@ -279233,9 +276974,8 @@
       "code": "601588",
       "name": "北辰实业",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
-        "含H股",
         "小米概念",
         "养老概念",
         "物业管理"
@@ -279382,9 +277122,8 @@
       "code": "601456",
       "name": "国联民生",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含H股",
         "互联金融"
       ]
     },
@@ -279411,9 +277150,8 @@
       "code": "601398",
       "name": "工商银行",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "含H股",
         "跨境支付",
         "中特估"
       ]
@@ -279422,9 +277160,8 @@
       "code": "601390",
       "name": "中国中铁",
       "market": "sh",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
-        "含H股",
         "高铁",
         "水利建设",
         "钴金属",
@@ -279457,10 +277194,8 @@
       "code": "601375",
       "name": "中原证券",
       "market": "sh",
-      "concept_count": 1,
-      "concepts": [
-        "含H股"
-      ]
+      "concept_count": 0,
+      "concepts": []
     },
     {
       "code": "601369",
@@ -279511,9 +277246,8 @@
       "code": "601360",
       "name": "三六零",
       "market": "sh",
-      "concept_count": 24,
+      "concept_count": 23,
       "concepts": [
-        "通达信88",
         "物联网",
         "华为鸿蒙",
         "消费电子",
@@ -279550,20 +277284,16 @@
       "code": "601336",
       "name": "新华保险",
       "market": "sh",
-      "concept_count": 2,
-      "concepts": [
-        "通达信88",
-        "含H股"
-      ]
+      "concept_count": 0,
+      "concepts": []
     },
     {
       "code": "601333",
       "name": "广深铁路",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
         "粤港澳",
-        "含H股",
         "高铁"
       ]
     },
@@ -279571,9 +277301,8 @@
       "code": "601330",
       "name": "绿色动力",
       "market": "sh",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
-        "含H股",
         "含可转债",
         "节能环保",
         "阿里概念",
@@ -279587,9 +277316,8 @@
       "code": "601328",
       "name": "交通银行",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "含H股",
         "跨境支付",
         "中特估"
       ]
@@ -279598,10 +277326,9 @@
       "code": "601326",
       "name": "秦港股份",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
         "雄安新区",
-        "含H股",
         "航运概念"
       ]
     },
@@ -279609,9 +277336,8 @@
       "code": "601319",
       "name": "中国人保",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含H股",
         "中特估"
       ]
     },
@@ -279619,9 +277345,8 @@
       "code": "601318",
       "name": "中国平安",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
-        "含H股",
         "智能医疗",
         "家庭医生",
         "中特估"
@@ -279648,9 +277373,8 @@
       "code": "601298",
       "name": "青岛港",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "含H股",
         "航运概念",
         "区块链",
         "中俄贸易",
@@ -279661,10 +277385,8 @@
       "code": "601288",
       "name": "农业银行",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 2,
       "concepts": [
-        "通达信88",
-        "含H股",
         "跨境支付",
         "中特估"
       ]
@@ -279680,9 +277402,8 @@
       "code": "601238",
       "name": "广汽集团",
       "market": "sh",
-      "concept_count": 16,
+      "concept_count": 15,
       "concepts": [
-        "含H股",
         "燃料电池",
         "固态电池",
         "氢能源",
@@ -279779,10 +277500,8 @@
       "code": "601225",
       "name": "陕西煤业",
       "market": "sh",
-      "concept_count": 1,
-      "concepts": [
-        "通达信88"
-      ]
+      "concept_count": 0,
+      "concepts": []
     },
     {
       "code": "601222",
@@ -279848,10 +277567,9 @@
       "code": "601211",
       "name": "国泰海通",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
         "上海自贸",
-        "含H股",
         "中特估"
       ]
     },
@@ -279933,9 +277651,8 @@
       "code": "601186",
       "name": "中国铁建",
       "market": "sh",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
-        "含H股",
         "高铁",
         "高端装备",
         "水利建设",
@@ -280057,9 +277774,8 @@
       "code": "601155",
       "name": "新城控股",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
-        "通达信88",
         "养老概念",
         "物业管理",
         "装配建筑"
@@ -280164,10 +277880,8 @@
       "code": "601127",
       "name": "赛力斯",
       "market": "sh",
-      "concept_count": 13,
+      "concept_count": 11,
       "concepts": [
-        "通达信88",
-        "含H股",
         "固态电池",
         "节能环保",
         "阿里概念",
@@ -280288,9 +278002,8 @@
       "code": "601111",
       "name": "中国国航",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含H股",
         "中特估"
       ]
     },
@@ -280307,9 +278020,8 @@
       "code": "601107",
       "name": "四川成渝",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
-        "含H股",
         "创投概念",
         "氢能源",
         "充电桩"
@@ -280411,9 +278123,8 @@
       "code": "601088",
       "name": "中国神华",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含H股",
         "中特估"
       ]
     },
@@ -280442,9 +278153,8 @@
       "code": "601077",
       "name": "渝农商行",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含H股",
         "小米概念"
       ]
     },
@@ -280461,9 +278171,8 @@
       "code": "601068",
       "name": "中铝国际",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
-        "含H股",
         "高端装备",
         "盐湖提锂",
         "PPP概念"
@@ -280473,9 +278182,8 @@
       "code": "601066",
       "name": "中信建投",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "含H股",
         "腾讯概念",
         "中特估"
       ]
@@ -280496,9 +278204,8 @@
       "code": "601061",
       "name": "中信金属",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "通达信88",
         "黄金概念",
         "超导概念",
         "镍金属",
@@ -280518,9 +278225,8 @@
       "code": "601038",
       "name": "一拖股份",
       "market": "sh",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
-        "含H股",
         "高端装备",
         "乡村振兴",
         "无人驾驶",
@@ -280705,9 +278411,8 @@
       "code": "601005",
       "name": "重庆钢铁",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
-        "含H股",
         "国防军工",
         "核电核能",
         "风电"
@@ -280757,10 +278462,8 @@
       "code": "600999",
       "name": "招商证券",
       "market": "sh",
-      "concept_count": 1,
-      "concepts": [
-        "含H股"
-      ]
+      "concept_count": 0,
+      "concepts": []
     },
     {
       "code": "600998",
@@ -280866,9 +278569,8 @@
       "code": "600989",
       "name": "宝丰能源",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "通达信88",
         "碳中和",
         "氢能源",
         "口罩防护",
@@ -280879,9 +278581,8 @@
       "code": "600988",
       "name": "赤峰黄金",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
-        "含H股",
         "稀缺资源",
         "黄金概念",
         "稀土永磁"
@@ -281122,9 +278823,8 @@
       "code": "600968",
       "name": "海油发展",
       "market": "sh",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
-        "通达信88",
         "碳中和",
         "航运概念",
         "风电",
@@ -281256,18 +278956,15 @@
       "code": "600958",
       "name": "东方证券",
       "market": "sh",
-      "concept_count": 1,
-      "concepts": [
-        "含H股"
-      ]
+      "concept_count": 0,
+      "concepts": []
     },
     {
       "code": "600956",
       "name": "新天绿能",
       "market": "sh",
-      "concept_count": 7,
+      "concept_count": 6,
       "concepts": [
-        "含H股",
         "风电",
         "钒电池",
         "氢能源",
@@ -281289,9 +278986,8 @@
       "code": "600941",
       "name": "中国移动",
       "market": "sh",
-      "concept_count": 18,
+      "concept_count": 17,
       "concepts": [
-        "含H股",
         "5G概念",
         "物联网",
         "卫星导航",
@@ -281329,9 +279025,8 @@
       "code": "600938",
       "name": "中国海油",
       "market": "sh",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
-        "含H股",
         "风电",
         "页岩气",
         "天然气",
@@ -281469,9 +279164,8 @@
       "code": "600916",
       "name": "中国黄金",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
-        "通达信88",
         "黄金概念",
         "培育钻石",
         "中特估"
@@ -281532,19 +279226,15 @@
       "code": "600901",
       "name": "江苏金租",
       "market": "sh",
-      "concept_count": 1,
-      "concepts": [
-        "通达信88"
-      ]
+      "concept_count": 0,
+      "concepts": []
     },
     {
       "code": "600900",
       "name": "长江电力",
       "market": "sh",
-      "concept_count": 8,
+      "concept_count": 6,
       "concepts": [
-        "通达信88",
-        "含GDR",
         "创投概念",
         "核电核能",
         "氢能源",
@@ -281566,9 +279256,8 @@
       "code": "600895",
       "name": "张江高科",
       "market": "sh",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
-        "通达信88",
         "上海自贸",
         "创投概念",
         "乡村振兴",
@@ -281659,9 +279348,8 @@
       "code": "600886",
       "name": "国投电力",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "含GDR",
         "绿色电力",
         "中特估"
       ]
@@ -281690,9 +279378,8 @@
       "code": "600884",
       "name": "杉杉股份",
       "market": "sh",
-      "concept_count": 18,
+      "concept_count": 17,
       "concepts": [
-        "含GDR",
         "稀缺资源",
         "创投概念",
         "光伏",
@@ -281819,9 +279506,8 @@
       "code": "600876",
       "name": "凯盛新能",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "含H股",
         "碳中和",
         "光伏",
         "光热发电",
@@ -281832,9 +279518,8 @@
       "code": "600875",
       "name": "东方电气",
       "market": "sh",
-      "concept_count": 15,
+      "concept_count": 14,
       "concepts": [
-        "含H股",
         "高端装备",
         "核电核能",
         "光伏",
@@ -281855,10 +279540,9 @@
       "code": "600874",
       "name": "创业环保",
       "market": "sh",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
         "雄安新区",
-        "含H股",
         "节能环保",
         "PPP概念",
         "地下管网",
@@ -281892,10 +279576,9 @@
       "code": "600871",
       "name": "石化油服",
       "market": "sh",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
         "雄安新区",
-        "含H股",
         "碳中和",
         "氢能源",
         "可燃冰",
@@ -282050,9 +279733,8 @@
       "code": "600860",
       "name": "京城股份",
       "market": "sh",
-      "concept_count": 9,
+      "concept_count": 8,
       "concepts": [
-        "含H股",
         "国防军工",
         "燃料电池",
         "氢能源",
@@ -282152,9 +279834,8 @@
       "code": "600851",
       "name": "海欣股份",
       "market": "sh",
-      "concept_count": 7,
+      "concept_count": 6,
       "concepts": [
-        "含B股",
         "生物疫苗",
         "维生素",
         "创新药",
@@ -282213,10 +279894,9 @@
       "code": "600848",
       "name": "上海临港",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
         "上海自贸",
-        "含B股",
         "创投概念",
         "氢能源"
       ]
@@ -282244,9 +279924,8 @@
       "code": "600845",
       "name": "宝信软件",
       "market": "sh",
-      "concept_count": 15,
+      "concept_count": 14,
       "concepts": [
-        "含B股",
         "物联网",
         "云计算",
         "边缘计算",
@@ -282267,9 +279946,8 @@
       "code": "600844",
       "name": "金煤科技",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含B股",
         "降解塑料"
       ]
     },
@@ -282277,9 +279955,8 @@
       "code": "600843",
       "name": "上工申贝",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
-        "含B股",
         "碳纤维",
         "新型工业",
         "低空经济"
@@ -282289,9 +279966,8 @@
       "code": "600841",
       "name": "动力新科",
       "market": "sh",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
-        "含B股",
         "氢能源",
         "换电概念",
         "汽车芯片",
@@ -282359,9 +280035,8 @@
       "code": "600835",
       "name": "上海机电",
       "market": "sh",
-      "concept_count": 7,
+      "concept_count": 6,
       "concepts": [
-        "含B股",
         "物联网",
         "超导概念",
         "虚拟电厂",
@@ -282455,9 +280130,8 @@
       "code": "600827",
       "name": "百联股份",
       "market": "sh",
-      "concept_count": 7,
+      "concept_count": 6,
       "concepts": [
-        "含B股",
         "创投概念",
         "阿里概念",
         "新零售",
@@ -282510,10 +280184,9 @@
       "code": "600822",
       "name": "上海物贸",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
         "上海自贸",
-        "含B股",
         "数据要素"
       ]
     },
@@ -282560,10 +280233,9 @@
       "code": "600819",
       "name": "耀皮玻璃",
       "market": "sh",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
         "上海自贸",
-        "含B股",
         "光伏",
         "钙钛矿",
         "绿色建筑",
@@ -282574,11 +280246,10 @@
       "code": "600818",
       "name": "ST中路",
       "market": "sh",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
         "上海自贸",
         "ST板块",
-        "含B股",
         "风电",
         "婴童概念",
         "网红经济",
@@ -282667,9 +280338,8 @@
       "code": "600809",
       "name": "山西汾酒",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "通达信88",
         "白酒概念"
       ]
     },
@@ -282677,9 +280347,8 @@
       "code": "600808",
       "name": "马钢股份",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "含H股",
         "高铁",
         "工业气体"
       ]
@@ -282721,9 +280390,8 @@
       "code": "600803",
       "name": "新奥股份",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "通达信88",
         "雄安新区",
         "燃料电池",
         "氢能源",
@@ -282744,9 +280412,8 @@
       "code": "600801",
       "name": "华新建材",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含H股",
         "雅江水电"
       ]
     },
@@ -282999,10 +280666,9 @@
       "code": "600776",
       "name": "东方通信",
       "market": "sh",
-      "concept_count": 9,
+      "concept_count": 8,
       "concepts": [
         "雄安新区",
-        "含B股",
         "5G概念",
         "卫星导航",
         "信息安全",
@@ -283016,9 +280682,8 @@
       "code": "600775",
       "name": "南京熊猫",
       "market": "sh",
-      "concept_count": 15,
+      "concept_count": 14,
       "concepts": [
-        "含H股",
         "物联网",
         "卫星导航",
         "消费电子",
@@ -283185,9 +280850,8 @@
       "code": "600760",
       "name": "中航沈飞",
       "market": "sh",
-      "concept_count": 9,
+      "concept_count": 8,
       "concepts": [
-        "通达信88",
         "国防军工",
         "军民融合",
         "大飞机",
@@ -283272,11 +280936,9 @@
       "code": "600754",
       "name": "锦江酒店",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 2,
       "concepts": [
-        "通达信88",
         "上海自贸",
-        "含B股",
         "旅游概念"
       ]
     },
@@ -283297,10 +280959,9 @@
       "code": "600751",
       "name": "海航科技",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
         "雄安新区",
-        "含B股",
         "航运概念"
       ]
     },
@@ -283666,9 +281327,8 @@
       "code": "600726",
       "name": "华电能源",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "含B股",
         "绿色电力",
         "临界发电"
       ]
@@ -283977,9 +281637,8 @@
       "code": "600699",
       "name": "均胜电子",
       "market": "sh",
-      "concept_count": 22,
+      "concept_count": 21,
       "concepts": [
-        "含H股",
         "5G概念",
         "碳中和",
         "创投概念",
@@ -284007,9 +281666,8 @@
       "code": "600698",
       "name": "湖南天雁",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
-        "含B股",
         "高铁",
         "节能环保",
         "热管理"
@@ -284097,9 +281755,8 @@
       "code": "600690",
       "name": "海尔智家",
       "market": "sh",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
-        "含H股",
         "物联网",
         "节能环保",
         "阿里概念",
@@ -284113,10 +281770,9 @@
       "code": "600689",
       "name": "上海三毛",
       "market": "sh",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
         "上海自贸",
-        "含B股",
         "创投概念",
         "基因概念",
         "安防服务",
@@ -284127,9 +281783,8 @@
       "code": "600688",
       "name": "上海石化",
       "market": "sh",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
-        "含H股",
         "航运概念",
         "燃料电池",
         "氢能源",
@@ -284157,10 +281812,9 @@
       "code": "600685",
       "name": "中船防务",
       "market": "sh",
-      "concept_count": 11,
+      "concept_count": 10,
       "concepts": [
         "粤港澳",
-        "含H股",
         "国防军工",
         "军民融合",
         "高端装备",
@@ -284235,10 +281889,9 @@
       "code": "600679",
       "name": "上海凤凰",
       "market": "sh",
-      "concept_count": 11,
+      "concept_count": 10,
       "concepts": [
         "上海自贸",
-        "含B股",
         "创投概念",
         "互联金融",
         "婴童概念",
@@ -284306,9 +281959,8 @@
       "code": "600673",
       "name": "东阳光",
       "market": "sh",
-      "concept_count": 10,
+      "concept_count": 9,
       "concepts": [
-        "通达信88",
         "仿制药",
         "氟概念",
         "超级电容",
@@ -284400,10 +282052,9 @@
       "code": "600663",
       "name": "陆家嘴",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
         "上海自贸",
-        "含B股",
         "创投概念",
         "养老概念",
         "物业管理"
@@ -284435,10 +282086,9 @@
       "code": "600660",
       "name": "福耀玻璃",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
         "海峡西岸",
-        "含H股",
         "光伏",
         "特斯拉",
         "小米汽车"
@@ -284534,10 +282184,9 @@
       "code": "600650",
       "name": "锦江在线",
       "market": "sh",
-      "concept_count": 7,
+      "concept_count": 6,
       "concepts": [
         "上海自贸",
-        "含B股",
         "航运概念",
         "无人驾驶",
         "预制菜",
@@ -284559,10 +282208,9 @@
       "code": "600648",
       "name": "外高桥",
       "market": "sh",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
         "上海自贸",
-        "含B股",
         "创投概念",
         "物业管理",
         "跨境电商",
@@ -284663,10 +282311,9 @@
       "code": "600639",
       "name": "浦东金桥",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
         "上海自贸",
-        "含B股",
         "创投概念",
         "物业管理"
       ]
@@ -284705,9 +282352,8 @@
       "code": "600635",
       "name": "大众公用",
       "market": "sh",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
-        "含H股",
         "创投概念",
         "充电桩",
         "互联金融",
@@ -284835,9 +282481,8 @@
       "code": "600623",
       "name": "华谊集团",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "含B股",
         "创投概念",
         "氟概念",
         "工业气体",
@@ -284885,10 +282530,9 @@
       "code": "600619",
       "name": "海立股份",
       "market": "sh",
-      "concept_count": 9,
+      "concept_count": 8,
       "concepts": [
         "上海自贸",
-        "含B股",
         "小米概念",
         "地热能",
         "高压快充",
@@ -284902,9 +282546,8 @@
       "code": "600618",
       "name": "氯碱化工",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "含B股",
         "聚氨酯",
         "氟概念"
       ]
@@ -284913,10 +282556,9 @@
       "code": "600617",
       "name": "国新能源",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
         "雄安新区",
-        "含B股",
         "天然气"
       ]
     },
@@ -284944,9 +282586,8 @@
       "code": "600613",
       "name": "神奇制药",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含B股",
         "维生素"
       ]
     },
@@ -284954,9 +282595,8 @@
       "code": "600612",
       "name": "老凤祥",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
-        "含B股",
         "黄金概念",
         "AI眼镜",
         "IP经济"
@@ -284966,10 +282606,9 @@
       "code": "600611",
       "name": "大众交通",
       "market": "sh",
-      "concept_count": 11,
+      "concept_count": 10,
       "concepts": [
         "上海自贸",
-        "含B股",
         "创投概念",
         "互联金融",
         "智能交通",
@@ -284985,9 +282624,8 @@
       "code": "600610",
       "name": "中毅达",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含B股",
         "磷概念"
       ]
     },
@@ -285033,9 +282671,8 @@
       "code": "600604",
       "name": "市北高新",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "含B股",
         "创投概念",
         "大数据",
         "区块链",
@@ -285056,9 +282693,8 @@
       "code": "600602",
       "name": "云赛智联",
       "market": "sh",
-      "concept_count": 21,
+      "concept_count": 20,
       "concepts": [
-        "含B股",
         "国防军工",
         "物联网",
         "食品安全",
@@ -285101,9 +282737,8 @@
       "code": "600600",
       "name": "青岛啤酒",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含H股",
         "新零售"
       ]
     },
@@ -285304,10 +282939,8 @@
       "code": "600585",
       "name": "海螺水泥",
       "market": "sh",
-      "concept_count": 6,
+      "concept_count": 4,
       "concepts": [
-        "通达信88",
-        "含H股",
         "光伏",
         "装配建筑",
         "中特估",
@@ -285801,10 +283434,9 @@
       "code": "600548",
       "name": "深高速",
       "market": "sh",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
         "粤港澳",
-        "含H股",
         "风电",
         "百度概念",
         "汽车拆解",
@@ -285815,9 +283447,8 @@
       "code": "600547",
       "name": "山东黄金",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "含H股",
         "稀缺资源",
         "黄金概念"
       ]
@@ -286125,9 +283756,8 @@
       "code": "600519",
       "name": "贵州茅台",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "通达信88",
         "白酒概念",
         "乡村振兴"
       ]
@@ -286163,9 +283793,8 @@
       "code": "600516",
       "name": "方大炭素",
       "market": "sh",
-      "concept_count": 13,
+      "concept_count": 12,
       "concepts": [
-        "含GDR",
         "核电核能",
         "锂电池",
         "固态电池",
@@ -286386,9 +284015,8 @@
       "code": "600499",
       "name": "科达制造",
       "market": "sh",
-      "concept_count": 8,
+      "concept_count": 7,
       "concepts": [
-        "含GDR",
         "高端装备",
         "锂电池",
         "盐湖提锂",
@@ -286804,9 +284432,8 @@
       "code": "600461",
       "name": "洪城环境",
       "market": "sh",
-      "concept_count": 7,
+      "concept_count": 6,
       "concepts": [
-        "通达信88",
         "创投概念",
         "节能环保",
         "垃圾分类",
@@ -287176,9 +284803,8 @@
       "code": "600415",
       "name": "小商品城",
       "market": "sh",
-      "concept_count": 15,
+      "concept_count": 14,
       "concepts": [
-        "通达信88",
         "航运概念",
         "阿里概念",
         "互联金融",
@@ -287423,9 +285049,8 @@
       "code": "600388",
       "name": "紫金龙净",
       "market": "sh",
-      "concept_count": 9,
+      "concept_count": 8,
       "concepts": [
-        "通达信88",
         "海峡西岸",
         "光伏",
         "风电",
@@ -287483,10 +285108,9 @@
       "code": "600380",
       "name": "健康元",
       "market": "sh",
-      "concept_count": 10,
+      "concept_count": 9,
       "concepts": [
         "粤港澳",
-        "含GDR",
         "创新药",
         "腾讯概念",
         "幽门菌",
@@ -287540,10 +285164,8 @@
       "code": "600377",
       "name": "宁沪高速",
       "market": "sh",
-      "concept_count": 1,
-      "concepts": [
-        "含H股"
-      ]
+      "concept_count": 0,
+      "concepts": []
     },
     {
       "code": "600376",
@@ -287714,9 +285336,8 @@
       "code": "600362",
       "name": "江西铜业",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "含H股",
         "黄金概念",
         "锂电池"
       ]
@@ -287880,9 +285501,8 @@
       "code": "600346",
       "name": "恒力石化",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "通达信88",
         "锂电池",
         "降解塑料",
         "新材料",
@@ -288028,10 +285648,9 @@
       "code": "600332",
       "name": "白云山",
       "market": "sh",
-      "concept_count": 7,
+      "concept_count": 6,
       "concepts": [
         "粤港澳",
-        "含H股",
         "生物疫苗",
         "仿制药",
         "创新药",
@@ -288149,9 +285768,8 @@
       "code": "600323",
       "name": "瀚蓝环境",
       "market": "sh",
-      "concept_count": 10,
+      "concept_count": 9,
       "concepts": [
-        "通达信88",
         "粤港澳",
         "创投概念",
         "氢能源",
@@ -288177,9 +285795,8 @@
       "code": "600320",
       "name": "振华重工",
       "market": "sh",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
-        "含B股",
         "国防军工",
         "高端装备",
         "核电核能",
@@ -288398,9 +286015,8 @@
       "code": "600295",
       "name": "鄂尔多斯",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "含B股",
         "创投概念",
         "光伏",
         "风电",
@@ -288581,10 +286197,8 @@
       "code": "600276",
       "name": "恒瑞医药",
       "market": "sh",
-      "concept_count": 10,
+      "concept_count": 8,
       "concepts": [
-        "通达信88",
-        "含H股",
         "创投概念",
         "仿制药",
         "创新药",
@@ -288611,10 +286225,9 @@
       "code": "600272",
       "name": "开开实业",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
         "上海自贸",
-        "含B股",
         "民营医院",
         "新零售"
       ]
@@ -289138,12 +286751,10 @@
       "code": "600221",
       "name": "海航控股",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 2,
       "concepts": [
-        "通达信88",
         "海南自贸",
-        "雄安新区",
-        "含B股"
+        "雄安新区"
       ]
     },
     {
@@ -289406,9 +287017,8 @@
       "code": "600196",
       "name": "复星医药",
       "market": "sh",
-      "concept_count": 15,
+      "concept_count": 14,
       "concepts": [
-        "含H股",
         "生物疫苗",
         "基因概念",
         "仿制药",
@@ -289481,9 +287091,8 @@
       "code": "600188",
       "name": "兖矿能源",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 2,
       "concepts": [
-        "含H股",
         "风电",
         "绿色电力"
       ]
@@ -290317,10 +287926,9 @@
       "code": "600115",
       "name": "中国东航",
       "market": "sh",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
         "上海自贸",
-        "含H股",
         "大飞机",
         "3D打印",
         "跨境电商",
@@ -290624,9 +288232,8 @@
       "code": "600094",
       "name": "大名城",
       "market": "sh",
-      "concept_count": 11,
+      "concept_count": 10,
       "concepts": [
-        "含B股",
         "5G概念",
         "卫星导航",
         "物业管理",
@@ -290988,9 +288595,8 @@
       "code": "600054",
       "name": "黄山旅游",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
-        "含B股",
         "区块链",
         "旅游概念",
         "短剧游戏"
@@ -291072,9 +288678,8 @@
       "code": "600039",
       "name": "四川路桥",
       "market": "sh",
-      "concept_count": 7,
+      "concept_count": 6,
       "concepts": [
-        "通达信88",
         "碳中和",
         "锂电池",
         "石墨烯",
@@ -291122,10 +288727,8 @@
       "code": "600036",
       "name": "招商银行",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 2,
       "concepts": [
-        "通达信88",
-        "含H股",
         "跨境支付",
         "中特估"
       ]
@@ -291170,9 +288773,8 @@
       "code": "600031",
       "name": "三一重工",
       "market": "sh",
-      "concept_count": 5,
+      "concept_count": 4,
       "concepts": [
-        "含H股",
         "高端装备",
         "无人驾驶",
         "工业互联",
@@ -291183,10 +288785,8 @@
       "code": "600030",
       "name": "中信证券",
       "market": "sh",
-      "concept_count": 3,
+      "concept_count": 1,
       "concepts": [
-        "通达信88",
-        "含H股",
         "中特估"
       ]
     },
@@ -291194,19 +288794,17 @@
       "code": "600029",
       "name": "南方航空",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "雄安新区",
-        "含H股"
+        "雄安新区"
       ]
     },
     {
       "code": "600028",
       "name": "中国石化",
       "market": "sh",
-      "concept_count": 7,
+      "concept_count": 6,
       "concepts": [
-        "含H股",
         "氢能源",
         "可燃冰",
         "页岩气",
@@ -291219,9 +288817,8 @@
       "code": "600027",
       "name": "华电国际",
       "market": "sh",
-      "concept_count": 6,
+      "concept_count": 5,
       "concepts": [
-        "含H股",
         "风电",
         "氢能源",
         "绿色电力",
@@ -291233,10 +288830,9 @@
       "code": "600026",
       "name": "中远海能",
       "market": "sh",
-      "concept_count": 4,
+      "concept_count": 3,
       "concepts": [
         "上海自贸",
-        "含H股",
         "航运概念",
         "中特估"
       ]
@@ -291316,9 +288912,8 @@
       "code": "600018",
       "name": "上港集团",
       "market": "sh",
-      "concept_count": 7,
+      "concept_count": 6,
       "concepts": [
-        "通达信88",
         "上海自贸",
         "创投概念",
         "航运概念",
@@ -291345,9 +288940,8 @@
       "code": "600016",
       "name": "民生银行",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含H股",
         "跨境支付"
       ]
     },
@@ -291364,9 +288958,8 @@
       "code": "600012",
       "name": "皖通高速",
       "market": "sh",
-      "concept_count": 2,
+      "concept_count": 1,
       "concepts": [
-        "含H股",
         "智能交通"
       ]
     },
@@ -291374,10 +288967,9 @@
       "code": "600011",
       "name": "华能国际",
       "market": "sh",
-      "concept_count": 7,
+      "concept_count": 6,
       "concepts": [
         "雄安新区",
-        "含H股",
         "碳中和",
         "核电核能",
         "风电",
@@ -295358,5 +292950,32 @@
       "concept_count": 0,
       "concepts": []
     }
-  ]
+  ],
+  "filtering": {
+    "updated_at": "2026-12-17T13:09:45+08:00",
+    "rules_file": "tdx_filters.json",
+    "rules": [
+      {
+        "id": "remove-tdx88",
+        "description": "删除 通达信88 概念"
+      },
+      {
+        "id": "remove-h-share",
+        "description": "删除 含H股 概念"
+      },
+      {
+        "id": "remove-b-share",
+        "description": "删除 含B股 概念"
+      },
+      {
+        "id": "remove-gdr",
+        "description": "删除 含GDR 概念"
+      }
+    ],
+    "last_run_removed_concept_count": 4,
+    "last_run_removed_stock_link_count": 393,
+    "total_removed_concept_count": 4,
+    "total_removed_stock_link_count": 393,
+    "affected_stock_count": 366
+  }
 }

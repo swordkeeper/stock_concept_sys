@@ -54,7 +54,7 @@ stock_concept_sys/
 ├─ backend/                   # FastAPI 后端
 │  ├─ requirements.txt
 │  ├─ .env.example
-│  ├─ data/                   # 文件型数据库（CSV，板块数据按数据源分文件）：data_sources.csv / stocks.csv / ths_sectors.csv / tdx_sectors.csv
+│  ├─ data/                   # 文件型数据库（CSV/JSON）：公共 data_sources.csv / stocks.csv；数据源子目录 ths/、tdx/、kaipanla/（内含 {source}_sectors.csv、{source}_concept_stocks.json、{source}_filters.json 等）
 │  ├─ scripts/                # 数据源测试与抓取脚本
 │  └─ app/ ...                # data_sources/sector/ 板块数据源，storage/ 文件库读写
 └─ frontend/                  # Vite + React + TypeScript 前端

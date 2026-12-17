@@ -1,0 +1,4 @@
+﻿source,source_name,category,code,name,change_percent,total_volume,total_amount,net_inflow,up_count,down_count,avg_price,constituent_count,lead_stock_name,lead_stock_symbol,lead_stock_price,lead_stock_change_percent,extras,fetched_at
+ths,同花顺,concept,309127,同花顺出海50,,,,,,,,,,,,,"{""group"": ""P~T"", ""detail_url"": ""http://q.10jqka.com.cn/gn/detail/code/309127/""}",2026-12-16T23:04:24+08:00
+ths,同花顺,concept,308718,同花顺漂亮100,,,,,,,,,,,,,"{""group"": ""P~T"", ""detail_url"": ""http://q.10jqka.com.cn/gn/detail/code/308718/""}",2026-12-16T23:04:24+08:00
+ths,同花顺,concept,309062,同花顺中特估100,,,,,,,,,,,,,"{""group"": ""P~T"", ""detail_url"": ""http://q.10jqka.com.cn/gn/detail/code/309062/""}",2026-12-16T23:04:24+08:00

@@ -20,7 +20,8 @@ SECTOR_FIELDS = [
     "avg_price", "constituent_count", "lead_stock_name", "lead_stock_symbol",
     "lead_stock_price", "lead_stock_change_percent", "extras", "fetched_at",
 ]
-# 板块数据按数据源分文件保存，文件名以数据源开头：ths_sectors.csv / tdx_sectors.csv / kaipanla_sectors.csv ...
+# 板块数据按数据源分目录、分文件保存：data/{source_id}/{source_id}_sectors.csv
+# 例如 data/ths/ths_sectors.csv、data/tdx/tdx_sectors.csv、data/kaipanla/kaipanla_sectors.csv
 SECTOR_FILE_TEMPLATE = "{source_id}_sectors.csv"
 
 
@@ -40,8 +41,8 @@ class FileStore:
         self._ensure_file(self.stocks_file, STOCK_FIELDS)
 
     def sector_file(self, source_id: str) -> Path:
-        """返回指定数据源的板块数据文件路径（文件名带数据源标识）。"""
-        return self.data_dir / SECTOR_FILE_TEMPLATE.format(source_id=source_id)
+        """返回指定数据源的板块数据文件路径（data/{source_id}/{source_id}_sectors.csv）。"""
+        return self.data_dir / source_id / SECTOR_FILE_TEMPLATE.format(source_id=source_id)
 
     def _ensure_file(self, path: Path, fields: list[str]) -> None:
         if not path.exists():
@@ -55,6 +56,7 @@ class FileStore:
             return [{field: (row.get(field) or "") for field in fields} for row in reader]
 
     def _write_rows(self, path: Path, fields: list[str], rows: list[dict[str, Any]]) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
         tmp_path = path.with_suffix(path.suffix + ".tmp")
         with tmp_path.open("w", encoding="utf-8-sig", newline="") as file:
             writer = csv.DictWriter(file, fieldnames=fields, extrasaction="ignore")
@@ -83,7 +85,7 @@ class FileStore:
         if source_id is not None:
             return self._read_rows(self.sector_file(source_id), SECTOR_FIELDS)
         rows: list[dict[str, str]] = []
-        for path in sorted(self.data_dir.glob("*_sectors.csv")):
+        for path in sorted(self.data_dir.glob("*/*_sectors.csv")):
             rows.extend(self._read_rows(path, SECTOR_FIELDS))
         return rows
 
@@ -93,7 +95,7 @@ class FileStore:
         source_name: str,
         items: list[dict[str, Any]],
     ) -> int:
-        """覆盖写入某数据源的板块数据文件（{source_id}_sectors.csv），并回写数据源信息。"""
+        """覆盖写入某数据源的板块数据文件（{source_id}/{source_id}_sectors.csv），并回写数据源信息。"""
         timestamp = now_iso()
         rows: list[dict[str, Any]] = []
         for item in items:

@@ -1,4 +1,4 @@
 ﻿id,name,category,position,status,source_url,description,last_fetched_at,last_count,last_error
-ths,同花顺,sector,概念板块（首页字母分组全部板块类型）,enabled,https://q.10jqka.com.cn/gn/,同花顺概念板块列表（A~E/F~J/K~O/P~T/U~Z/数字分组）；来源网页 https://q.10jqka.com.cn/gn/；由 backend/app/data_sources/sector/ths.py 获取,2026-12-16T23:04:24+08:00,351,
-tdx,通达信,sector,概念板块（block_gn.dat 全部概念）,enabled,tdx://block_gn.dat,通达信概念板块（block_gn.dat）；来源：通达信行情服务器 TCP 协议（默认端口 7709）；由 backend/app/data_sources/sector/tdx.py 获取,2026-12-17T12:05:55+08:00,269,
-kaipanla,开盘啦/开盘红,sector,板块数据（题材板块）,reserved,,预留位置：开盘啦/开盘红板块数据源，尚未实现,,,
+ths,同花顺,sector,概念板块（首页字母分组全部板块类型）,enabled,https://q.10jqka.com.cn/gn/,同花顺概念板块列表（A~E/F~J/K~O/P~T/U~Z/数字分组）；来源网页 https://q.10jqka.com.cn/gn/；由 backend/app/data_sources/sector/ths.py 获取,2026-12-16T23:04:24+08:00,348,
+tdx,通达信,sector,概念板块（block_gn.dat 全部概念）,enabled,tdx://block_gn.dat,通达信概念板块（block_gn.dat）；来源：通达信行情服务器 TCP 协议（默认端口 7709）；由 backend/app/data_sources/sector/tdx.py 获取,2026-12-17T12:05:55+08:00,265,
+kaipanla,开盘啦/开盘红,sector,概念板块（个股F10概念题材全部标签）,enabled,https://apparticle.longhuvip.com/w1/api/index.php?a=GetConceptJXBKw23&c=StockF10Basic,开盘啦概念板块（个股F10概念题材全部标签，代码 801xxx/803xxx）；来源：开盘啦 App 公开 HTTP 接口（全市场清单 GetInterviewsByDateStock + 个股概念 GetConceptJXBKw23，无需登录）；由 backend/app/data_sources/sector/kaipanla.py 获取,2026-12-17T12:26:25+08:00,685,

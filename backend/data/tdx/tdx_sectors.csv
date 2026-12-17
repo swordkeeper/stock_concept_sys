@@ -1,5 +1,4 @@
 ﻿source,source_name,category,code,name,change_percent,total_volume,total_amount,net_inflow,up_count,down_count,avg_price,constituent_count,lead_stock_name,lead_stock_symbol,lead_stock_price,lead_stock_change_percent,extras,fetched_at
-tdx,通达信,concept,通达信88,通达信88,,,,,,,,88,,,,,"{""block_type"": 2, ""block_file"": ""block_gn.dat""}",2026-12-17T12:05:55+08:00
 tdx,通达信,concept,海峡西岸,海峡西岸,,,,,,,,168,,,,,"{""block_type"": 2, ""block_file"": ""block_gn.dat""}",2026-12-17T12:05:55+08:00
 tdx,通达信,concept,海南自贸,海南自贸,,,,,,,,48,,,,,"{""block_type"": 2, ""block_file"": ""block_gn.dat""}",2026-12-17T12:05:55+08:00
 tdx,通达信,concept,一带一路,一带一路,,,,,,,,400,,,,,"{""block_type"": 2, ""block_file"": ""block_gn.dat""}",2026-12-17T12:05:55+08:00
@@ -8,9 +7,6 @@ tdx,通达信,concept,雄安新区,雄安新区,,,,,,,,230,,,,,"{""block_type"":
 tdx,通达信,concept,粤港澳,粤港澳,,,,,,,,386,,,,,"{""block_type"": 2, ""block_file"": ""block_gn.dat""}",2026-12-17T12:05:55+08:00
 tdx,通达信,concept,ST板块,ST板块,,,,,,,,195,,,,,"{""block_type"": 2, ""block_file"": ""block_gn.dat""}",2026-12-17T12:05:55+08:00
 tdx,通达信,concept,次新股,次新股,,,,,,,,154,,,,,"{""block_type"": 2, ""block_file"": ""block_gn.dat""}",2026-12-17T12:05:55+08:00
-tdx,通达信,concept,含H股,含H股,,,,,,,,211,,,,,"{""block_type"": 2, ""block_file"": ""block_gn.dat""}",2026-12-17T12:05:55+08:00
-tdx,通达信,concept,含B股,含B股,,,,,,,,71,,,,,"{""block_type"": 2, ""block_file"": ""block_gn.dat""}",2026-12-17T12:05:55+08:00
-tdx,通达信,concept,含GDR,含GDR,,,,,,,,23,,,,,"{""block_type"": 2, ""block_file"": ""block_gn.dat""}",2026-12-17T12:05:55+08:00
 tdx,通达信,concept,含可转债,含可转债,,,,,,,,307,,,,,"{""block_type"": 2, ""block_file"": ""block_gn.dat""}",2026-12-17T12:05:55+08:00
 tdx,通达信,concept,国防军工,国防军工,,,,,,,,400,,,,,"{""block_type"": 2, ""block_file"": ""block_gn.dat""}",2026-12-17T12:05:55+08:00
 tdx,通达信,concept,军民融合,军民融合,,,,,,,,195,,,,,"{""block_type"": 2, ""block_file"": ""block_gn.dat""}",2026-12-17T12:05:55+08:00

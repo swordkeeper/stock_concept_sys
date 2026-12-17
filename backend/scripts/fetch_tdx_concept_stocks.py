@@ -26,7 +26,7 @@ if str(BACKEND_DIR) not in sys.path:
 
 from app.data_sources.sector.tdx_stocks import fetch_tdx_concept_stock_mapping
 
-OUTPUT_FILE = BACKEND_DIR / "data" / "tdx_concept_stocks.json"
+OUTPUT_FILE = BACKEND_DIR / "data" / "tdx" / "tdx_concept_stocks.json"
 
 
 def save_json(path: Path, data: dict) -> None:

@@ -1,12 +1,12 @@
 """抓取同花顺全部概念下的全部股票（仅股票代码和名称），保存为一个 JSON 文件。
 
-概念清单来自 backend/data/ths_sectors.csv（由 fetch_ths_sectors.py 抓取）。
+概念清单来自 backend/data/ths/ths_sectors.csv（由 fetch_ths_sectors.py 抓取）。
 对每个概念：
 1. 打开概念详情页 https://q.10jqka.com.cn/gn/detail/code/{概念代码}/，读取 clid（同花顺概念指数代码）；
 2. 调用同花顺公开板块排行接口
    http://d.10jqka.com.cn/v2/blockrank/{指数代码}/8/d{数量}.js，
    一次获取该概念的全部成分股（字段 5=股票代码，55=股票名称）；
-3. 仅保留股票代码和名称，写入 backend/data/ths_concept_stocks.json。
+3. 仅保留股票代码和名称，写入 backend/data/ths/ths_concept_stocks.json。
 
 用法（在 backend 目录下）:
     python scripts/fetch_ths_concept_stocks.py
@@ -33,7 +33,7 @@ from app.data_sources.sector.ths_stocks import fetch_concept_stocks
 from app.storage.file_store import FileStore
 
 SOURCE_URL = "https://q.10jqka.com.cn/gn/"
-OUTPUT_FILE = BACKEND_DIR / "data" / "ths_concept_stocks.json"
+OUTPUT_FILE = BACKEND_DIR / "data" / "ths" / "ths_concept_stocks.json"
 
 
 def now_iso() -> str:

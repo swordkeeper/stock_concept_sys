@@ -17,3 +17,10 @@
 | TASK-010 | 2026-12-17 | 数据文件按数据源拆分并标注数据源名称（sectors_ths.csv / sectors_tdx.csv、ths_concept_stocks.json） | 已完成（命名已被 TASK-011 调整） | [TASK-010](tasks/TASK-010-split-data-files-by-source.md) |
 | TASK-011 | 2026-12-17 | 数据文件改为以数据源名称开头命名（ths_sectors.csv / tdx_sectors.csv / kaipanla_sectors.csv） | 已完成 | [TASK-011](tasks/TASK-011-source-first-file-naming.md) |
 | TASK-012 | 2026-12-17 | 在后台文档中补充通达信数据获取完整流程（数据来源、连接协议、概念与股票代码获取、名称关联） | 已完成 | [TASK-012](tasks/TASK-012-document-tdx-data-methods.md) |
+| TASK-013 | 2026-12-17 | 实现开盘啦/开盘红概念板块数据源（概念列表 + 全 A 股所属概念映射） | 已完成 | [TASK-013](tasks/TASK-013-kaipanla-concept-sectors.md) |
+| TASK-014 | 2026-12-17 | 开盘啦数据第一遍清洗：删除 32 个地域类概念并另存被删内容（概念 + 映射两个文件） | 已完成 | [TASK-014](tasks/TASK-014-clean-kaipanla-region-concepts.md) |
+| TASK-015 | 2026-12-17 | 三数据源通用概念筛选规则文件（ths/tdx/kaipanla_filters.json）与清洗程序 `apply_concept_filters.py` | 已完成 | [TASK-015](tasks/TASK-015-generic-concept-filter-rules.md) |
+| TASK-016 | 2026-12-17 | 编写概念筛选（Filter）功能完整文档 `docs/CONCEPT_FILTER.md` 并补充程序 docstring | 已完成 | [TASK-016](tasks/TASK-016-document-concept-filter.md) |
+| TASK-017 | 2026-12-17 | `backend/data` 按数据源拆分子目录 `ths/`、`tdx/`、`kaipanla/` 并适配代码与文档路径 | 已完成 | [TASK-017](tasks/TASK-017-data-subfolders-by-source.md) |
+| TASK-018 | 2026-12-17 | 通达信筛选规则新增 4 条（删除 通达信88、含H股、含B股、含GDR）并执行清洗 | 已完成 | [TASK-018](tasks/TASK-018-tdx-filter-special-concepts.md) |
+| TASK-019 | 2026-12-17 | 同花顺筛选规则新增 3 条（删除 同花顺出海50、同花顺漂亮100、同花顺中特估100）并执行清洗 | 已完成 | [TASK-019](tasks/TASK-019-ths-filter-special-concepts.md) |

@@ -26,13 +26,23 @@ uvicorn app.main:app --reload --port 8000
 | --- | --- | --- |
 | `data/data_sources.csv` | 数据源信息 | 登记数据源、状态、来源网址、最近获取时间/条数/错误 |
 | `data/stocks.csv` | 个股信息 | 预留，待个股数据源接入后写入 |
-| `data/ths_sectors.csv` | 同花顺板块信息 | 同花顺概念板块列表（351 条，按数据源分文件） |
-| `data/tdx_sectors.csv` | 通达信板块信息 | 通达信概念板块列表（269 条，按数据源分文件） |
-| `data/kaipanla_sectors.csv` | 开盘啦/开盘红板块信息 | 预留，实现后由 `FileStore` 自动按此命名生成 |
-| `data/ths_concept_stocks.json` | 同花顺概念成分股 | 同花顺概念 → 股票代码/名称，由 `fetch_ths_concept_stocks.py` 生成 |
-| `data/tdx_concept_stocks.json` | 通达信概念映射 | 通达信概念 ↔ 全 A 股所属概念（双向），由 `fetch_tdx_concept_stocks.py` 生成 |
+| `data/ths/ths_sectors.csv` | 同花顺板块信息 | 同花顺概念板块列表（清洗后 348 条，原始 351 条） |
+| `data/tdx/tdx_sectors.csv` | 通达信板块信息 | 通达信概念板块列表（清洗后 265 条，原始 269 条） |
+| `data/kaipanla/kaipanla_sectors.csv` | 开盘啦/开盘红板块信息 | 开盘啦概念板块列表（清洗后 685 条，原始 717 条；按数据源分文件） |
+| `data/ths/ths_concept_stocks.json` | 同花顺概念成分股 | 同花顺概念 → 股票代码/名称（已按规则清洗），由 `fetch_ths_concept_stocks.py` 生成、`apply_concept_filters.py` 清洗 |
+| `data/tdx/tdx_concept_stocks.json` | 通达信概念映射 | 通达信概念 ↔ 全 A 股所属概念（双向，已按规则清洗），由 `fetch_tdx_concept_stocks.py` 生成、`apply_concept_filters.py` 清洗 |
+| `data/kaipanla/kaipanla_concept_stocks.json` | 开盘啦概念映射 | 开盘啦概念 ↔ 全 A 股所属概念（双向，已按规则清洗地域概念），由 `fetch_kaipanla_concept_stocks.py` 生成、`apply_concept_filters.py` 清洗 |
+| `data/ths/ths_filters.json` | 同花顺筛选规则 | 用户可编辑的概念筛选规则文件，内置 3 条规则（删除 同花顺出海50、同花顺漂亮100、同花顺中特估100） |
+| `data/ths/ths_sectors_removed.csv` | 同花顺被删除概念 | 筛选时移出的 3 个概念行（19 列结构同主文件） |
+| `data/ths/ths_concept_stocks_removed.json` | 同花顺被删除映射 | 被移出的 3 个概念及其成分股、213 只受影响股票及被删概念 |
+| `data/tdx/tdx_filters.json` | 通达信筛选规则 | 用户可编辑的概念筛选规则文件，内置 4 条规则（删除 通达信88、含H股、含B股、含GDR） |
+| `data/tdx/tdx_sectors_removed.csv` | 通达信被删除概念 | 筛选时移出的 4 个概念行（19 列结构同主文件） |
+| `data/tdx/tdx_concept_stocks_removed.json` | 通达信被删除映射 | 被移出的 4 个概念及其成分股、366 只受影响股票及被删概念 |
+| `data/kaipanla/kaipanla_filters.json` | 开盘啦筛选规则 | 用户可编辑的概念筛选规则文件，内置 `region` 规则（删除 32 个地域概念） |
+| `data/kaipanla/kaipanla_sectors_removed.csv` | 开盘啦被删除概念 | 清洗时删除的 32 个地域类概念行（19 列结构同主文件） |
+| `data/kaipanla/kaipanla_concept_stocks_removed.json` | 开盘啦被删除映射 | 被删除的 32 个地域概念及其成分股、4171 只受影响股票及被删概念 |
 
-命名规则：板块数据按数据源分文件保存，文件名为 `{source_id}_sectors.csv`（如 `ths_sectors.csv`、`tdx_sectors.csv`、`kaipanla_sectors.csv`），由 `FileStore.sector_file(source_id)` 统一生成路径，不再混在同一个 `sectors.csv` 中。
+命名规则：板块数据按数据源分目录、分文件保存，路径为 `data/{source_id}/{source_id}_sectors.csv`（如 `data/ths/ths_sectors.csv`、`data/tdx/tdx_sectors.csv`、`data/kaipanla/kaipanla_sectors.csv`），由 `FileStore.sector_file(source_id)` 统一生成路径，不再混在同一个 `sectors.csv` 中。
 
 ## 3. 板块数据源
 
@@ -43,7 +53,7 @@ uvicorn app.main:app --reload --port 8000
 | `ths.py` | 同花顺 | 已实现 | **https://q.10jqka.com.cn/gn/** |
 | `tdx.py` | 通达信 | 已实现 | 通达信行情服务器 TCP 协议（默认端口 7709），板块文件 `block_gn.dat` |
 | `tdx_stocks.py` | 通达信（概念成分股与全 A 股映射） | 已实现 | 同上：`block_gn.dat` + 三市场证券列表接口 |
-| `kaipanla.py` | 开盘啦/开盘红 | 预留（未实现） | 待补充 |
+| `kaipanla.py` | 开盘啦/开盘红 | 已实现 | 开盘啦 App 公开 HTTP 接口（全市场清单 `GetInterviewsByDateStock` + 个股概念 `GetConceptJXBKw23`） |
 
 ### 同花顺数据源说明（概念板块列表）
 
@@ -61,10 +71,11 @@ uvicorn app.main:app --reload --port 8000
   - 按页面顺序遍历全部分组与概念，按概念代码去重，生成 `SectorInfo(source="ths", code=…, name=…, category="concept", extra={"group": 分组字母, "detail_url": 详情页地址})`；
   - 解析结果为空时抛异常；用 `_is_challenge_page()` 识别同花顺 chameleon 反爬校验页/登录跳转页（页面既不包含 `cate_group` 也不包含 `<table` 时判定异常）；
   - 仅使用 Python 标准库（`urllib`、`HTMLParser`、`re`），无第三方依赖。
-- 当前结果（2026-12-16 抓取）：共 **351 个概念板块**，分组数量：`A~E` 58、`F~J` 81、`K~O` 35、`P~T` 79、`U~Z` 95、`数字` 3；概念代码 351 个唯一、概念名称 351 个唯一、无空名称；与网页首页分组列表及人工截图逐项核对一致（逐项统计为 58+81+35+79+95+3=351）。
+- 抓取原始结果（2026-12-16 抓取，清洗前）：共 **351 个概念板块**，分组数量：`A~E` 58、`F~J` 81、`K~O` 35、`P~T` 79、`U~Z` 95、`数字` 3；概念代码 351 个唯一、概念名称 351 个唯一、无空名称；与网页首页分组列表及人工截图逐项核对一致（逐项统计为 58+81+35+79+95+3=351）。
+- 经 `ths_filters.json` 规则清洗后（2026-12-17）：删除 3 个概念（同花顺出海50、同花顺漂亮100、同花顺中特估100）、250 条关系、影响 213 只股票；主文件保留 **348 个概念、64503 条关系**，被删内容另存 `data/ths/ths_sectors_removed.csv` 与 `data/ths/ths_concept_stocks_removed.json`；`data_sources.csv` 中 `ths.last_count=348`。
 - 保存结果：
   - `scripts/fetch_ths_sectors.py` 调用 `ThsSectorDataSource.fetch_sectors()`；
-  - `FileStore.save_sector_items()` 覆盖写入该数据源专属文件 `data/ths_sectors.csv`（351 条新行；`extras` 列保存 `{"group": 分组, "detail_url": 详情页地址}`，并写 `fetched_at`），同时更新 `data/data_sources.csv` 中 `ths` 的 `status=enabled`、`last_count=351`、`last_fetched_at`、清空 `last_error`。
+  - `FileStore.save_sector_items()` 覆盖写入该数据源专属文件 `data/ths/ths_sectors.csv`（351 条新行；`extras` 列保存 `{"group": 分组, "detail_url": 详情页地址}`，并写 `fetched_at`），同时更新 `data/data_sources.csv` 中 `ths` 的 `status=enabled`、`last_count=351`、`last_fetched_at`、清空 `last_error`。
 - 复现命令：`python scripts/fetch_ths_sectors.py`（只测试不保存加 `--no-save`）。
 
 ## 4. 使用方式
@@ -72,13 +83,13 @@ uvicorn app.main:app --reload --port 8000
 在 `backend` 目录下、激活虚拟环境后运行：
 
 ```powershell
-# 测试三个板块数据源（同花顺已实现，通达信 / 开盘啦预留）
+# 测试三个板块数据源（同花顺 / 通达信 / 开盘啦均已实现）
 python scripts/test_sector_sources.py
 
 # 只测试同花顺
 python scripts/test_sector_sources.py --source ths
 
-# 获取同花顺概念板块列表并保存到 data/ths_sectors.csv、更新 data/data_sources.csv
+# 获取同花顺概念板块列表并保存到 data/ths/ths_sectors.csv、更新 data/data_sources.csv
 python scripts/fetch_ths_sectors.py
 
 # 只获取不保存
@@ -90,17 +101,36 @@ python scripts/fetch_ths_concept_stocks.py
 # 只抓取单个概念（概念名或代码），不写文件
 python scripts/fetch_ths_concept_stocks.py --concept 人工智能 --no-save
 
-# 获取通达信全部概念板块并保存到 data/tdx_sectors.csv、更新 data/data_sources.csv
+# 获取通达信全部概念板块并保存到 data/tdx/tdx_sectors.csv、更新 data/data_sources.csv
 python scripts/fetch_tdx_sectors.py
 
 # 只获取通达信概念板块不保存
 python scripts/fetch_tdx_sectors.py --no-save
 
-# 抓取通达信全部概念 + 全 A 股所属概念映射，保存到 data/tdx_concept_stocks.json
+# 抓取通达信全部概念 + 全 A 股所属概念映射，保存到 data/tdx/tdx_concept_stocks.json
 python scripts/fetch_tdx_concept_stocks.py
 
 # 只抓取不写文件
 python scripts/fetch_tdx_concept_stocks.py --no-save
+
+# 获取开盘啦全部概念板块并保存到 data/kaipanla/kaipanla_sectors.csv、更新 data/data_sources.csv
+python scripts/fetch_kaipanla_sectors.py
+
+# 只获取开盘啦概念板块不保存
+python scripts/fetch_kaipanla_sectors.py --no-save
+
+# 抓取开盘啦全部概念 + 全 A 股所属概念映射，保存到 data/kaipanla/kaipanla_concept_stocks.json
+python scripts/fetch_kaipanla_concept_stocks.py
+
+# 指定并发数/超时/只抓取不写文件
+python scripts/fetch_kaipanla_concept_stocks.py --workers 16 --timeout 10 --no-save
+
+# 按规则文件执行概念筛选/清洗（三个数据源通用，被删内容另存为 *_removed 文件）
+python scripts/apply_concept_filters.py
+
+# 只处理指定数据源，或只检查命中不写文件
+python scripts/apply_concept_filters.py --source kaipanla
+python scripts/apply_concept_filters.py --source kaipanla --dry-run
 ```
 
 ### 同花顺概念成分股（股票代码 + 名称）
@@ -155,7 +185,7 @@ python scripts/fetch_tdx_concept_stocks.py --no-save
   - 全量脚本 `fetch_ths_concept_stocks.py` 使用 `ThreadPoolExecutor` 并发（默认 `--workers 4`，首次全量运行时用了 6），每 10 个概念及结束时原子写入 JSON（临时文件 + `os.replace`）；
   - 个别概念仍失败时可用 `--retry-incomplete` 读取已有 JSON，只重抓 `complete=false` 的概念并合并（实际用 `--workers 2` 补抓两轮后全部完成）。
 
-#### 输出 JSON 结构（`backend/data/ths_concept_stocks.json`）
+#### 输出 JSON 结构（`backend/data/ths/ths_concept_stocks.json`）
 
 - 顶层字段：
   - `source` = `"ths"`，`source_name` = `"同花顺"`，`source_url` = `"https://q.10jqka.com.cn/gn/"`，`updated_at`（ISO 时间）；
@@ -231,8 +261,9 @@ python scripts/fetch_ths_concept_stocks.py --retry-incomplete --workers 2
 - 概念如何得到：**遍历每个板块，取其板块名称即一个概念**；成分股数量写入 `constituent_count`；成分股代码就是该概念下的股票代码列表。
 - **通达信概念板块没有数字代码，因此以板块名称作为板块标识（`code`）**。
 - 数据源类 `TdxSectorDataSource` 把每个板块转为 `SectorInfo(source="tdx", code=板块名, name=板块名, category="concept", constituent_count=成分股数, extra={"block_type": 类型, "block_file": "block_gn.dat"})`。
-- 当前结果（2026-12-17 抓取）：共 **269 个概念板块**（板块名称无重复、无空值），概念-股票关系 **41447 条**，每板块成分股 11 ~ 400 只（单板块上限 400 只是通达信 `block_gn.dat` 格式的固定容量）。
-- 保存结果：`scripts/fetch_tdx_sectors.py` 调用 `TdxSectorDataSource.fetch_sectors()`，`FileStore.save_sector_items()` 覆盖写入该数据源专属文件 `data/tdx_sectors.csv`（269 条），同时更新 `data/data_sources.csv` 中 `tdx` 的 `status=enabled`、`last_count=269`、`last_fetched_at`、清空 `last_error`。
+- 抓取原始结果（2026-12-17 抓取，清洗前）：共 **269 个概念板块**（板块名称无重复、无空值），概念-股票关系 **41447 条**，每板块成分股 11 ~ 400 只（单板块上限 400 只是通达信 `block_gn.dat` 格式的固定容量）。
+- 经 `tdx_filters.json` 规则清洗后（2026-12-17）：删除 4 个概念（通达信88、含H股、含B股、含GDR）、393 条关系、影响 366 只股票；主文件保留 **265 个概念、41054 条关系**，被删内容另存 `data/tdx/tdx_sectors_removed.csv` 与 `data/tdx/tdx_concept_stocks_removed.json`；`data_sources.csv` 中 `tdx.last_count=265`。
+- 保存结果：`scripts/fetch_tdx_sectors.py` 调用 `TdxSectorDataSource.fetch_sectors()`，`FileStore.save_sector_items()` 覆盖写入该数据源专属文件 `data/tdx/tdx_sectors.csv`（原始抓取 269 条），同时更新 `data/data_sources.csv` 中 `tdx` 的 `status=enabled`、`last_count=269`、`last_fetched_at`、清空 `last_error`；清洗后 `last_count` 更新为 265。
 - 复现命令：`python scripts/fetch_tdx_sectors.py`（只测试不保存加 `--no-save`）。
 
 #### 第 2 步：获取全 A 股名称并与概念代码关联（`tdx_concept_stocks.json`）
@@ -259,7 +290,7 @@ python scripts/fetch_ths_concept_stocks.py --retry-incomplete --workers 2
   - 概念-股票关系 **41447 条**，`block_gn.dat` 中全部代码均能在 A 股名单中匹配（未匹配代码 0 个）；
   - 单个股票最多属于 47 个概念（`000988 华工科技`、`002236 大华股份`），最少 0 个；
   - 示例：`300750 宁德时代`（sz）属于 `通达信88、海峡西岸、含H股、锂电池、固态电池、钠电池、特斯拉、电池回收、小米汽车、低空经济` 10 个概念；`920445 龙竹科技`（bj）属于 `海峡西岸、跨境电商`。
-- 输出文件 `backend/data/tdx_concept_stocks.json` 结构：
+- 输出文件 `backend/data/tdx/tdx_concept_stocks.json` 结构：
   - 顶层：`source="tdx"`、`source_name="通达信"`、`source_url="tdx://block_gn.dat"`、`updated_at`、`concept_count`、`stock_count`、`stock_with_concept_count`、`total_stock_links`、`market_stock_counts={"sz","sh","bj"}`、`unmatched_code_count`、`unmatched_codes`；
   - `concepts`：`[{"code": 板块名, "name": 板块名, "block_type": 2, "stock_count": N, "stocks": [{"code","name","market"}]}]`（概念 → 成分股）；
   - `stocks`：`[{"code","name","market","concept_count","concepts": [概念名...]}]`（全部 A 股 → 所属概念，无概念时 `concepts` 为空数组）。
@@ -277,17 +308,167 @@ python scripts/fetch_ths_concept_stocks.py --retry-incomplete --workers 2
 #### 使用方式
 
 ```powershell
-# 获取通达信全部概念板块并保存到 data/tdx_sectors.csv、更新 data/data_sources.csv
+# 获取通达信全部概念板块并保存到 data/tdx/tdx_sectors.csv、更新 data/data_sources.csv
 python scripts/fetch_tdx_sectors.py
 
 # 只获取不保存
 python scripts/fetch_tdx_sectors.py --no-save
 
-# 抓取全部概念 + 全 A 股所属概念映射，保存到 data/tdx_concept_stocks.json
+# 抓取全部概念 + 全 A 股所属概念映射，保存到 data/tdx/tdx_concept_stocks.json
 python scripts/fetch_tdx_concept_stocks.py
 
 # 指定超时与重试次数，或只抓取不写文件
 python scripts/fetch_tdx_concept_stocks.py --timeout 8 --retries 4 --no-save
+```
+
+### 开盘啦/开盘红数据源说明（概念板块列表与全 A 股映射）
+
+#### 数据来源是什么
+
+- 数据来自**开盘啦 App（包名 `com.aiyu.kaipanla`）的公开 HTTP 接口**，免费、无需登录、无需 Token、无需抓包/模拟器/桌面客户端，仅使用 Python 标准库 `urllib`。
+- 开盘红与开盘啦为同一公司发布的两款 App；本次验证的是开盘啦 App 的公开接口，开盘红是否完全共用同一接口未单独抓包验证。
+- PC 端官网 `https://www.kaipanla.com/` 目前只是 App 下载落地页，其 JS 中没有任何板块/概念数据接口，因此未采用网页方案。
+- 开盘啦的个股概念以**开盘啦自有板块代码**标识（`801xxx` / `803xxx`），例如 `801159 机器人概念`、`801001 芯片`、`801807 算力`、`801845 玻璃基板`、`803023 AI应用`；接口同时返回概念名称，不需要像通达信那样用板块名充当代码。
+- 请求要求：`User-Agent` 必须为 Dalvik 风格（如 `Dalvik/2.1.0 (Linux; U; Android 12; ALN-AL00 Build/W528JS)`），参数需带 `apiv=w47`、`VerSion=6.2.20.2`；个股 F10 接口不需要 `Token`/`UserID`（可不传或传 `0`）。
+
+#### 接口与获取流程
+
+1. **全市场 A 股清单**（`GetInterviewsByDateStock`）：
+   - `POST https://apphwshhq.longhuvip.com/w1/api/index.php`
+   - 参数：`Order=1`、`a=GetInterviewsByDateStock`、`st=1000`、`c=StockLineData`、`PhoneOSNew=1`、`DeviceID=...`、`VerSion=5.23.0.4`、`DEnd=YYYY-MM-DD`、`Index=分页偏移`、`DStart=YYYY-MM-DD`、`apiv=w44`、`Type=2`、`Token=0`、`UserID=0`；
+   - 响应：`{"List": [[代码, 名称, ...共16列], ...], "Count": 5577, "errcode": "0"}`；每页最多 1000 条，按 `Count` 翻页（6 页）；
+   - `DStart=DEnd=当天`，若当天无数据则向前回退最多 10 个自然日；
+   - 行第 0 列为 6 位代码、第 1 列为股票名称；第 10 列是“北交所、西部大开发”这类简要板块字符串，**只是展示用、并不完整，不用于生成映射**；
+   - 按 A 股前缀筛选：深证 `000/001/002/003/300/301/302`、上证 `600/601/603/605/688/689`、北证 `920`。本次得到 **5577 只**（上证 2314、深证 2904、北证 359）。
+2. **个股所属概念**（`GetConceptJXBKw23`，个股 F10 概念题材）：
+   - `POST https://apparticle.longhuvip.com/w1/api/index.php`
+   - 参数：`a=GetConceptJXBKw23`、`c=StockF10Basic`、`PhoneOSNew=1`、`DeviceID=...`、`VerSion=6.2.20.2`、`Red=0`、`apiv=w47`、`StockID=股票代码`；
+   - 响应：`{"List": [{"CCode": "801845", "CName": "玻璃基板", "Analysis": "..."}, ...], "errcode": 0}`；
+   - `List` 即该股票在开盘啦 App 中挂的全部概念/板块标签（0 ~ 72 个），`CCode` 为概念代码、`CName` 为概念名称、`Analysis` 为入选理由（本项目只保留代码和名称）。
+3. **实现位置**（`app/data_sources/sector/kaipanla.py`）：
+   - `_post_json()`：urlencoded POST + JSON 解析，失败按 `0.3s × 尝试次数` 退避重试；
+   - `fetch_kaipanla_stock_universe()`：分页拉取全市场 A 股清单（代码、名称、市场）；
+   - `fetch_stock_concepts()`：查询单只股票的全部概念标签；
+   - `fetch_kaipanla_concept_stock_mapping()`：默认 16 线程并发查询全部 A 股（`--workers` 可调），再反向聚合；
+   - `KaipanlaSectorDataSource.fetch_sectors()`：复用上述映射结果生成概念板块列表（`SectorInfo`）。
+
+#### 概念与股票如何关联
+
+1. 先拿到全 A 股清单（代码、名称、市场）；
+2. 对每只股票调用 `GetConceptJXBKw23`，得到 `CCode → CName` 标签列表；
+3. 按概念代码聚合：
+   - **概念集合**：所有出现过的 `CCode → CName`（原始抓取 **717 个**，代码与名称均无重复、无空值；清洗地域概念后为 **685 个**，见下文“数据清洗”）；
+   - **概念 → 成分股**：把该股票追加到其每个标签对应概念的 `stocks`，并统计 `stock_count`；
+   - **股票 → 所属概念**：保留该股标签顺序写入 `concepts`，`concept_count` 为标签数量；没有标签时为空数组；
+4. 当前结果（2026-12-17 抓取，股票清单交易日 2026-12-17；**清洗前**原始数据）：
+   - 概念 **717 个**，概念-股票关系 **90527 条**；
+   - 全 A 股 **5577 只**，其中有概念归属 **5576 只**、无任何概念 **1 只**（`300899 上海凯鑫`）；
+   - 单概念成分股 3 ~ 2294 只（最大为 `801572 中报增长` 2294 只、`801573 三季报增长` 2246 只、`801085 人工智能` 1532 只、`801159 机器人概念` 1316 只）；
+   - 单只股票最多属于 **72 个概念**（`002236 大华股份`），平均约 16.2 个；
+   - 示例：`300750 宁德时代`（sz）属于 28 个概念（固态电池、锂电池、动力电池、储能、新能源汽车、特斯拉概念、钠电池、福建……）；`920445 龙竹科技`（bj）属于 一带一路、北交所、外贸、平台经济、海峡两岸、电子商务、福建 等概念；
+   - 说明：开盘啦个股概念标签本身包含概念、地域、风格、财报等类型（如 `广东省`、`三季报增长`、`高股息精选`、`超跌`），与 App 内“所属概念/板块”展示一致，本数据源不做二次过滤。
+
+#### 输出文件与结构
+
+- **概念板块列表** `backend/data/kaipanla/kaipanla_sectors.csv`（原始抓取 717 条，清洗后 685 条，19 列与其他数据源一致）：
+  - `source="kaipanla"`、`source_name="开盘啦/开盘红"`、`category="concept"`、`code=概念代码`、`name=概念名称`、`constituent_count=成分股数`；
+  - `extras` 保存 `{"api": "StockF10Basic.GetConceptJXBKw23", "trade_date": "2026-12-17"}`；
+  - 同时更新 `data/data_sources.csv` 中 `kaipanla` 行的 `status=enabled`、`last_count=717`（清洗后为 685）、`last_fetched_at`、清空 `last_error`。
+- **概念与股票映射** `backend/data/kaipanla/kaipanla_concept_stocks.json`：
+  - 顶层：`source="kaipanla"`、`source_name="开盘啦/开盘红"`、`source_url`、`updated_at`、`trade_date`、`concept_count`、`stock_count`、`stock_with_concept_count`、`stock_without_concept_count`、`total_stock_links`、`market_stock_counts={"sz","sh","bj"}`；
+  - `concepts`：`[{"code": 概念代码, "name": 概念名称, "stock_count": N, "stocks": [{"code","name","market"}]}]`（概念 → 成分股）；
+  - `stocks`：`[{"code","name","market","concept_count","concepts": [概念名...]}]`（全部 A 股 → 所属概念，无概念时为空数组）。
+
+#### 概念筛选规则与数据清洗（三数据源通用机制）
+
+> 完整规则说明（字段定义、匹配语义、执行流程、被删文件结构、添加筛选条件示例、后续扩展位置）见 [docs/CONCEPT_FILTER.md](../docs/CONCEPT_FILTER.md)。
+
+- 三个数据源各有一份**用户可编辑的筛选规则文件**，放在 `backend/data/{source}/` 子目录中，文件名以数据源开头：
+  - `ths_filters.json`（同花顺）：内置 3 条规则：`remove-ths-overseas50`（同花顺出海50）、`remove-ths-beautiful100`（同花顺漂亮100）、`remove-ths-zhongtegu100`（同花顺中特估100）；
+  - `tdx_filters.json`（通达信）：内置 4 条规则：`remove-tdx88`（通达信88）、`remove-h-share`（含H股）、`remove-b-share`（含B股）、`remove-gdr`（含GDR）；
+  - `kaipanla_filters.json`（开盘啦/开盘红）：内置 `region` 规则（删除地域类概念）。
+- 规则文件结构示例：
+
+```json
+{
+  "source": "kaipanla",
+  "source_name": "开盘啦/开盘红",
+  "rules": [
+    {
+      "id": "region",
+      "enabled": true,
+      "description": "删除地域类概念（省份/城市/区域/自贸区等）",
+      "match": {
+        "codes": ["801457", "..."],
+        "names": ["武汉", "..."],
+        "name_contains": ["自贸区"],
+        "name_regex": ["^.*概念$"]
+      }
+    }
+  ]
+}
+```
+
+- 匹配语义（`app/services/concept_filter.py`）：
+  - 只执行 `enabled` 不为 `false` 且 `match` 非空的规则；
+  - 同一条规则内 `codes` / `names` / `name_contains` / `name_regex` 任意一项命中即匹配（OR）；多条规则之间任意一条命中即移除（OR）；
+  - `codes` 为概念代码精确匹配，`names` 为概念名称精确匹配，`name_contains` 为名称包含关键词（不区分大小写），`name_regex` 为正则 `re.search`。
+- 执行流程（`scripts/apply_concept_filters.py`）：
+  1. 读取对应 `{source}_filters.json`，提取启用规则；无规则或无命中时不做任何修改；
+  2. 从 `{source}_sectors.csv` 删除命中概念行；
+  3. 从 `{source}_concept_stocks.json` 的 `concepts` 删除命中概念；若映射文件含反向 `stocks`，同步从每只股票的 `concepts` 中移除命中概念并重算 `concept_count`；
+  4. 重算 `concept_count`、`total_stock_links`、`stock_with_concept_count`、`stock_without_concept_count` 等统计字段，并写入 `filtering` 统计信息；
+  5. 被移出的内容**不真正丢失**，而是合并保存到 `{source}_sectors_removed.csv` 与 `{source}_concept_stocks_removed.json`（多次运行会累积合并，不覆盖之前移出的概念）；
+  6. 更新 `data/data_sources.csv` 中对应数据源的 `last_count`。
+- 被删除文件结构（以开盘啦为例）：
+  - `{source}_sectors_removed.csv`：被移出概念行，19 列结构同主文件；
+  - `{source}_concept_stocks_removed.json`：顶层含 `source`、`source_name`、`source_url`、`removed_reason="filter_rules"`、`rules`（命中规则摘要）、`updated_at`、`removed_concept_count`、`removed_stock_link_count`、`affected_stock_count`、`concepts`（被删概念及完整成分股）、`stocks`（受影响股票及被删概念、`removed_concept_count`）。
+- 同花顺内置 3 条规则当前结果（2026-12-17）：删除 `同花顺出海50`（50 只）、`同花顺漂亮100`（100 只）、`同花顺中特估100`（100 只）共 **3 个概念、250 条关系**，影响股票 **213 只**；主文件保留 **348 个概念、64503 条关系**；被删内容另存 `data/ths/ths_sectors_removed.csv` 与 `data/ths/ths_concept_stocks_removed.json`，`data_sources.csv` 中 `ths.last_count=348`。
+- 通达信内置 4 条规则当前结果（2026-12-17）：删除 `通达信88`（88 只）、`含H股`（211 只）、`含B股`（71 只）、`含GDR`（23 只）共 **4 个概念、393 条关系**，影响股票 **366 只**；主文件保留 **265 个概念、41054 条关系**（全 A 股 5587 只，有概念 5380 只、无概念 207 只）；被删内容另存 `data/tdx/tdx_sectors_removed.csv` 与 `data/tdx/tdx_concept_stocks_removed.json`，`data_sources.csv` 中 `tdx.last_count=265`。
+- 开盘啦内置 `region` 规则内容与当前结果：
+  - 规则来源：开盘啦官方地域板块（`RealRankingInfo`，`c=ZhiShuRanking`，`ZSType=6`，共 50 个）中出现在 717 个概念里的 27 个代码 + 补充的 5 个省/市/自贸区概念（`801651 湖南`、`801860 成都市`、`801886 杭州`、`801363 黑龙江自贸区`、`801427 福建自贸区`），共 **32 个**；规则中同时列出这 32 个代码和名称；
+  - 删除概念 **32 个**、概念-股票关系 **5969 条**、影响股票 **4171 只**（每只仍保留其他概念，无股票因清洗变为无概念）；
+  - 剩余概念 **685 个**、概念-股票关系 **84558 条**、全 A 股 5577 只（有概念 5576、无概念 1 仍为 `300899 上海凯鑫`）；
+  - 被删除地域概念示例：`801457 武汉`、`801211 新疆`、`801651 湖南`、`801740 上海市`、`801751 广东省`、`801132 粤港澳`、`801182 雄安新区`、`801606 成渝经济圈` 等；
+  - 保留说明：`深圳国资`、`上海国资`、`湖北国资` 属于国资主题（非官方地域板块）；`一带一路`、`东数西算`、`乌克兰概念`、`中欧概念`、`东盟自贸区`、`香港牌照` 等属于跨区域政策/贸易/事件主题，未作为“专属某地”的地域概念删除。
+- 复现与测试命令：
+
+```powershell
+# 依次处理三个数据源（ths 执行 3 条规则，tdx 执行 4 条规则，kaipanla 执行 region 规则）
+python scripts/apply_concept_filters.py
+
+# 只处理指定数据源
+python scripts/apply_concept_filters.py --source kaipanla
+
+# 只检查命中情况，不写任何文件
+python scripts/apply_concept_filters.py --source kaipanla --dry-run
+```
+
+- 说明：被删除内容累计保存在 `*_removed` 文件中，主文件不会自动恢复已删除概念；如需从原始数据重新开始，先重新运行对应 `fetch_*` 脚本生成原始数据，再运行 `apply_concept_filters.py`。同花顺/通达信在临时目录用测试规则验证过：概念列表、映射 JSON、反向股票 `concepts`/`concept_count`、被删除文件均能同步正确更新。
+
+#### 试错与修正（保留探索过程）
+
+- 官网 `www.kaipanla.com`：仅下载落地页，抓取其全部 JS 分块未发现任何板块/概念接口，放弃网页方案；
+- 题材库接口（`c=Theme`，`InfoSearch`/`InfoGet`，域名 `applhb`）：`InfoSearch` 在 `key=""` 时返回空列表、需关键词，`InfoGet` 需题材 ID（如 `397 AI安全`）；它是 App 内另一套“题材库”数据（带产业链子标签与入选理由），与个股所属概念板块不是同一套，未作为概念板块数据源；
+- 概念成分股接口 `ZhiShuStockList_W8`（`apphis`）：`Token=0` 返回 `{"errcode":"1020","errmsg":"参数出错"}`，需要登录 Token，未采用；
+- 板块列表接口 `RealRankingInfo`（`ZSType=7`）：可免登录分页取到 243 个活跃板块，但其中混有地域/行业且不完整（如 `801845 玻璃基板`、`801154 固态电池` 不在列表内），不能作为全部概念，未采用；
+- 最终方案：`GetConceptJXBKw23` 公开免登录，单只股票返回其完整概念标签；遍历全 A 股后反向聚合即可得到完整概念集合与双向映射，全量 5577 只股票约 20 秒、0 失败；
+- 参考了公开开源项目（`KPL-post`、`LowellLee/kpl`、`kaipanla-data-parser` 等）整理的接口参数，所有接口均在本机实际请求验证。
+
+#### 使用方式
+
+```powershell
+# 获取开盘啦全部概念板块并保存到 data/kaipanla/kaipanla_sectors.csv、更新 data/data_sources.csv
+python scripts/fetch_kaipanla_sectors.py
+
+# 只获取不保存
+python scripts/fetch_kaipanla_sectors.py --no-save
+
+# 抓取全部概念 + 全 A 股所属概念映射，保存到 data/kaipanla/kaipanla_concept_stocks.json
+python scripts/fetch_kaipanla_concept_stocks.py
+
+# 指定并发数、超时与重试次数，或只抓取不写文件
+python scripts/fetch_kaipanla_concept_stocks.py --workers 16 --timeout 10 --retries 3 --no-save
 ```
 
 ## 5. 目录结构
@@ -296,25 +477,43 @@ python scripts/fetch_tdx_concept_stocks.py --timeout 8 --retries 4 --no-save
 backend/
 ├─ requirements.txt
 ├─ .env.example
-├─ data/                         # 数据库文件
+├─ data/                         # 数据库文件（公共文件在根，数据源文件按来源分目录）
 │  ├─ data_sources.csv           # 数据源信息
 │  ├─ stocks.csv                 # 个股信息
-│  ├─ ths_sectors.csv            # 同花顺概念板块信息
-│  ├─ tdx_sectors.csv            # 通达信概念板块信息（将来开盘啦为 kaipanla_sectors.csv）
-│  ├─ ths_concept_stocks.json    # 同花顺概念 → 股票代码/名称（运行脚本生成）
-│  └─ tdx_concept_stocks.json    # 通达信概念 ↔ 全 A 股映射（运行脚本生成）
+│  ├─ ths/                       # 同花顺
+│  │  ├─ ths_sectors.csv         # 同花顺概念板块信息（清洗后 348 条）
+│  │  ├─ ths_sectors_removed.csv # 被移出的 3 个概念行
+│  │  ├─ ths_concept_stocks.json # 同花顺概念 → 股票代码/名称（已清洗）
+│  │  ├─ ths_concept_stocks_removed.json # 被移出的 3 个概念与受影响股票
+│  │  └─ ths_filters.json        # 同花顺概念筛选规则（内置 3 条规则）
+│  ├─ tdx/                       # 通达信
+│  │  ├─ tdx_sectors.csv         # 通达信概念板块信息（清洗后 265 条）
+│  │  ├─ tdx_sectors_removed.csv # 被移出的 4 个概念行
+│  │  ├─ tdx_concept_stocks.json # 通达信概念 ↔ 全 A 股映射（已清洗）
+│  │  ├─ tdx_concept_stocks_removed.json # 被移出的 4 个概念与受影响股票
+│  │  └─ tdx_filters.json        # 通达信概念筛选规则（内置 4 条规则）
+│  └─ kaipanla/                  # 开盘啦/开盘红
+│     ├─ kaipanla_sectors.csv    # 开盘啦概念板块信息（清洗后 685 条）
+│     ├─ kaipanla_sectors_removed.csv # 被删除的 32 个地域概念行
+│     ├─ kaipanla_concept_stocks.json # 开盘啦概念 ↔ 全 A 股映射（已清洗地域概念）
+│     ├─ kaipanla_concept_stocks_removed.json # 被删除的地域概念与受影响股票
+│     └─ kaipanla_filters.json   # 开盘啦概念筛选规则（内置 region 规则）
 ├─ scripts/
-│  ├─ test_sector_sources.py       # 三个板块数据源测试程序
-│  ├─ fetch_ths_sectors.py         # 同花顺板块获取并保存程序
-│  ├─ fetch_ths_concept_stocks.py  # 同花顺概念成分股抓取并保存 JSON
-│  ├─ fetch_tdx_sectors.py         # 通达信概念板块获取并保存程序
-│  └─ fetch_tdx_concept_stocks.py  # 通达信概念与全 A 股映射抓取并保存 JSON
+│  ├─ test_sector_sources.py           # 三个板块数据源测试程序
+│  ├─ fetch_ths_sectors.py             # 同花顺板块获取并保存程序
+│  ├─ fetch_ths_concept_stocks.py      # 同花顺概念成分股抓取并保存 JSON
+│  ├─ fetch_tdx_sectors.py             # 通达信概念板块获取并保存程序
+│  ├─ fetch_tdx_concept_stocks.py      # 通达信概念与全 A 股映射抓取并保存 JSON
+│  ├─ fetch_kaipanla_sectors.py        # 开盘啦概念板块获取并保存程序
+│  ├─ fetch_kaipanla_concept_stocks.py # 开盘啦概念与全 A 股映射抓取并保存 JSON
+│  └─ apply_concept_filters.py         # 按规则文件执行概念筛选/清洗（通用）
 └─ app/
    ├─ main.py                    # FastAPI 入口
    ├─ core/config.py             # 配置
    ├─ api/v1/routes/stocks.py    # 示例行情接口
    ├─ schemas/                   # Pydantic 模型
    ├─ services/                  # 业务层
+   │  └─ concept_filter.py       # 概念筛选规则加载、匹配与清洗执行（三数据源通用）
    ├─ storage/file_store.py      # CSV 文件数据库读写
    └─ data_sources/
       ├─ base.py / mock_source.py
@@ -324,5 +523,5 @@ backend/
          ├─ ths_stocks.py        # 同花顺概念成分股（代码+名称）
          ├─ tdx.py               # 通达信概念板块列表（已实现，含 TDX 协议客户端）
          ├─ tdx_stocks.py        # 通达信全 A 股列表与概念映射（已实现）
-         └─ kaipanla.py          # 开盘啦/开盘红（预留）
+         └─ kaipanla.py          # 开盘啦/开盘红概念板块与全 A 股映射（已实现）
 ```
