@@ -221,3 +221,4 @@
 | CMD-0215 | 2026-12-17 | TASK-019 | 使用 `Edit` 更新 `backend/README.md`、`README.md`、`docs/ARCHITECTURE.md`、`docs/CONCEPT_FILTER.md` | 同步同花顺筛选规则、清洗后结果与被删文件说明 | 完成 |
 | CMD-0216 | 2026-12-17 | TASK-019 | `grep` 核对文档中 `ths_filters` 描述；运行 `python scripts/apply_concept_filters.py --source all --dry-run` | 确认文档一致与程序当前状态 | 文档一致（修正 ARCHITECTURE 一处旧描述）；dry-run 三个数据源均显示无匹配 |
 | CMD-0217 | 2026-12-17 | TASK-019 | 使用 `Write`/`Edit` 新增 `TASK-019` 并追加 `TASKS.md`、`COMMANDS.md` | 按 `AGENTS.md` 留存本次操作记录 | 完成，未提交 |
+| CMD-0218 | 2026-12-17 | TASK-019 | `git add -A && git commit -m "概念的第一遍筛选 filter" && git push origin main` | 按用户要求提交并推送概念筛选相关全部改动 | 提交 `58073ca`（39 个文件变更，+638084/-3920），已推送至 `origin/main` |
