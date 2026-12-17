@@ -254,3 +254,6 @@
 | CMD-0248 | 2026-12-17 | TASK-024 | 使用 Read 查看 `docs/ARCHITECTURE.md`、`README.md`、`backend/README.md`；`git status -sb`、`git log --oneline -3`、`ls docs` | 查看现有文档结构与待提交文件，确定文档更新位置 | 确认现有架构/前后端文档内容与未提交的概念关联网页改动 |
 | CMD-0249 | 2026-12-17 | TASK-024 | 使用 Write/Edit 新增 `docs/CONCEPT_BOARD.md`，修改 `docs/ARCHITECTURE.md`、`README.md`、`backend/README.md` | 写入概念关联网页的目的、需求、设计思考、实现、验证与文档索引 | 完成专题文档与三处文档同步 |
 | CMD-0250 | 2026-12-17 | TASK-024 | 使用 Write/Edit 新增 `docs/ai/tasks/TASK-024-document-concept-board-and-commit.md` 并追加 `TASKS.md`、`COMMANDS.md` | 按 `AGENTS.md` 留存本次任务记录与命令台账 | 完成，待提交推送 |
+| CMD-0251 | 2026-12-17 | TASK-024 | `git add -A && git commit -m "制作概念关联网页" && git log --oneline -1 && git status -sb` | 按用户要求提交概念关联网页代码与文档，备注为“制作概念关联网页” | 提交 `a4a0b57 制作概念关联网页` 成功（24 个文件变更，+1675/-23），`main` 领先 `origin/main` 1 个提交 |
+| CMD-0252 | 2026-12-17 | TASK-024 | `GIT_TERMINAL_PROMPT=0 git push origin main && git status -sb && git log --oneline -2` | 将提交推送到 GitHub 远程 | 成功：`026e417..a4a0b57 main -> main`，工作区干净 |
+| CMD-0253 | 2026-12-17 | TASK-024 | 使用 Edit 更新 `docs/ai/tasks/TASK-024-document-concept-board-and-commit.md` 与 `COMMANDS.md`；`git add -A && git commit -m "docs: 记录概念关联网页提交与推送" && git push origin main` | 补记提交哈希与推送结果并同步远程 | 补记提交成功并已推送，工作区干净 |
