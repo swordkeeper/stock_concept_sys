@@ -4,12 +4,15 @@
 
 ```text
 ┌─────────────────────────── frontend/ (Vite + React + TS) ───────────────────────────┐
-│ pages/Dashboard → hooks/useQuotes → api/stocks → api/client (fetch /api/v1/...)      │
-│ components/StockCard、types/stock、styles/index.css                                   │
+│ pages/ConceptBoard → hooks/useConceptSources → api/concepts → api/client (/api/v1)   │
+│ components/ConceptColumn、ConceptPill、types/concept、styles/concept-board.css         │
+│ （保留原有 pages/Dashboard → hooks/useQuotes → api/stocks → components/StockCard）     │
 └──────────────────────────────────────┬───────────────────────────────────────────────┘
                                        │ Vite dev proxy: /api → http://localhost:8000
 ┌──────────────────────────────────────▼───────────────────────────────────────────────┐
 │ backend/ (FastAPI)                                                                    │
+│ api/v1/routes/concepts.py → services/concept_service.py → storage/file_store.py       │
+│     schemas/concept.py                                                                │
 │ api/v1/routes/stocks.py → services/stock_service.py → data_sources/                   │
 │     schemas/stock.py             core/config.py              base.py / mock_source.py  │
 │ main.py：CORS、/api/v1 挂载、/health                                                  │
@@ -24,8 +27,8 @@
 | `app/core/config.py` | 环境变量与运行配置（pydantic-settings），读取 `.env` |
 | `app/api/v1/router.py` | v1 路由汇总 |
 | `app/api/v1/routes/` | 路由与参数解析，不写业务逻辑 |
-| `app/schemas/` | Pydantic 请求/响应模型（`StockQuote`） |
-| `app/services/` | 业务编排，屏蔽数据源细节 |
+| `app/schemas/` | Pydantic 请求/响应模型（`StockQuote`、`ConceptItem`、`ConceptSourceGroup`、`ConceptSourcesResponse`） |
+| `app/services/` | 业务编排，屏蔽数据源细节（`StockService`、`ConceptService`、`concept_filter`） |
 | `app/data_sources/` | 行情数据源接口 `MarketDataSource` 与示例实现 `MockMarketDataSource` |
 
 **扩展方式**：接入真实行情时新增 `data_sources/xxx_source.py` 实现 `MarketDataSource`，在 `services/stock_service.py` 的工厂函数中替换即可，路由与前端无需改动。
@@ -37,6 +40,7 @@
 | GET | `/health` | 健康检查 |
 | GET | `/api/v1/stocks/quotes` | 行情列表（当前为示例数据） |
 | GET | `/api/v1/stocks/{symbol}/quote` | 单只股票行情，未知代码返回 404 |
+| GET | `/api/v1/concepts/sources` | 按同花顺 / 通达信 / 开盘啦顺序返回三个数据源筛选后的概念列表（供概念关联网页使用） |
 
 ## 3. 数据存储（文件型数据库）
 
@@ -126,11 +130,15 @@ ths,同花顺,concept,308614,阿尔茨海默概念,,,,,,,,,,,,,"{""group"": ""A~
 | --- | --- |
 | `src/api/client.ts` | 统一 `fetch` 封装、错误处理、`/api/v1` 前缀 |
 | `src/api/stocks.ts` | 行情接口函数 |
+| `src/api/concepts.ts` | 概念列表接口函数（`/concepts/sources`） |
 | `src/hooks/useQuotes.ts` | 行情加载与 loading / error 状态 |
-| `src/components/` | 无状态展示组件（`StockCard`） |
-| `src/pages/` | 页面级组合（`Dashboard`） |
-| `src/types/` | 与后端响应对齐的 TypeScript 类型 |
-| `src/styles/` | 全局与组件样式 |
+| `src/hooks/useConceptSources.ts` | 三源筛选后概念加载与 loading / error 状态 |
+| `src/components/` | 展示与交互组件（`StockCard`、`ConceptColumn`、`ConceptPill`） |
+| `src/pages/` | 页面级组合（当前主页面 `ConceptBoard`，保留 `Dashboard`） |
+| `src/types/` | 与后端响应对齐的 TypeScript 类型（`stock.ts`、`concept.ts`） |
+| `src/styles/` | 全局与组件样式（`index.css`、`concept-board.css`） |
+
+**概念关联网页**：`ConceptBoard` 页面展示同花顺 / 通达信 / 开盘啦三列筛选后概念（348 / 265 / 685），支持扁平气泡列内拖动排序、点击跨列手动生成三次贝塞尔曲线连线、线段悬停显示 `×` 标记并双击删除。目的、需求、设计思考、交互与验证详见 [docs/CONCEPT_BOARD.md](CONCEPT_BOARD.md)。
 
 **开发代理**：`vite.config.ts` 将 `/api` 代理至 `http://localhost:8000`，生产环境可通过反向代理或环境变量配置后端地址。
 

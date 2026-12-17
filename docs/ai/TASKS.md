@@ -24,3 +24,8 @@
 | TASK-017 | 2026-12-17 | `backend/data` 按数据源拆分子目录 `ths/`、`tdx/`、`kaipanla/` 并适配代码与文档路径 | 已完成 | [TASK-017](tasks/TASK-017-data-subfolders-by-source.md) |
 | TASK-018 | 2026-12-17 | 通达信筛选规则新增 4 条（删除 通达信88、含H股、含B股、含GDR）并执行清洗 | 已完成 | [TASK-018](tasks/TASK-018-tdx-filter-special-concepts.md) |
 | TASK-019 | 2026-12-17 | 同花顺筛选规则新增 3 条（删除 同花顺出海50、同花顺漂亮100、同花顺中特估100）并执行清洗 | 已完成 | [TASK-019](tasks/TASK-019-ths-filter-special-concepts.md) |
+| TASK-020 | 2026-12-17 | 三列概念对照页面（同花顺 / 通达信 / 开盘啦筛选后概念，扁平气泡 + 前导数字占位，无连线） | 已完成 | [TASK-020](tasks/TASK-020-concept-board-page.md) |
+| TASK-021 | 2026-12-17 | 概念气泡手动拖动排序（列内拖动、无上下箭头） | 已完成 | [TASK-021](tasks/TASK-021-drag-reorder-concept-pills.md) |
+| TASK-022 | 2026-12-17 | 手动点击跨列连线（SVG 三次贝塞尔曲线，支持多条与拖动跟随） | 已完成 | [TASK-022](tasks/TASK-022-manual-curved-links.md) |
+| TASK-023 | 2026-12-17 | 线段悬停显示 × 标记并支持双击删除连线 | 已完成 | [TASK-023](tasks/TASK-023-delete-link-on-double-click.md) |
+| TASK-024 | 2026-12-17 | 编写概念关联网页专题文档并同步架构/前后端说明，提交推送（制作概念关联网页） | 已完成 | [TASK-024](tasks/TASK-024-document-concept-board-and-commit.md) |

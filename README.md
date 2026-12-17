@@ -18,6 +18,8 @@ stock_concept_sys/
 ├─ README.md               # 本文件
 ├─ docs/
 │  ├─ ARCHITECTURE.md      # 前后端架构说明
+│  ├─ CONCEPT_FILTER.md    # 概念筛选（Filter）功能说明
+│  ├─ CONCEPT_BOARD.md     # 概念关联网页说明（目的、需求、设计思考与实现）
 │  └─ ai/                  # AI 任务、命令与过程记录
 │     ├─ README.md
 │     ├─ TASKS.md
@@ -151,10 +153,14 @@ npm run dev
 
 打开 `http://localhost:5173`，`/api` 请求会被代理到后端 `http://localhost:8000`。
 
+当前主页面为**概念关联网页（概念板块对照视图）**：三列分别展示同花顺 / 通达信 / 开盘啦筛选后的概念（348 / 265 / 685），支持扁平气泡列内拖动排序、点击两列气泡手动生成曲线连线、线段悬停显示 `×` 标记并双击删除。页面目的、需求、设计思考与实现细节见 [docs/CONCEPT_BOARD.md](docs/CONCEPT_BOARD.md)。
+
 ## 文档导航
 
-- [backend/README.md](backend/README.md)：后端使用说明（数据库 CSV 文件、板块数据源与同花顺数据来源网页）。
+- [backend/README.md](backend/README.md)：后端使用说明（数据库 CSV 文件、板块数据源、概念列表接口与同花顺数据来源网页）。
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)：前后端分层、模块职责、数据流，以及 **AI 文档体系与本项目的关联**。
+- [docs/CONCEPT_FILTER.md](docs/CONCEPT_FILTER.md)：概念筛选（Filter）规则、执行流程与被删文件说明。
+- [docs/CONCEPT_BOARD.md](docs/CONCEPT_BOARD.md)：概念关联网页的目的、需求、设计思考、实现与验证。
 - [AGENTS.md](AGENTS.md)：AI 协作规范，规定每次 AI 操作必须记录任务、命令、方案与结果。
 - [docs/ai/README.md](docs/ai/README.md)：AI 文档体系说明与使用流程。
 - [docs/ai/TASKS.md](docs/ai/TASKS.md)：AI 任务索引。

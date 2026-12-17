@@ -471,7 +471,35 @@ python scripts/fetch_kaipanla_concept_stocks.py
 python scripts/fetch_kaipanla_concept_stocks.py --workers 16 --timeout 10 --retries 3 --no-save
 ```
 
-## 5. 目录结构
+## 5. 概念列表接口（供概念关联网页使用）
+
+前端“概念关联网页”（`frontend/src/pages/ConceptBoard.tsx`）通过以下接口读取三个数据源筛选后的概念列表：
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| GET | `/api/v1/concepts/sources` | 按“同花顺 → 通达信 → 开盘啦”固定顺序返回三组概念 |
+
+实现位置：
+
+- 路由：`app/api/v1/routes/concepts.py`（由 `app/api/v1/router.py` 以 `/concepts` 前缀挂载）；
+- 服务：`app/services/concept_service.py` 的 `ConceptService.list_sources()`；
+- 模型：`app/schemas/concept.py` 的 `ConceptItem`、`ConceptSourceGroup`、`ConceptSourcesResponse`；
+- 数据读取：复用 `FileStore.load_sectors(source_id)`，直接读取筛选后的主文件：
+  - `data/ths/ths_sectors.csv` → 348 个概念（同花顺）
+  - `data/tdx/tdx_sectors.csv` → 265 个概念（通达信）
+  - `data/kaipanla/kaipanla_sectors.csv` → 685 个概念（开盘啦）
+
+响应字段：`sources` 为数组，每项包含 `source`（数据源标识）、`source_name`（显示名：同花顺 / 通达信 / 开盘啦）、`count`（概念数量）、`concepts`（`[{code, name}]`）。接口只读取筛选后的主文件，因此不会返回被 `*_filters.json` 规则删除的概念。
+
+示例请求：
+
+```bash
+curl http://localhost:8000/api/v1/concepts/sources
+```
+
+页面目的、需求、设计思考与交互验证详见 [docs/CONCEPT_BOARD.md](../docs/CONCEPT_BOARD.md)。
+
+## 6. 目录结构
 
 ```text
 backend/
@@ -511,8 +539,10 @@ backend/
    ├─ main.py                    # FastAPI 入口
    ├─ core/config.py             # 配置
    ├─ api/v1/routes/stocks.py    # 示例行情接口
-   ├─ schemas/                   # Pydantic 模型
+   ├─ api/v1/routes/concepts.py  # 概念列表接口（/api/v1/concepts/sources）
+   ├─ schemas/                   # Pydantic 模型（stock.py / concept.py）
    ├─ services/                  # 业务层
+   │  ├─ concept_service.py      # 三源筛选后概念列表读取（供概念关联网页）
    │  └─ concept_filter.py       # 概念筛选规则加载、匹配与清洗执行（三数据源通用）
    ├─ storage/file_store.py      # CSV 文件数据库读写
    └─ data_sources/

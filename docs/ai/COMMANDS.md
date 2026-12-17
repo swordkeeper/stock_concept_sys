@@ -222,3 +222,35 @@
 | CMD-0216 | 2026-12-17 | TASK-019 | `grep` 核对文档中 `ths_filters` 描述；运行 `python scripts/apply_concept_filters.py --source all --dry-run` | 确认文档一致与程序当前状态 | 文档一致（修正 ARCHITECTURE 一处旧描述）；dry-run 三个数据源均显示无匹配 |
 | CMD-0217 | 2026-12-17 | TASK-019 | 使用 `Write`/`Edit` 新增 `TASK-019` 并追加 `TASKS.md`、`COMMANDS.md` | 按 `AGENTS.md` 留存本次操作记录 | 完成，未提交 |
 | CMD-0218 | 2026-12-17 | TASK-019 | `git add -A && git commit -m "概念的第一遍筛选 filter" && git push origin main` | 按用户要求提交并推送概念筛选相关全部改动 | 提交 `58073ca`（39 个文件变更，+638084/-3920），已推送至 `origin/main` |
+| CMD-0219 | 2026-12-17 | TASK-020 | `where.exe node`、`cmd //c "where node & where npm"`、PowerShell 递归查找 `node.exe`、`ls frontend/node_modules` | 确认可用 Node/npm 与前端依赖状态 | 系统 PATH 无 node/npm；找到便携版 `C:\Users\Administrator\node-portable\node-v20.18.1-win-x64\node.exe`（含 npm 10.8.2）；`frontend/node_modules` 不存在 |
+| CMD-0220 | 2026-12-17 | TASK-020 | 使用 Read 查看 `router.py`、`file_store.py`、`stocks.py`、`stock.py`、`stock_service.py`、`main.py`、`App.tsx`、`Dashboard.tsx`、`index.css`、`vite.config.ts`、`client.ts`、`stocks.ts`、`useQuotes.ts`、`types/stock.ts`、`tsconfig.json`、`index.html`、`TASKS.md`、`COMMANDS.md`、模板；`ls backend/app/schemas backend/app/api/v1 backend/app/services` | 了解现有分层与页面结构，确定实现方案 | 确认后端分层与数据读取方式、前端现有页面与样式；任务编号下一个为 TASK-020 |
+| CMD-0221 | 2026-12-17 | TASK-020 | Python 调用 `FileStore().load_sectors(source)` 读取 `ths`/`tdx`/`kaipanla` | 确认筛选后概念数量、字段与展示名 | ths 348（阿尔茨海默概念…6G概念）、tdx 265（海峡西岸…MLCC概念）、kaipanla 685（芯片…光模块设备）；字段含 `source_name`/`code`/`name` |
+| CMD-0222 | 2026-12-17 | TASK-020 | 使用 Write/Edit 新增 `backend/app/schemas/concept.py`、`backend/app/services/concept_service.py`、`backend/app/api/v1/routes/concepts.py`，修改 `backend/app/api/v1/router.py` | 新增三源筛选后概念接口 | 完成 `GET /api/v1/concepts/sources` 接口实现 |
+| CMD-0223 | 2026-12-17 | TASK-020 | 使用 Write/Edit 新增 `frontend/src/types/concept.ts`、`api/concepts.ts`、`hooks/useConceptSources.ts`、`components/ConceptPill.tsx`、`components/ConceptColumn.tsx`、`pages/ConceptBoard.tsx`、`styles/concept-board.css`，修改 `frontend/src/App.tsx` | 实现三列概念对照页面 | 完成页面、组件、数据请求与样式 |
+| CMD-0224 | 2026-12-17 | TASK-020 | Python 运行 `TestClient` 校验失败（缺 `httpx2`）；改为直接调用 `get_concept_service().list_sources()` 并调整 `source_name` 为固定显示名 | 校验接口数据并修正开盘啦显示名 | 直接调用返回三组 348/265/685 正确；`source_name` 固定为“同花顺 / 通达信 / 开盘啦” |
+| CMD-0225 | 2026-12-17 | TASK-020 | 在 `frontend/` 执行 `npm install --no-audit --no-fund`（使用便携版 Node v20.18.1） | 安装前端依赖 | 成功，新增 68 个包 |
+| CMD-0226 | 2026-12-17 | TASK-020 | 在 `frontend/` 执行 `npm run build` | 类型检查并构建前端 | 成功：`tsc -b && vite build` 通过 |
+| CMD-0227 | 2026-12-17 | TASK-020 | 启动 `uvicorn app.main:app --host 127.0.0.1 --port 8000` 失败；`netstat -ano \| grep ":8000"`、PowerShell 查 PID 14428、`curl /openapi.json` | 排查 8000 端口占用 | 端口被其他项目 `tesla_sys` 的 uvicorn 占用，未终止；改用 8010 端口启动本项目后端 |
+| CMD-0228 | 2026-12-17 | TASK-020 | 停止临时 G6 测试 HTTP 服务（命令 `euduoxsmuh`）；在系统临时目录写入 `scs-preview/vite.config.mjs`（root 指向项目 frontend、proxy 指向 8010）；启动 Vite 5173 | 清理临时服务并启动本次页面预览 | 旧服务已停止；Vite 在 `http://127.0.0.1:5173/` 启动，项目 `vite.config.ts` 未改动 |
+| CMD-0229 | 2026-12-17 | TASK-020 | `curl http://127.0.0.1:8010/api/v1/concepts/sources`、`curl http://127.0.0.1:5173/` 与 `curl http://127.0.0.1:5173/api/v1/concepts/sources` | 验证后端接口与 Vite 代理 | 8010 返回三组概念 JSON；5173 页面 200，代理返回相同数据 |
+| CMD-0230 | 2026-12-17 | TASK-020 | 使用浏览器自动化打开 `http://127.0.0.1:5173/` 并截图 | 验证页面渲染与数据 | 三列分别显示 348/265/685，气泡为扁平胶囊形且前导数字为 1，控制台无错误 |
+| CMD-0231 | 2026-12-17 | TASK-020 | 使用 Edit 调整 `.concept-pill` 宽度为 `fit-content`（`min-width: 142px`）并修改 `index.html` 标题；浏览器自动化刷新复验 | 优化气泡为内容自适应扁平气泡并复验 | 气泡实际宽度 164px、圆角 999px、前导数字 1；三列数量 348/265/685 不变，无控制台错误 |
+| CMD-0232 | 2026-12-17 | TASK-020 | 使用 Write/Edit 新增 `docs/ai/tasks/TASK-020-concept-board-page.md` 并追加 `TASKS.md`、`COMMANDS.md` | 按 `AGENTS.md` 留存本次任务记录与命令台账 | 完成，未提交 |
+| CMD-0233 | 2026-12-17 | TASK-020 | 在 `frontend/` 再次执行 `npm run build`；`git status -sb`；`git diff --stat frontend/package-lock.json`；`git restore frontend/package-lock.json` | 复验最终构建、检查工作区并还原 npm 安装导致的锁文件格式差异 | 构建成功；工作区为本次新增/修改文件；`package-lock.json` 已还原，无多余改动 |
+| CMD-0234 | 2026-12-17 | TASK-021 | 使用 Write/Edit 修改 `frontend/src/components/ConceptPill.tsx`、`ConceptColumn.tsx`、`styles/concept-board.css`；`curl` 检查 5173 与 8010 | 实现列内气泡原生 HTML5 拖动排序与放置提示，确认预览服务可用 | 完成拖动重排逻辑、抓手光标与提示线样式，无箭头按钮；5173 与 8010 均返回 200 |
+| CMD-0235 | 2026-12-17 | TASK-021 | 在 `frontend/` 执行 `npm run build` | 类型检查并构建前端 | 成功：`tsc -b && vite build` 通过 |
+| CMD-0236 | 2026-12-17 | TASK-021 | 使用浏览器自动化打开 `http://127.0.0.1:5173/`，将同花顺列第 1 个气泡拖至第 3 个气泡之后并检查 DOM 与控制台 | 验证拖动排序生效且无箭头 UI | 顺序由“阿尔茨海默概念、AI PC、AI手机、AI语料”变为“AI PC、AI手机、阿尔茨海默概念、AI语料”；`button` 数量为 0；控制台无 error/warning |
+| CMD-0237 | 2026-12-17 | TASK-021 | 使用 Write/Edit 新增 `docs/ai/tasks/TASK-021-drag-reorder-concept-pills.md` 并追加 `TASKS.md`、`COMMANDS.md` | 按 `AGENTS.md` 留存本次任务记录与命令台账 | 完成，未提交 |
+| CMD-0238 | 2026-12-17 | TASK-022 | 使用 Write/Edit 修改 `frontend/src/types/concept.ts`、`components/ConceptPill.tsx`、`ConceptColumn.tsx`、`pages/ConceptBoard.tsx`、`styles/concept-board.css` | 实现点击选中与跨列曲线连线、SVG 覆盖层与坐标跟随 | 完成；新增 `ConceptEndpoint`/`ConceptLink`、选中高亮、贝塞尔曲线渲染与底部提示 |
+| CMD-0239 | 2026-12-17 | TASK-022 | 在 `frontend/` 执行 `npm run build` | 类型检查并构建前端 | 成功：`tsc -b && vite build` 通过 |
+| CMD-0240 | 2026-12-17 | TASK-022 | 使用浏览器自动化打开 `http://127.0.0.1:5173/`，点击同花顺与通达信气泡、再点击同花顺与开盘啦气泡，检查 SVG 路径并截图 | 验证手动点击连线与曲线效果 | 生成 2 条含 `C` 命令的贝塞尔曲线路径，截图可见两条平滑渐变曲线，控制台无 error/warning |
+| CMD-0241 | 2026-12-17 | TASK-022 | 使用浏览器自动化拖动气泡并双击同一气泡 | 验证拖动与连线共存、取消选中逻辑 | 拖动后顺序改变且 2 条曲线坐标自动更新；同一气泡点击两次取消选中且不新增连线；控制台无错误 |
+| CMD-0242 | 2026-12-17 | TASK-022 | 使用 Write/Edit 新增 `docs/ai/tasks/TASK-022-manual-curved-links.md` 并追加 `TASKS.md`、`COMMANDS.md` | 按 `AGENTS.md` 留存本次任务记录与命令台账 | 完成，未提交 |
+| CMD-0243 | 2026-12-17 | TASK-023 | 使用 Edit 修改 `frontend/src/pages/ConceptBoard.tsx` 与 `styles/concept-board.css` | 实现线段悬停加粗、中点 × 标记显示与双击删除 | 完成：新增透明命中路径、悬停状态、曲线中点标记与删除处理，底部提示补充删除说明 |
+| CMD-0244 | 2026-12-17 | TASK-023 | 在 `frontend/` 执行 `npm run build` | 类型检查并构建前端 | 成功：`tsc -b && vite build` 通过 |
+| CMD-0245 | 2026-12-17 | TASK-023 | 使用浏览器自动化创建连线并触发悬停/双击事件检查 DOM | 初步验证徽章显示与删除逻辑 | 悬停后出现 `.concept-link__badge`，双击后路径移除，控制台无错误 |
+| CMD-0246 | 2026-12-17 | TASK-023 | 使用浏览器自动化真实鼠标悬停并双击线段，检查 `elementFromPoint` 与路径数量 | 确认真实鼠标可命中线段并完成删除 | 中点 `elementFromPoint` 返回 `<path class="concept-link__hit">`；真实悬停显示 `.concept-link__badge`；真实双击后 `linkCount=0`，控制台无 error/warning |
+| CMD-0247 | 2026-12-17 | TASK-023 | 使用 Write/Edit 新增 `docs/ai/tasks/TASK-023-delete-link-on-double-click.md` 并追加 `TASKS.md`、`COMMANDS.md` | 按 `AGENTS.md` 留存本次任务记录与命令台账 | 完成，未提交 |
+| CMD-0248 | 2026-12-17 | TASK-024 | 使用 Read 查看 `docs/ARCHITECTURE.md`、`README.md`、`backend/README.md`；`git status -sb`、`git log --oneline -3`、`ls docs` | 查看现有文档结构与待提交文件，确定文档更新位置 | 确认现有架构/前后端文档内容与未提交的概念关联网页改动 |
+| CMD-0249 | 2026-12-17 | TASK-024 | 使用 Write/Edit 新增 `docs/CONCEPT_BOARD.md`，修改 `docs/ARCHITECTURE.md`、`README.md`、`backend/README.md` | 写入概念关联网页的目的、需求、设计思考、实现、验证与文档索引 | 完成专题文档与三处文档同步 |
+| CMD-0250 | 2026-12-17 | TASK-024 | 使用 Write/Edit 新增 `docs/ai/tasks/TASK-024-document-concept-board-and-commit.md` 并追加 `TASKS.md`、`COMMANDS.md` | 按 `AGENTS.md` 留存本次任务记录与命令台账 | 完成，待提交推送 |
