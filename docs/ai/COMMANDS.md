@@ -170,3 +170,7 @@
 | CMD-0164 | 2026-12-17 | TASK-012 | 使用 `Read` 查看 `backend/README.md` 现有通达信数据源说明 | 对比同花顺章节确定需补充内容 | 已读取现有章节 |
 | CMD-0165 | 2026-12-17 | TASK-012 | 使用 `Edit` 重写 `backend/README.md` 的“通达信数据源说明（概念板块列表与全 A 股映射）”章节 | 完整记录数据来源、连接协议、概念与代码获取、全 A 股名称关联、试错与使用方式 | 完成 |
 | CMD-0166 | 2026-12-17 | TASK-012 | 使用 `Write`/`Edit` 新增 `docs/ai/tasks/TASK-012-document-tdx-data-methods.md` 并追加 `TASKS.md`、`COMMANDS.md` | 按 `AGENTS.md` 留存本次操作记录 | 完成，未提交 |
+| CMD-0167 | 2026-12-17 | TASK-009~012 | `git status -sb`；`git config user.name/user.email`；`git remote -v`；`git config --get http.proxy/https.proxy` | 提交前检查工作区、身份、远程与代理 | 工作区为本次全部改动；身份 swordkeeper；远程 origin 正常；代理 127.0.0.1:17891 |
+| CMD-0168 | 2026-12-17 | TASK-009~012 | `git add -A && git commit -m "获取通达信数据"` | 暂存并提交通达信数据相关全部改动 | 提交 `a9c081a` 成功，24 个文件变更，`main` 领先 `origin/main` 1 个提交 |
+| CMD-0169 | 2026-12-17 | TASK-009~012 | `GIT_TERMINAL_PROMPT=0 git push origin main` | 推送 main 到 GitHub 远程 | 成功，`1fe288d..a9c081a main -> main` |
+| CMD-0170 | 2026-12-17 | TASK-009~012 | 更新任务记录关联提交并追加命令台账，随后 `git add -A && git commit -m "docs: record tdx data commit and push" && git push` | 按 `AGENTS.md` 记录提交与推送结果 | 见本次提交记录 |
