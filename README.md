@@ -30,12 +30,16 @@ stock_concept_sys/
 │  ├─ data/                # 文件型数据库（CSV）
 │  │  ├─ data_sources.csv  # 数据源信息（同花顺/通达信/开盘啦）
 │  │  ├─ stocks.csv        # 个股信息（预留）
-│  │  ├─ sectors.csv       # 板块信息（按数据源保存）
-│  │  └─ concept_stocks.json # 同花顺概念 → 股票代码/名称（脚本生成）
+│  │  ├─ ths_sectors.csv   # 同花顺板块信息（按数据源分文件）
+│  │  ├─ tdx_sectors.csv   # 通达信板块信息（按数据源分文件，将来开盘啦为 kaipanla_sectors.csv）
+│  │  ├─ ths_concept_stocks.json # 同花顺概念 → 股票代码/名称（脚本生成）
+│  │  └─ tdx_concept_stocks.json # 通达信概念 ↔ 全 A 股映射（脚本生成）
 │  ├─ scripts/
 │  │  ├─ test_sector_sources.py       # 三个板块数据源测试程序
 │  │  ├─ fetch_ths_sectors.py         # 同花顺板块获取并保存
-│  │  └─ fetch_ths_concept_stocks.py  # 同花顺概念成分股抓取并保存 JSON
+│  │  ├─ fetch_ths_concept_stocks.py  # 同花顺概念成分股抓取并保存 JSON
+│  │  ├─ fetch_tdx_sectors.py         # 通达信概念板块获取并保存
+│  │  └─ fetch_tdx_concept_stocks.py  # 通达信概念与全 A 股映射抓取并保存 JSON
 │  └─ app/
 │     ├─ main.py           # 应用入口、CORS、/health
 │     ├─ core/config.py    # 配置
@@ -45,7 +49,7 @@ stock_concept_sys/
 │     ├─ storage/          # 文件型数据库读写
 │     └─ data_sources/     # 数据源获取
 │        ├─ base.py / mock_source.py
-│        └─ sector/        # 板块数据源：ths（同花顺）/ tdx（预留）/ kaipanla（预留）
+│        └─ sector/        # 板块数据源：ths（同花顺）/ tdx（通达信）/ kaipanla（预留）
 └─ frontend/
    ├─ package.json
    ├─ vite.config.ts
@@ -87,16 +91,24 @@ uvicorn app.main:app --reload --port 8000
 # 测试三个板块数据源（同花顺 / 通达信 / 开盘啦/开盘红）
 python scripts/test_sector_sources.py
 
-# 获取同花顺板块数据并保存到 backend/data/sectors.csv
+# 获取同花顺板块数据并保存到 backend/data/ths_sectors.csv
 python scripts/fetch_ths_sectors.py
 
-# 抓取所有概念下所有股票（代码+名称），保存到 backend/data/concept_stocks.json
+# 抓取所有概念下所有股票（代码+名称），保存到 backend/data/ths_concept_stocks.json
 python scripts/fetch_ths_concept_stocks.py
+
+# 获取通达信全部概念板块并保存到 backend/data/tdx_sectors.csv
+python scripts/fetch_tdx_sectors.py
+
+# 抓取通达信全部概念 + 全 A 股所属概念映射，保存到 backend/data/tdx_concept_stocks.json
+python scripts/fetch_tdx_concept_stocks.py
 ```
 
-- 同花顺：已实现，解析该网页首页按 `A~E / F~J / K~O / P~T / U~Z / 数字` 分组列出的全部 351 个概念板块（仅板块类型列表，不含成分股），结果写入 `data/sectors.csv` 并更新 `data/data_sources.csv`。
-- 同花顺概念成分股：已实现，通过概念详情页的 `clid`（概念指数代码）调用同花顺公开板块排行接口 `http://d.10jqka.com.cn/v2/blockrank/{指数代码}/8/d{数量}.js`，一次获取每个概念的全部成分股代码和名称，保存为单个 JSON 文件 `backend/data/concept_stocks.json`；共 351 个概念、64753 条概念-股票关系，无需登录。
-- 通达信、开盘啦/开盘红：已预留 `app/data_sources/sector/tdx.py`、`kaipanla.py` 位置，测试程序会标记为"预留（未实现）"。
+- 同花顺：已实现，解析该网页首页按 `A~E / F~J / K~O / P~T / U~Z / 数字` 分组列出的全部 351 个概念板块（仅板块类型列表，不含成分股），结果写入 `data/ths_sectors.csv` 并更新 `data/data_sources.csv`。
+- 同花顺概念成分股：已实现，通过概念详情页的 `clid`（概念指数代码）调用同花顺公开板块排行接口 `http://d.10jqka.com.cn/v2/blockrank/{指数代码}/8/d{数量}.js`，一次获取每个概念的全部成分股代码和名称，保存为单个 JSON 文件 `backend/data/ths_concept_stocks.json`；共 351 个概念、64753 条概念-股票关系，无需登录。
+- 通达信：已实现，通过通达信行情服务器 TCP 协议（默认端口 7709，免费、无需登录）下载板块文件 `block_gn.dat`，获取全部 269 个概念板块及成分股代码，写入 `data/tdx_sectors.csv` 并更新 `data/data_sources.csv`；同时获取沪、深、北三个市场的全部 A 股（5587 只：上证 2319、深证 2907、北证 361），与概念成分股对齐后保存为 `backend/data/tdx_concept_stocks.json`（概念 → 成分股、股票 → 所属概念双向映射，共 41447 条关系）。详见 [backend/README.md](backend/README.md)。
+- 板块数据文件按数据源分开命名：`ths_sectors.csv`（同花顺）、`tdx_sectors.csv`（通达信），将来开盘啦对应 `kaipanla_sectors.csv`；映射文件同样带数据源前缀（`ths_concept_stocks.json`、`tdx_concept_stocks.json`）。
+- 开盘啦/开盘红：已预留 `app/data_sources/sector/kaipanla.py` 位置，测试程序会标记为"预留（未实现）"。
 
 ### 前端
 

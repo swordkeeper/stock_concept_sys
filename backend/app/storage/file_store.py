@@ -20,6 +20,8 @@ SECTOR_FIELDS = [
     "avg_price", "constituent_count", "lead_stock_name", "lead_stock_symbol",
     "lead_stock_price", "lead_stock_change_percent", "extras", "fetched_at",
 ]
+# 板块数据按数据源分文件保存，文件名以数据源开头：ths_sectors.csv / tdx_sectors.csv / kaipanla_sectors.csv ...
+SECTOR_FILE_TEMPLATE = "{source_id}_sectors.csv"
 
 
 def now_iso() -> str:
@@ -34,10 +36,12 @@ class FileStore:
         self.data_dir.mkdir(parents=True, exist_ok=True)
         self.data_sources_file = self.data_dir / "data_sources.csv"
         self.stocks_file = self.data_dir / "stocks.csv"
-        self.sectors_file = self.data_dir / "sectors.csv"
         self._ensure_file(self.data_sources_file, DATA_SOURCE_FIELDS)
         self._ensure_file(self.stocks_file, STOCK_FIELDS)
-        self._ensure_file(self.sectors_file, SECTOR_FIELDS)
+
+    def sector_file(self, source_id: str) -> Path:
+        """返回指定数据源的板块数据文件路径（文件名带数据源标识）。"""
+        return self.data_dir / SECTOR_FILE_TEMPLATE.format(source_id=source_id)
 
     def _ensure_file(self, path: Path, fields: list[str]) -> None:
         if not path.exists():
@@ -76,9 +80,11 @@ class FileStore:
         return self._read_rows(self.stocks_file, STOCK_FIELDS)
 
     def load_sectors(self, source_id: str | None = None) -> list[dict[str, str]]:
-        rows = self._read_rows(self.sectors_file, SECTOR_FIELDS)
         if source_id is not None:
-            rows = [row for row in rows if row["source"] == source_id]
+            return self._read_rows(self.sector_file(source_id), SECTOR_FIELDS)
+        rows: list[dict[str, str]] = []
+        for path in sorted(self.data_dir.glob("*_sectors.csv")):
+            rows.extend(self._read_rows(path, SECTOR_FIELDS))
         return rows
 
     def save_sector_items(
@@ -87,9 +93,9 @@ class FileStore:
         source_name: str,
         items: list[dict[str, Any]],
     ) -> int:
-        """覆盖写入某数据源的板块数据，并回写数据源信息。"""
+        """覆盖写入某数据源的板块数据文件（{source_id}_sectors.csv），并回写数据源信息。"""
         timestamp = now_iso()
-        rows = [row for row in self.load_sectors() if row["source"] != source_id]
+        rows: list[dict[str, Any]] = []
         for item in items:
             extras = item.get("extra") or {}
             row = {
@@ -114,7 +120,7 @@ class FileStore:
                 "fetched_at": timestamp,
             }
             rows.append({key: ("" if value is None else value) for key, value in row.items()})
-        self._write_rows(self.sectors_file, SECTOR_FIELDS, rows)
+        self._write_rows(self.sector_file(source_id), SECTOR_FIELDS, rows)
         self.update_data_source(
             source_id,
             status="enabled",

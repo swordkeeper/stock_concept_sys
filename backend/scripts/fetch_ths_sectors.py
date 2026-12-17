@@ -63,7 +63,7 @@ def main() -> int:
         source_name=source.source_name,
         items=[item.to_dict() for item in items],
     )
-    print(f"[SAVED] 板块信息 -> {store.sectors_file}（{saved} 条）")
+    print(f"[SAVED] 板块信息 -> {store.sector_file(source.source_id)}（{saved} 条）")
     print(f"[SAVED] 数据源信息 -> {store.data_sources_file}")
     return 0
 

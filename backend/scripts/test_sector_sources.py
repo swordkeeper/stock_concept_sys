@@ -51,7 +51,7 @@ def main() -> int:
         print(f"\n[{source_id}] {source.source_name}")
         started = time.perf_counter()
         try:
-            if source_id == "ths":
+            if hasattr(source, "timeout"):
                 source.timeout = args.timeout
             items = source.fetch_sectors()
         except NotImplementedError as exc:
@@ -82,7 +82,7 @@ def main() -> int:
                 source_name=source.source_name,
                 items=[item.to_dict() for item in items],
             )
-            print(f"  已保存到 {store.sectors_file}（{saved} 条）")
+            print(f"  已保存到 {store.sector_file(source.source_id)}（{saved} 条）")
 
     print("\n=== 测试结果汇总 ===")
     for source_id, source_name, status in results:

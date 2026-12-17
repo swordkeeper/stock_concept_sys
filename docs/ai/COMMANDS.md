@@ -104,3 +104,69 @@
 | CMD-0098 | 2026-12-16 | TASK-006 | `git add -A; git commit -m "feat: fetch all THS concept constituents via blockrank API"`；`git push` | 提交并推送最终结果 | 提交 `9e276fa` 已推送至 `origin/main`（`e25c6fa..9e276fa`），包含 `backend/data/concept_stocks.json` |
 | CMD-0099 | 2026-12-17 | TASK-007 | 编辑 `backend/README.md`、`docs/ARCHITECTURE.md`、TASK-005/006，新增 TASK-007 与索引 | 记录同花顺概念列表与概念成分股获取的方法和细节 | 完成：`backend/README.md` 增加完整接口地址、HTML 结构、解析规则、字段映射、重试并发、输出结构、校验数据和 5 个计数差异说明 |
 | CMD-0100 | 2026-12-17 | TASK-007 | `git add -A; git commit -m "docs: detail THS concept list and constituent crawling methods"`；`git push` | 提交并推送文档更新 | 提交 `a295bd6` 已推送至 `origin/main`（`90704f4..a295bd6`） |
+| CMD-0101 | 2026-12-17 | TASK-008 | `cd /e/stock_concept_sys && ls -la && git status`；`git remote -v`；`git log --oneline -5` | 检查工作目录与 git 状态 | 目录为空且非 git 仓库 |
+| CMD-0102 | 2026-12-17 | TASK-008 | `git init -b main && git remote add origin https://github.com/swordkeeper/stock_concept_sys.git && git ls-remote origin` | 初始化仓库并检测远程可访问性 | 初始化成功；`ls-remote` 失败：Connection was reset |
+| CMD-0103 | 2026-12-17 | TASK-008 | `git config --global --get http.proxy/https.proxy`；`env \| grep -i proxy`；`curl -sI https://github.com`；关闭沙箱重试 `git ls-remote origin` | 排查网络与代理 | 无全局代理；直连 443 超时 |
+| CMD-0104 | 2026-12-17 | TASK-008 | `reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings"`；`netstat -ano \| grep LISTENING` | 检查系统代理 | 系统代理 `127.0.0.1:17891` |
+| CMD-0105 | 2026-12-17 | TASK-008 | `git -c http.proxy=http://127.0.0.1:17891 -c https.proxy=http://127.0.0.1:17891 ls-remote origin` | 通过系统代理检测远程 | 成功，`HEAD`/`refs/heads/main` 均为 `1fe288d` |
+| CMD-0106 | 2026-12-17 | TASK-008 | `git -c http.proxy=... pull origin main` | 拉取远程 main 分支 | 成功，拉取项目全部文件 |
+| CMD-0107 | 2026-12-17 | TASK-008 | `git branch --set-upstream-to=origin/main main`；`git config http.proxy https://...` | 设置上游分支与本仓库代理 | `main` 已跟踪 `origin/main`，代理已写入仓库配置 |
+| CMD-0108 | 2026-12-17 | TASK-008 | `git log --oneline -20`；`find . -path ./.git -prune -o -type f -print \| sort` | 列出提交历史与文件清单 | 共 17 条提交，最新 `1fe288d`；项目文件清单已获取 |
+| CMD-0109 | 2026-12-17 | TASK-008 | 使用 `Read` 工具通读 `AGENTS.md`、`README.md`、`docs/ARCHITECTURE.md`、`docs/ai/`、`backend/README.md`、`backend/app/`、`backend/scripts/`、`frontend/` 全部源码及任务模板/记录 | 完整阅读项目内容 | 全部读取完成 |
+| CMD-0110 | 2026-12-17 | TASK-008 | `head/cat` 查看 `backend/data/` 下 `data_sources.csv`、`stocks.csv`、`sectors.csv`、`concept_stocks.json` 概览 | 确认数据文件现状 | 351 条同花顺概念、64753 条概念-股票关系，stocks.csv 为空 |
+| CMD-0111 | 2026-12-17 | TASK-008 | `ls backend/.venv`；`node --version`；`npm --version`；`which python python3 py`；查找 `python.exe`/`node.exe`/`uv` | 检查本机运行环境 | `backend/.venv` 不存在；Node/npm 不在 PATH；发现 `E:\anaconda3\python.exe` 与 `uv` |
+| CMD-0112 | 2026-12-17 | TASK-008 | `/e/anaconda3/python.exe --version`；列出 `/d/`、`/e/` 目录 | 确认 Python 版本与目录 | Python 3.13.5 |
+| CMD-0113 | 2026-12-17 | TASK-008 | 使用 `Write`/`Edit` 新增 `docs/ai/tasks/TASK-008-read-project-and-prepare.md` 并追加 `TASKS.md`、`COMMANDS.md` | 按 `AGENTS.md` 留存本次操作记录 | 完成 |
+| CMD-0114 | 2026-12-17 | TASK-008 | `git status -sb` | 确认工作区变更 | 仅新增/修改 `docs/ai/` 下三个记录文件，未提交 |
+| CMD-0115 | 2026-12-17 | TASK-009 | `ls -la /e/tdx`、`ls /e/tdx/T0002`、`ls -la /e/dbtdx` | 查看本地通达信安装目录 | `/e/tdx` 不存在；发现 `/e/dbtdx` 为通达信数据目录 |
+| CMD-0116 | 2026-12-17 | TASK-009 | `/e/anaconda3/python.exe --version`；`pip list \| grep -iE "pytdx\|mootdx\|akshare\|requests\|httpx\|pandas\|fastapi\|uvicorn\|pydantic"` | 检查本机 Python 环境 | Python 3.13.5；有 akshare/httpx/pandas/requests，无 pytdx/mootdx/fastapi/uvicorn |
+| CMD-0117 | 2026-12-17 | TASK-009 | `ls -la /e/dbtdx/T0002`、`ls hq_cache`、`ls T0001`、`ls vipdoc` | 查看通达信数据目录内容 | 有 `hq_cache` 等缓存目录，未直接看到 `block_gn.dat` |
+| CMD-0118 | 2026-12-17 | TASK-009 | `ls hq_cache \| tail -30`、`ls blocknew`、`ls /e/dbtdx` | 查看缓存文件与可执行文件 | 无 `block_gn.dat`；目录内无 exe |
+| CMD-0119 | 2026-12-17 | TASK-009 | `ls hq_cache \| grep -iE "block\|gn\|concept\|tdxzs"`、`find /e/dbtdx -iname "*block*" -o -iname "*gn*"` | 查找本地概念板块文件 | 仅 `tdxzs.cfg`、`infoharbor_block.dat`、`cloud_cfg/GN_TOTAL.xml`、`cloud_dax/*.sp` 等本地文件 |
+| CMD-0120 | 2026-12-17 | TASK-009 | `pip show pytdx mootdx fastapi uvicorn`；`pip config list` | 检查相关包与 pip 配置 | 均未安装，无 pip 配置 |
+| CMD-0121 | 2026-12-17 | TASK-009 | `head -c 600 GN_TOTAL.xml`、`head -c 400 tdxzs.cfg` | 预览本地概念相关文件 | GN_TOTAL.xml 为界面配置；tdxzs.cfg 为板块指数列表（880xxx） |
+| CMD-0122 | 2026-12-17 | TASK-009 | Python socket 测试 20 个通达信行情服务器 7709 端口 | 测试通达信服务器连通性 | 5 个可连通：115.238.56.198、115.238.90.165、60.12.136.250、180.153.18.170、60.191.117.167 |
+| CMD-0123 | 2026-12-17 | TASK-009 | `python -m venv .venv`；`.venv\Scripts\python.exe -m pip install -r requirements.txt pytdx` | 创建后端虚拟环境并安装验证用 pytdx | 成功，pytdx 1.72 |
+| CMD-0124 | 2026-12-17 | TASK-009 | 阅读 pytdx `hq.py`、`get_block_info.py`、`block_reader.py`、`get_security_list.py`、`base.py`、`base_socket_client.py` | 了解 pytdx 协议实现 | 确认 `get_and_parse_block_info`、`get_security_list`、`get_block_info` 实现细节 |
+| CMD-0125 | 2026-12-17 | TASK-009 | 运行 pytdx 探针：连接服务器、`get_block_info_meta("block_gn.dat")`、`get_security_count(0/1/2)` | 验证通达信协议可用性 | 连接成功；`block_gn.dat` size=757083；三市场 count=24992/28109/398 |
+| CMD-0126 | 2026-12-17 | TASK-009 | 用 pytdx `get_and_parse_block_info` 逻辑抓取 `block_gn.dat` | 首次解析概念板块文件 | 分块传参为总大小导致抓到 1484166 字节、解析 269 块但数据错乱 |
+| CMD-0127 | 2026-12-17 | TASK-009 | 修正分块长度为 `min(30000, size-start)` 重新抓取解析 | 验证正确解析方式 | 757083 字节、269 板块、41447 条关系、板块名/代码正常 |
+| CMD-0128 | 2026-12-17 | TASK-009 | pytdx `get_security_list` 探测三市场列表 | 获取全市场证券列表 | 深圳取到 6000 条后返回空；上海/北京返回空 |
+| CMD-0129 | 2026-12-17 | TASK-009 | 多服务器带重连重试测试列表接口 | 排查列表空结果 | 深圳部分页成功；上海 start=0、北京全部失败 |
+| CMD-0130 | 2026-12-17 | TASK-009 | 查看 `pytdx.config.hosts.hq_hosts` | 获取通达信服务器清单 | 共 104 个服务器 |
+| CMD-0131 | 2026-12-17 | TASK-009 | 打印证券列表接口原始响应体 | 定位空结果原因 | 上海 start=0 实际返回 1000 条但名称 GBK 解码异常抛错；北京超时 |
+| CMD-0132 | 2026-12-17 | TASK-009 | 用容错 GBK 解析抓取三市场列表 | 验证容错后可获取范围 | 深圳 24992、上海 28109 全部获取；北京 5 个服务器均超时 |
+| CMD-0133 | 2026-12-17 | TASK-009 | WebSearch “pytdx get_security_list 北交所 market 2 timeout”；查看本地 `bj.*` 文件 | 调研北交所列表获取方式 | 确认 pytdx 旧接口不支持北交所（market=2） |
+| CMD-0134 | 2026-12-17 | TASK-009 | WebFetch mootdx issue I59DEG；`pip download tdxlite` 并阅读协议文档 | 寻找新版列表协议 | pytdx 作者确认接口过时；tdxlite 文档给出新版 `stock_list`（0x044d）请求格式 |
+| CMD-0135 | 2026-12-17 | TASK-009 | 自建 `GetSecurityListV2` 测试新版 `0x044d` 协议 | 验证北交所支持 | 北京 398 条、上海/深圳正常返回 |
+| CMD-0136 | 2026-12-17 | TASK-009 | 新版协议分页获取三市场完整列表并抓取解析 `block_gn.dat` | 验证数据规模 | 深圳 24992、上海 28109、北京 398；block_gn 269 板块、41447 条、5398 唯一代码 |
+| CMD-0137 | 2026-12-17 | TASK-009 | 分析北交所列表代码前缀 | 区分股票与非股票 | `920xxx` 361 只为股票，821/810/899/910 为债券/指数等 |
+| CMD-0138 | 2026-12-17 | TASK-009 | 比较 block_gn 板块名与本地 `tdxzs.cfg` | 尝试映射概念数字代码 | 仅 233/269 匹配，放弃本地映射，确定以板块名作为 code |
+| CMD-0139 | 2026-12-17 | TASK-009 | 统计深市/沪市全部代码前缀 | 确定 A 股前缀筛选规则 | 发现深市 `302132 中航成飞`（302 前缀） |
+| CMD-0140 | 2026-12-17 | TASK-009 | 按修正规则重新核对概念代码与 A 股全集 | 验证筛选规则完整性 | A 股 5587 只（沪 2319/深 2907/北 361），概念代码未匹配 0 个 |
+| CMD-0141 | 2026-12-17 | TASK-009 | 使用 `Write`/`Edit` 实现 `tdx.py`、`tdx_stocks.py`、`fetch_tdx_sectors.py`、`fetch_tdx_concept_stocks.py`，修改 `test_sector_sources.py` | 实现通达信数据源与脚本 | 完成，仅标准库实现 TDX 协议客户端 |
+| CMD-0142 | 2026-12-17 | TASK-009 | `python scripts/fetch_tdx_sectors.py --no-save` | 测试通达信概念板块获取 | 269 条、41447 条关系、1.0s |
+| CMD-0143 | 2026-12-17 | TASK-009 | `python scripts/test_sector_sources.py --source tdx` | 通过统一测试脚本验证 | 成功 269 条（concept=269） |
+| CMD-0144 | 2026-12-17 | TASK-009 | 编辑 `data/data_sources.csv` 的 tdx 行；运行 `python scripts/fetch_tdx_sectors.py` | 保存通达信概念板块 | 保存 269 条到 `sectors.csv`（共 620 行），`data_sources.csv` 中 tdx `status=enabled`、`last_count=269` |
+| CMD-0145 | 2026-12-17 | TASK-009 | `python scripts/fetch_tdx_concept_stocks.py` | 抓取全部概念与全 A 股映射并保存 | 269 概念、A 股 5587 只（上证 2319/深证 2907/北证 361）、有概念 5398 只、关系 41447 条、未匹配 0 个、2.9s，保存 `tdx_concept_stocks.json` |
+| CMD-0146 | 2026-12-17 | TASK-009 | 运行临时校验脚本检查 JSON 与 `sectors.csv` | 校验数据完整性 | 概念名唯一 269、无空名称、概念内无重复、双向关系 0 处不一致、关系总数 41447 一致、`sectors.csv` 620 行（ths 351 + tdx 269） |
+| CMD-0147 | 2026-12-17 | TASK-009 | `python -m compileall -q app scripts`；`python -c "from app.main import app"`；`git status -sb` | 编译与导入检查、查看工作区 | 编译通过、应用导入成功；工作区为本次改动文件 |
+| CMD-0148 | 2026-12-17 | TASK-009 | 使用 `Write`/`Edit` 更新 `README.md`、`backend/README.md`、`docs/ARCHITECTURE.md`，新增 TASK-009 并追加 `TASKS.md`、`COMMANDS.md` | 同步文档与 AI 记录 | 完成，未提交 |
+| CMD-0149 | 2026-12-17 | TASK-010 | Grep 搜索 `sectors.csv`、`sectors_file`、`concept_stocks.json` | 定位需修改的代码、脚本与文档引用 | 找到 `file_store.py`、4 个脚本及 README/ARCHITECTURE/AGENTS 中的相关引用 |
+| CMD-0150 | 2026-12-17 | TASK-010 | 使用 `Edit` 修改 `backend/app/storage/file_store.py` | 增加按数据源分文件读写逻辑 | 新增 `SECTOR_FILE_TEMPLATE`/`sector_file()`，`load_sectors()` 汇总 `sectors_*.csv`，`save_sector_items()` 写入对应源文件 |
+| CMD-0151 | 2026-12-17 | TASK-010 | 运行 Python 拆分脚本：读取 `data/sectors.csv` 按 source 写出 `sectors_ths.csv`/`sectors_tdx.csv`，删除 `sectors.csv`，重命名 `concept_stocks.json` → `ths_concept_stocks.json` | 拆分现有数据文件并标注数据源 | 写出 `sectors_ths.csv` 351 条、`sectors_tdx.csv` 269 条；删除 `sectors.csv`；重命名完成 |
+| CMD-0152 | 2026-12-17 | TASK-010 | 使用 `Edit` 修改 `fetch_ths_sectors.py`、`fetch_tdx_sectors.py`、`test_sector_sources.py`、`fetch_ths_concept_stocks.py` | 更新脚本保存路径与说明 | 保存提示改用 `store.sector_file(source_id)`；同花顺映射输出改为 `ths_concept_stocks.json` |
+| CMD-0153 | 2026-12-17 | TASK-010 | 运行校验脚本检查 `FileStore` 读取与临时目录保存隔离 | 验证分文件读写正确 | 汇总 620 条、ths 351 条、tdx 269 条；临时目录分别生成 `sectors_ths.csv`/`sectors_tdx.csv` 且互不混合；同花顺脚本读取 351 个概念正常 |
+| CMD-0154 | 2026-12-17 | TASK-010 | grep 检查代码/文档旧路径残留 | 确认无遗漏引用 | 仅剩说明性文字及新文件名（`ths_concept_stocks.json` 等），无旧代码引用 |
+| CMD-0155 | 2026-12-17 | TASK-010 | 使用 `Edit` 更新 `README.md`、`backend/README.md`、`docs/ARCHITECTURE.md`、`AGENTS.md` | 同步文档中的文件命名与目录说明 | 完成 |
+| CMD-0156 | 2026-12-17 | TASK-010 | `python -m compileall -q app scripts`、`python -c "from app.main import app"`、运行 `scripts/fetch_tdx_sectors.py` | 编译/导入检查并验证新保存路径 | 编译与导入通过；脚本保存 269 条到 `backend/data/sectors_tdx.csv` 并更新 `data_sources.csv` |
+| CMD-0157 | 2026-12-17 | TASK-010 | 使用 `Write`/`Edit` 新增 `docs/ai/tasks/TASK-010-split-data-files-by-source.md` 并追加 `TASKS.md`、`COMMANDS.md` | 按 `AGENTS.md` 留存本次操作记录 | 完成，未提交 |
+| CMD-0158 | 2026-12-17 | TASK-011 | `mv sectors_ths.csv ths_sectors.csv && mv sectors_tdx.csv tdx_sectors.csv` | 将板块数据文件改为数据源开头命名 | 重命名成功 |
+| CMD-0159 | 2026-12-17 | TASK-011 | 使用 `Edit` 修改 `file_store.py` 与 `fetch_ths_concept_stocks.py` | 命名模板改为 `{source_id}_sectors.csv` 并更新注释路径 | 完成 |
+| CMD-0160 | 2026-12-17 | TASK-011 | 使用 `Edit` 替换 `README.md`、`backend/README.md`、`docs/ARCHITECTURE.md`、`AGENTS.md` 中的旧文件名 | 同步文档命名 | 完成 |
+| CMD-0161 | 2026-12-17 | TASK-011 | 运行校验脚本检查 `sector_file()` 与 `load_sectors()`；运行 `fetch_tdx_sectors.py`；grep 检查旧命名残留 | 验证改名后读写 | 发现 `load_sectors()` 汇总为 0（glob 仍为 `sectors_*.csv`）；其余正常，旧命名无残留 |
+| CMD-0162 | 2026-12-17 | TASK-011 | 修改 `file_store.py` 汇总 glob 为 `*_sectors.csv`；复查读取、compileall 与 `from app.main import app` | 修复并验证 | 汇总 620 条（ths 351 + tdx 269），编译与导入通过 |
+| CMD-0163 | 2026-12-17 | TASK-011 | 使用 `Write`/`Edit` 新增 `docs/ai/tasks/TASK-011-source-first-file-naming.md` 并追加 `TASKS.md`、`COMMANDS.md` | 按 `AGENTS.md` 留存本次操作记录 | 完成，未提交 |
+| CMD-0164 | 2026-12-17 | TASK-012 | 使用 `Read` 查看 `backend/README.md` 现有通达信数据源说明 | 对比同花顺章节确定需补充内容 | 已读取现有章节 |
+| CMD-0165 | 2026-12-17 | TASK-012 | 使用 `Edit` 重写 `backend/README.md` 的“通达信数据源说明（概念板块列表与全 A 股映射）”章节 | 完整记录数据来源、连接协议、概念与代码获取、全 A 股名称关联、试错与使用方式 | 完成 |
+| CMD-0166 | 2026-12-17 | TASK-012 | 使用 `Write`/`Edit` 新增 `docs/ai/tasks/TASK-012-document-tdx-data-methods.md` 并追加 `TASKS.md`、`COMMANDS.md` | 按 `AGENTS.md` 留存本次操作记录 | 完成，未提交 |

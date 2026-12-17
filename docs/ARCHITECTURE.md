@@ -40,16 +40,18 @@
 
 ## 3. 数据存储（文件型数据库）
 
-系统数据库由 `backend/data/` 下的三个明文 CSV 文件组成，由 `app/storage/file_store.py` 中的 `FileStore` 统一读写（UTF-8 带 BOM，方便 Excel 直接打开；临时文件 + 替换的原子写入）：
+系统数据库位于 `backend/data/`，由 `app/storage/file_store.py` 中的 `FileStore` 统一读写（UTF-8 带 BOM，方便 Excel 直接打开；临时文件 + 替换的原子写入）。**板块数据按数据源分文件保存**，文件名带数据源标识（`{source_id}_sectors.csv`），不混在同一个文件里：
 
 | 文件 | 类别 | 列 |
 | --- | --- | --- |
 | `data/data_sources.csv` | 数据源信息 | `id,name,category,position,status,source_url,description,last_fetched_at,last_count,last_error` |
 | `data/stocks.csv` | 个股信息 | `symbol,name,market,source,updated_at`（预留，暂无数据） |
-| `data/sectors.csv` | 板块信息 | `source,source_name,category,code,name,change_percent,total_volume,total_amount,net_inflow,up_count,down_count,avg_price,constituent_count,lead_stock_*,extras,fetched_at` |
-| `data/concept_stocks.json` | 概念成分股 | 单个 JSON 文件：按概念保存股票代码、名称及抓取完成状态（由脚本生成） |
+| `data/ths_sectors.csv` | 同花顺板块信息 | `source,source_name,category,code,name,change_percent,total_volume,total_amount,net_inflow,up_count,down_count,avg_price,constituent_count,lead_stock_*,extras,fetched_at`（351 条） |
+| `data/tdx_sectors.csv` | 通达信板块信息 | 同上列结构（269 条）；将来开盘啦对应 `data/kaipanla_sectors.csv` |
+| `data/ths_concept_stocks.json` | 同花顺概念成分股 | 单个 JSON 文件：按概念保存股票代码、名称及抓取完成状态（由脚本生成） |
+| `data/tdx_concept_stocks.json` | 通达信概念映射 | 单个 JSON 文件：通达信概念 → 成分股、全部 A 股 → 所属概念双向映射（由脚本生成） |
 
-保存某数据源的板块数据时，会先删除该数据源旧行再写入新行，并回写 `data_sources.csv` 的状态、获取时间、条数与错误信息。
+保存某数据源的板块数据时，会覆盖写入该数据源专属的 `{source_id}_sectors.csv` 文件，并回写 `data_sources.csv` 的状态、获取时间、条数与错误信息。
 
 ## 4. 板块数据源获取
 
@@ -60,15 +62,18 @@
 | `base.py` | `SectorInfo` 统一板块模型（代码、名称、类别、涨跌幅、成交额、净流入、涨跌家数、领涨股、成分股数量等）与 `SectorDataSource` 抽象 |
 | `ths.py` | 同花顺板块数据源：来源网页 **https://q.10jqka.com.cn/gn/**，解析首页 `div.category` 按字母/数字分组列出的全部 351 个概念板块 |
 | `ths_stocks.py` | 同花顺概念成分股：从概念详情页 `https://q.10jqka.com.cn/gn/detail/code/{code}/` 读取 `clid`（概念指数代码），调用同花顺公开接口 `http://d.10jqka.com.cn/v2/blockrank/{index_code}/8/d{count}.js` 一次获取全部股票代码和名称 |
-| `tdx.py` | 通达信板块数据源（预留，`implemented = False`） |
+| `tdx.py` | 通达信概念板块数据源：通过通达信行情服务器 TCP 协议（默认端口 7709，免费无需登录）下载并解析 `block_gn.dat`，获取全部 269 个概念板块及成分股代码；同时提供协议客户端 `TdxHqClient` |
+| `tdx_stocks.py` | 通达信全 A 股与概念映射：获取沪（`600/601/603/605/688/689`）、深（`000/001/002/003/300/301/302`）、北（`920`）全部 A 股（5587 只），与 `block_gn.dat` 成分股对齐，输出概念 → 成分股、股票 → 所属概念双向映射 |
 | `kaipanla.py` | 开盘啦/开盘红板块数据源（预留，`implemented = False`） |
 | `__init__.py` | `get_sector_sources()` 注册表，返回 `{source_id: source}` |
 
 脚本（`backend/scripts/`）：
 
 - `test_sector_sources.py`：依次测试三个数据源，输出成功/预留/失败与样例；`--save` 会保存成功获取的数据。
-- `fetch_ths_sectors.py`：调用同花顺数据源并保存到 `data/sectors.csv`，同步更新 `data/data_sources.csv`。
-- `fetch_ths_concept_stocks.py`：读取 `sectors.csv` 中全部同花顺概念，逐个获取概念详情页 `clid` 并调用同花顺公开板块接口 `d.10jqka.com.cn/v2/blockrank/{index_code}/8/d{count}.js`，只取股票代码（字段 `5`）和名称（字段 `55`），保存为单个 JSON 文件 `data/concept_stocks.json`；支持并发 `--workers`、`--retries`、`--concept`、`--retry-incomplete` 等参数，无需登录。
+- `fetch_ths_sectors.py`：调用同花顺数据源并保存到 `data/ths_sectors.csv`，同步更新 `data/data_sources.csv`。
+- `fetch_ths_concept_stocks.py`：读取 `ths_sectors.csv` 中全部同花顺概念，逐个获取概念详情页 `clid` 并调用同花顺公开板块接口 `d.10jqka.com.cn/v2/blockrank/{index_code}/8/d{count}.js`，只取股票代码（字段 `5`）和名称（字段 `55`），保存为单个 JSON 文件 `data/ths_concept_stocks.json`；支持并发 `--workers`、`--retries`、`--concept`、`--retry-incomplete` 等参数，无需登录。
+- `fetch_tdx_sectors.py`：调用通达信数据源获取全部 269 个概念板块，保存到 `data/tdx_sectors.csv` 并更新 `data/data_sources.csv`；支持 `--no-save`。
+- `fetch_tdx_concept_stocks.py`：一次性获取 `block_gn.dat` 全部概念成分股与沪/深/北全部 A 股名单，对齐后保存为 `data/tdx_concept_stocks.json`（概念 ↔ 股票双向映射）；支持 `--timeout`、`--retries`、`--output`、`--no-save`。
 
 实现要点（**接口地址、字段映射、解析细节与排查过程完整记录在 [backend/README.md](../backend/README.md) 的“同花顺数据源说明”“同花顺概念成分股”两节**）：
 
@@ -78,9 +83,14 @@
   2. 调用同花顺公开接口 `http://d.10jqka.com.cn/v2/blockrank/{指数代码}/8/d15.js` 获取 `block.subcodeCount` 与概念名，再按 `ceil(总数/15)*15` 请求一次 `d{数量}.js`（如人工智能 `d1095.js`），总数 ≥3000 时合并 `a3000.js` + `d3000.js`；
   3. 只取 JSONP `items` 中的 `"5"`（股票代码）和 `"55"`（股票名称），忽略全部行情字段，按代码去重；
   4. 匿名详情页第 6 页起会被强制跳转登录页，因此不使用详情页逐页翻页；`blockrank` 接口无需登录，配合并发、HTTP/HTTPS 交替重试和 `--retry-incomplete` 续抓完成全量抓取；
-  5. 输出 `data/concept_stocks.json`：351 个概念、64753 条概念-股票关系，351 个全部 `complete=true`，无空名称、无非法代码、无重复。
+  5. 输出 `data/ths_concept_stocks.json`：351 个概念、64753 条概念-股票关系，351 个全部 `complete=true`，无空名称、无非法代码、无重复。
 
-数据结构示例（`sectors.csv` 前两行）：
+- 通达信概念板块与全 A 股映射（完整协议、字段与校验数据见 [backend/README.md](../backend/README.md) 的“通达信数据源说明”一节）：
+  1. 通过通达信行情服务器 TCP 协议（默认端口 7709，免费、无需登录、仅标准库）先取 `block_gn.dat` 元信息再按 30000 字节分块下载；文件每板块固定 2800 字节代码区（最多 400 只、每只 7 字节），解析出 269 个概念板块、41447 条概念-股票关系；通达信概念无数字代码，以板块名作为 `code`；
+  2. 使用新版证券列表协议（类型 `0x044d`，支持北交所）分页获取深圳（`market=0`）、上海（`market=1`）、北京（`market=2`）证券列表，按 A 股前缀筛选得到 5587 只 A 股（上证 2319、深证 2907、北证 361）；
+  3. 将概念成分股代码与 A 股名单对齐（未匹配 0 个），输出 `tdx_concept_stocks.json`：`concepts` 为概念 → 成分股，`stocks` 为全部 A 股 → 所属概念（5398 只有概念，189 只无概念）。
+
+数据结构示例（`ths_sectors.csv` 前两行）：
 
 ```csv
 source,source_name,category,code,name,change_percent,total_volume,total_amount,net_inflow,up_count,down_count,avg_price,constituent_count,lead_stock_name,lead_stock_symbol,lead_stock_price,lead_stock_change_percent,extras,fetched_at
